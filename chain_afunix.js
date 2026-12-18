@@ -1,7 +1,7 @@
 // Keep this specifier byte-for-byte identical to mem.js.  A distinct URL
 // creates a second ES-module instance and prevents promotion from releasing
 // the bootstrap carrier owned by establishPrimitive().
-import { establishPrimitive, fakeCellReleased } from "./core.js?v=10";
+import { establishPrimitive, fakeCellReleased } from "./core.js?v=11";
 import { installWindowP, pairStatus } from "./mem.js";
 import { int64 } from "./int64.js";
 import { offsetsFor } from "./ps4_offsets.js?v=fw1404_01";
@@ -20,7 +20,34 @@ function post(tag, detail) {
     } catch (e) { }
 }
 
-const VERBOSE = new URLSearchParams(location.search).get("verbose") === "1";
+// Read the page settings from the address bar, falling back to the copy the
+// page publishes as window.__gr1404Query when history.replaceState is
+// unavailable and the bar was left bare or partially parameterised (stuck-on-
+// WAIT fix). The page copy is authoritative for keys it carries; any extra
+// keys that only exist in the bar are kept.
+const CHAIN_QUERY = (function () {
+    const bar = new URLSearchParams(location.search);
+    try {
+        const q = (typeof window !== "undefined" && window.__gr1404Query) || "";
+        if (!q) return bar;
+        const page = new URLSearchParams(q);
+        const inQ = {}, added = {};
+        page.forEach(function (v, k) { inQ[k] = true; });
+        bar.forEach(function (v, k) {
+            if (inQ[k]) return;
+            if (added[k]) {
+                if (typeof page.append === "function") page.append(k, v);
+                return;
+            }
+            added[k] = true;
+            if (typeof page.append === "function") page.append(k, v);
+            else page.set(k, v);
+        });
+        return page;
+    } catch (e) { return bar; }
+})();
+
+const VERBOSE = CHAIN_QUERY.get("verbose") === "1";
 
 const PROSE = [
     / -- /, /\.\s/, /,\s+(which|so|and that|because|since|as that)\s/,
@@ -220,7 +247,7 @@ function makeRpc(worker) {
     let worker = null;
     let p = null, sc = null, stubOf = null;
     try {
-        const params = new URLSearchParams(location.search);
+        const params = CHAIN_QUERY;
         const H1_SAFE = params.get("h1") === "1";
         // Keep this separate from the existing `attempts` kernel-race knob.
         const primitiveAttemptsText = params.get("primattempts") || "";

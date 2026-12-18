@@ -13,9 +13,42 @@ const FUNCTION_BYTES = 0x20;
 const NATIVE_EXECUTABLE_BYTES = 0x38;
 const HOLDER_BYTES = 0x40;
 
+// Page settings: address bar first, then the page-published copy
+// (window.__gr1404Query) when a missing/blocked replaceState left the bar
+// bare or partially parameterised. The page copy is authoritative for keys it
+// carries (so slots=5000000 / repl=1 always win); extra bar-only keys are
+// kept. Without slots= the fallback below is 12,000,000 -- the wrong size for
+// 14.04 and a way to hang before the REPL ever comes up.
+const PAGE_QUERY = (function () {
+    let bar = null;
+    try { bar = new URLSearchParams(location.search); } catch (e) { }
+    try {
+        const q = (typeof window !== "undefined" && window.__gr1404Query) || "";
+        if (q) {
+            const page = new URLSearchParams(q);
+            if (!bar) return page;
+            const inQ = {}, added = {};
+            page.forEach(function (v, k) { inQ[k] = true; });
+            bar.forEach(function (v, k) {
+                if (inQ[k]) return;
+                if (added[k]) {
+                    if (typeof page.append === "function") page.append(k, v);
+                    return;
+                }
+                added[k] = true;
+                if (typeof page.append === "function") page.append(k, v);
+                else page.set(k, v);
+            });
+            return page;
+        }
+    } catch (e) { }
+    if (bar) return bar;
+    return { get: function () { return null; }, getAll: function () { return []; } };
+})();
+
 const CARRIER_SLOTS = (function () {
     try {
-        const q = new URLSearchParams(location.search).get("slots");
+        const q = PAGE_QUERY.get("slots");
         const n = q ? parseInt(q, 10) : 0;
         if (n >= 100000 && n <= 40000000) return n;
     } catch (e) { }
@@ -30,7 +63,7 @@ const symbolToString = Symbol.prototype.toString;
 const _gOverride = (function () {
     const out = {};
     try {
-        const q = new URLSearchParams(location.search).getAll("g");
+        const q = PAGE_QUERY.getAll("g");
         for (const item of q) {
             const [k, v] = item.split(":");
             const n = v && v.startsWith("0x") ? parseInt(v, 16) : parseInt(v, 10);

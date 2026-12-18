@@ -3,17 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PS4 Pro Kern R/W</title>
+<title>14.04 Webkit &gt; DiamondMxdz_</title>
 <style>
   *{-webkit-box-sizing:border-box;box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#0c1118;color:#eef3f7;
-    font:18px/1.55 Arial,sans-serif;-webkit-user-select:none;user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden}
+  html{background:#0c1118}
+  body{color:#eef3f7;font:18px/1.55 Arial,sans-serif;
+    -webkit-user-select:none;user-select:none}
   #state,#out{display:none!important}
-  main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
+  /* Full-page DiamondMxdz artwork behind everything, stretched edge to edge
+     and dimmed with the same treatment Diamondz-RTM gives its background:
+     the image runs underneath a dark shade gradient (#AD07040B -> #D107040B)
+     so it reads clearly through the UI without competing with it. */
+  #bg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-2;pointer-events:none;
+    background-image:url("diamondmxdz-bg.jpg");
+    background-position:center center;
+    background-size:cover;
+    background-repeat:no-repeat}
+  #bgshade{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;
+    background:-webkit-linear-gradient(top,rgba(7,4,11,.68),rgba(7,4,11,.82));
+    background:linear-gradient(180deg,rgba(7,4,11,.68),rgba(7,4,11,.82))}
+  main{position:relative;z-index:1;height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px}
-  h1{margin:0;font-size:34px;letter-spacing:1px;font-weight:bold}
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px 20px 52px}
+  h1{margin:0;font-size:32px;letter-spacing:1px;font-weight:bold;text-align:center;
+    color:#39ff14;text-shadow:0 0 14px rgba(57,255,20,.45),0 0 28px rgba(57,255,20,.22)}
   #henbtn,#goldbtn{margin-top:22px;width:70vw;max-width:420px;padding:24px 12px;
     border:1px solid #3f7d69;border-radius:14px;background:#101a20;
     font-size:38px;font-weight:bold;letter-spacing:3px}
@@ -28,20 +43,30 @@
     border-radius:3px;overflow:hidden}
   #fill{height:100%;width:0;background:#65e6b3;-webkit-transition:width .3s;transition:width .3s}
   #fill.done{background:#62e28e} #fill.bad{background:#ff756d}
-  #gostat{margin-top:14px;min-height:22px;color:#6d7b88;
+  #gostat{margin-top:14px;min-height:22px;color:#6d7b88;max-width:88vw;
     font:13px/1.5 Consolas,monospace;direction:ltr;text-align:center}
   #gostat.ok{color:#62e28e} #gostat.bad{color:#ff756d}
+  #reloadbtn{display:none;margin-top:12px;padding:10px 24px;border:1px solid #7d6f3f;
+    border-radius:10px;background:#1a1610;color:#e6c565;font-size:15px;font-weight:bold;
+    letter-spacing:1px;cursor:pointer}
+  #reloadbtn:focus{outline:3px solid #e6c565}
+  footer{position:fixed;left:0;right:0;bottom:12px;z-index:2;text-align:center;
+    font-size:13px;letter-spacing:.3px;color:#8fa3b3;pointer-events:none}
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"></div>
+<div id="bgshade" aria-hidden="true"></div>
 <div id="state"></div><div id="out"></div>
 <main>
-  <h1>PS4 Pro Kern R/W by ItsSploited</h1>
+  <h1>14.04 Webkit &gt; DiamondMxdz_</h1>
   <button id="henbtn" disabled>WAIT</button>
   <button id="goldbtn" disabled>WAIT</button>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
+  <button id="reloadbtn" type="button">RELOAD</button>
 </main>
+<footer>Built and Developed By DiamondMxdz :)</footer>
 
 <script>
 /* ES5 ONLY on purpose: this runs before anything else on the console.
@@ -60,6 +85,15 @@
    old 14.02 page invented it for its own redirect, which is why there is no
    redirect here at all.)
 
+   HARDENING (stuck on WAIT fix):
+   - Every required key is merged into the URL on every load, keeping any
+     extra keys; a partially-parameterised URL (or one whose bar was wiped)
+     can no longer leave the chain without repl=1 / slots=.
+   - The merged query is ALSO published as window.__gr1404Query. chain,
+     core.js and the stages read that as a fallback, so even if
+     history.replaceState is unavailable or throws (and the address bar is
+     left bare), the primitive still receives the measured settings.
+
    THE PRO DMEM PATH (both HEN and GOLDHEN buttons). model=pro +
    pro_dmem_manual=1 arm the PS4 Pro DMEM lane inside stages/01_fire_bh.js:
    occupied blocks of the q=0x41 prime window are owner-queried, a confirm
@@ -68,12 +102,34 @@
    after __cleanBar() wipes the bar, and __gr1404Log forwards the stage's
    AA* lines to /t so they reach the log. */
 (function(){
-  var Q = "h1=1&repl=1&verbose=1&slots=5000000&primattempts=3&model=pro&pro_dmem_manual=1";
+  var REQUIRED = {"h1":"1","repl":"1","verbose":"1","slots":"5000000",
+                  "primattempts":"3","model":"pro","pro_dmem_manual":"1"};
   var BARE = location.pathname;
   function set(q){
     try{ history.replaceState(null, "", q ? (BARE + "?" + q) : BARE); }catch(e){}
   }
-  if(location.search.indexOf("slots=")<0) set(Q);
+  function mergedQuery(){
+    var raw = String(location.search || "").replace(/^\?/, "");
+    var parts = raw ? raw.split("&") : [];
+    var out = [], seen = {}, i, k, part;
+    for(i = 0; i < parts.length; i++){
+      part = parts[i];
+      if(!part) continue;
+      k = part.split("=")[0];
+      try{ k = decodeURIComponent(k.replace(/\+/g, " ")); }catch(e){}
+      if(REQUIRED.hasOwnProperty(k)){
+        if(!seen[k]){ seen[k] = true; out.push(k + "=" + REQUIRED[k]); }
+      }else{
+        out.push(part);
+      }
+    }
+    for(k in REQUIRED){
+      if(REQUIRED.hasOwnProperty(k) && !seen[k]) out.push(k + "=" + REQUIRED[k]);
+    }
+    return out.join("&");
+  }
+  var Q = mergedQuery();
+  if(location.search !== "?" + Q) set(Q);
   window.__gr1404Query = Q;
   window.__gr1404Lines = [];
   window.__gr1404Log = function(tag, detail){
@@ -99,7 +155,35 @@
 (function(){
   var hb=document.getElementById("henbtn"),gb=document.getElementById("goldbtn"),
       s=document.getElementById("gostat"),f=document.getElementById("fill"),
-      armed=false,pressed=false,serverMode=false;
+      rl=document.getElementById("reloadbtn"),
+      armed=false,pressed=false,serverMode=false,slowShown=false;
+
+  function setStat(text,cls){ s.textContent=text||""; s.className=cls||""; }
+  function showReload(){ if(rl) rl.style.display="block"; }
+  function hideReload(){ if(rl) rl.style.display="none"; }
+  if(rl) rl.onclick=function(){ try{ location.reload(); }catch(e){} };
+  setStat("loading the primitive...","");
+
+  /* Surface module/script failures instead of leaving WAIT on screen with
+     no explanation. Only while we are still waiting to arm; once a run is
+     in progress runStatic()/polling owns the status line. */
+  function reportError(msg){
+    if(armed||pressed)return;
+    clearInterval(arm);
+    setStat(msg,"bad");
+    showReload();
+  }
+  window.__gr1404ShowError=reportError;
+  try{
+    window.addEventListener("error",function(ev){
+      var m=ev&&(ev.message||(ev.error&&ev.error.message));
+      if(m)reportError("script error: "+m);
+    });
+    window.addEventListener("unhandledrejection",function(ev){
+      var r=ev&&ev.reason,m=r&&(r.message||r);
+      if(m)reportError("script rejected: "+m);
+    });
+  }catch(e){}
 
   function get(u,cb){
     var x=new XMLHttpRequest();
@@ -125,9 +209,11 @@
   function armNow(){
     if(armed||pressed)return;
     armed=true;clearInterval(arm);
-    if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
+    hideReload();
+    if(window.__cleanBar){ try{ window.__cleanBar(); }catch(e){} } /* settings are read; tidy up */
     hb.disabled=false;hb.textContent="HEN";
-    gb.disabled=false;gb.textContent="GOLDHEN";s.textContent="";
+    gb.disabled=false;gb.textContent="GOLDHEN";
+    setStat("","");
     try{hb.focus();}catch(e){}
   }
 
@@ -135,23 +221,36 @@
      With serve_1404.py the chain long-polls GET /cmd and /jbstat answers
      JSON with page_alive. On static hosting (GitHub Pages) /jbstat 404s;
      the chain parks at the REPL and sets window.__gr1404ReplUp, and the
-     page drives the seven gated steps itself through __gr1404Eval. */
-  var waited=0,arm=setInterval(function(){
+     page drives the seven gated steps itself through __gr1404Eval.
+
+     The poll never gives up: a slow PS4 Pro boot can take minutes, and a
+     timeout that cleared this interval is another way to get stuck on WAIT.
+     At 240s we show a hint + RELOAD button but keep polling, so the buttons
+     still arm the instant __gr1404ReplUp appears. */
+  var waited=0;
+  var arm=setInterval(function(){
+    if(armed||pressed){clearInterval(arm);return;}
     waited+=1000;
+    if(window.__gr1404ReplUp===true){armNow();return;}
     get("/jbstat",function(st,j){
+      if(armed||pressed)return;
       if(j&&typeof j==="object"){
         serverMode=true;
-        if(j.page_alive)armNow();
+        if(j.page_alive){armNow();return;}
       }else{
         serverMode=false;
         window.__gr1404LogNet=false;
-        if(window.__gr1404ReplUp===true)armNow();
+        if(window.__gr1404ReplUp===true){armNow();return;}
+      }
+      if(!armed&&!slowShown&&waited>=30000){
+        slowShown=true;
+        setStat("still loading the primitive ("+Math.round(waited/1000)+"s) - keep this page open","");
+      }
+      if(!armed&&waited>=240000){
+        showReload();
+        setStat("primitive not up after 240s - still waiting; tap RELOAD if it stays stuck","bad");
       }
     });
-    if(waited>240000&&!armed){
-      clearInterval(arm);hb.className="bad";gb.className="bad";s.className="bad";
-      s.textContent="primitive did not come up - cold boot and reload";
-    }
   },1000);
 
   /* IN-PAGE RUNNER. The same seven commands, in the same order, behind the
@@ -221,6 +320,7 @@
       btn.className="bad";btn.textContent="STOP";
       f.className="bad";s.className="bad";
       s.textContent="step "+n+" ("+label+"): "+msg;
+      showReload();
     }
     function next(i){
       if(i>=steps.length){
@@ -262,15 +362,16 @@
      kernel chain, same loader, payload picked here. */
   function run(btn,kind){
     if(btn.disabled||pressed)return;
-    pressed=true;
+    pressed=true;hideReload();
     hb.disabled=true;gb.disabled=true;
     btn.textContent="RUN";
-    s.className="";s.textContent="";
+    setStat("","");
     if(!serverMode){runStatic(btn,kind);return;}
     get("/jb?payload="+kind,function(st,j){
       if(!j||!j.ok){
         btn.className="bad";s.className="bad";
         s.textContent=(j&&j.why)||("http "+st);
+        showReload();
         return;
       }
       var poll=setInterval(function(){
@@ -290,6 +391,7 @@
             clearInterval(poll);
             f.className="bad";btn.className="bad";btn.textContent="STOP";
             s.className="bad";s.textContent=k.err||"stopped";
+            showReload();
           }
         });
       },1000);
@@ -303,7 +405,12 @@
 <script>
 (function(){
   var m=document.createElement("script");m.type="module";
-  m.src="./chain_afunix.js?v=fw1404-jb4";document.body.appendChild(m);
+  m.src="./chain_afunix.js?v=fw1404-jb5";
+  m.onerror=function(){
+    if(typeof window.__gr1404ShowError==="function")
+      window.__gr1404ShowError("chain module failed to load - check the connection, then tap RELOAD");
+  };
+  document.body.appendChild(m);
 })();
 </script>
 </body>
