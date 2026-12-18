@@ -29,11 +29,15 @@
     -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px 20px 52px}
   h1{margin:0;font-size:32px;letter-spacing:1px;font-weight:bold;text-align:center;
     color:#39ff14;text-shadow:0 0 14px rgba(57,255,20,.45),0 0 28px rgba(57,255,20,.22)}
-  #henbtn,#goldbtn{margin-top:22px;width:70vw;max-width:420px;padding:24px 12px;
+  #henbtn,#goldbtn{margin-top:22px;width:70vw;max-width:420px;min-height:108px;padding:14px 12px;
     border:1px solid #3f7d69;border-radius:14px;background:#101a20;
-    font-size:38px;font-weight:bold;letter-spacing:3px}
+    font-size:38px;font-weight:bold;letter-spacing:3px;
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
   #henbtn{color:#65e6b3}
   #goldbtn{color:#e6c565;border-color:#7d6f3f}
+  #goldbtn .ghdiamond{display:block;height:80px;width:auto;max-width:80%;pointer-events:none}
   #henbtn:focus{outline:3px solid #65e6b3}
   #goldbtn:focus{outline:3px solid #e6c565}
   #henbtn[disabled],#goldbtn[disabled]{color:#9aa6b2;border-color:#39454f}
@@ -212,7 +216,13 @@
     hideReload();
     if(window.__cleanBar){ try{ window.__cleanBar(); }catch(e){} } /* settings are read; tidy up */
     hb.disabled=false;hb.textContent="HEN";
-    gb.disabled=false;gb.textContent="GOLDHEN";
+    gb.disabled=false;gb.textContent="";
+    var gh=document.createElement("img");
+    gh.className="ghdiamond";gh.src="diamond-logo.png";gh.alt="GOLDHEN";
+    gh.draggable=false;
+    gb.appendChild(gh);
+    gb.setAttribute("title","GOLDHEN");
+    gb.setAttribute("aria-label","GOLDHEN");
     setStat("","");
     try{hb.focus();}catch(e){}
   }
