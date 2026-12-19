@@ -37,8 +37,9 @@
   // Two payloads, one loader: H4.load('hen') uses patches/hen_1404_v2.bin
   // (same blob as bin/hen_1404.bin, sha 15bcd0bb..), H4.load('goldhen')
   // uses bin/goldhen_b19.bin (rebuilt: the encrypted stage2's 256x256
-  // DXT5 GOLD HEN top-menu tile at 0x77040 is swapped for the diamond;
-  // re-zlibbed and re-ChaCha20'd, sha 5b1ba5a3..). Each has its own allowlist.
+  // DXT5 GOLD HEN top-menu tile at 0x77040 is swapped for the diamond, and
+  // the startup toast now reads "DiamHen Loaded Successfully <3";
+  // re-zlibbed and re-ChaCha20'd, sha 8e73f358..). Each has its own allowlist.
   var CH = 0x10000;
   var PROFILES = {
     hen: {
@@ -49,12 +50,12 @@
       sha: "15bcd0bb546e2164e2640bcded2fa8835d4f769b5043288c9636bc7ec37210fe",
     },
     goldhen: {
-      url: "bin/goldhen_b19.bin?v=diamond1",
+      url: "bin/goldhen_b19.bin?v=diamhen1",
       bytes: 324984,
       entry: 0x16ab,
       chunks: 5,
-      sum: 0x25e5333,
-      sha: "5b1ba5a3e13152239563961974c155b4b9e8f0d9e054546a2ac98815b784ffb3",
+      sum: 0x25e29c3,
+      sha: "8e73f358de00151a83e8e288e022611a6031bd9597e6e7dcaff02617a9aee632",
     },
   };
 

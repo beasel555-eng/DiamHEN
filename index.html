@@ -54,6 +54,30 @@
     border-radius:10px;background:#1a1610;color:#e6c565;font-size:15px;font-weight:bold;
     letter-spacing:1px;cursor:pointer}
   #reloadbtn:focus{outline:3px solid #e6c565}
+  #themebtn{margin-top:12px;padding:10px 24px;border:1px solid #3f7d69;border-radius:10px;
+    background:#101a20;color:#65e6b3;font-size:15px;font-weight:bold;letter-spacing:1px;
+    cursor:pointer}
+  #themebtn:focus{outline:3px solid #65e6b3}
+  #themepanel{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(4,7,11,.9);
+    padding:22px 14px 34px}
+  #themepanel.open{display:block}
+  #themebox{max-width:660px;margin:0 auto;padding:20px 22px;border:1px solid #7d6f3f;
+    border-radius:14px;background:#0e151b;color:#dfe8ee;font-size:15px;line-height:1.55;
+    text-align:left;-webkit-user-select:text;user-select:text}
+  #themebox h2{margin:0 0 6px;font-size:24px;letter-spacing:1px;color:#e6c565}
+  #themebox p{margin:8px 0}
+  #themebox .dl{display:block;margin:9px 0;padding:11px 14px;border:1px solid #3f7d69;
+    border-radius:10px;background:#101a20;color:#65e6b3;text-decoration:none;
+    font-weight:bold;word-break:break-all}
+  #themebox .dl:focus{outline:3px solid #65e6b3}
+  #themebox ol{margin:10px 0 14px;padding-left:22px}
+  #themebox li{margin:5px 0}
+  #themebox small{color:#8fa3b3}
+  #themeclose{display:block;margin:14px auto 0;padding:9px 26px;border:1px solid #7d6f3f;
+    border-radius:10px;background:#1a1610;color:#e6c565;font-size:14px;font-weight:bold;
+    letter-spacing:1px;cursor:pointer}
+  #themeclose:focus{outline:3px solid #e6c565}
   footer{position:fixed;left:0;right:0;bottom:12px;z-index:2;text-align:center;
     font-size:13px;letter-spacing:.3px;color:#8fa3b3;pointer-events:none}
 </style>
@@ -69,7 +93,26 @@
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
   <button id="reloadbtn" type="button">RELOAD</button>
+  <button id="themebtn" type="button">PS2 LEGACY THEME</button>
 </main>
+<div id="themepanel" aria-hidden="true">
+  <div id="themebox">
+    <h2>PS2 Legacy Theme</h2>
+    <p>Official split theme package. Install <b>Legacy_-_Dynamic_1.pkg</b> first, then <b>Legacy_-_Dynamic_2.pkg</b>.</p>
+    <a class="dl" href="themes/Legacy_-_Dynamic_1.pkg" download>Download Legacy_-_Dynamic_1.pkg <small>(128 KB &mdash; base Legacy Dashboard Theme)</small></a>
+    <a class="dl" href="themes/Legacy_-_Dynamic_2.pkg" download>Download Legacy_-_Dynamic_2.pkg <small>(13.5 MB &mdash; Legacy Dynamic Theme)</small></a>
+    <p><b>Install on PS4:</b></p>
+    <ol>
+      <li>On a PC, download both <b>.pkg</b> files and copy them to the root of a FAT32/exFAT USB drive (or to <b>/data/pkg</b> on the PS4).</li>
+      <li>On the PS4 open <b>GoldHEN &rarr; Debug Settings &rarr; Package Installer</b>.</li>
+      <li>Install <b>Legacy_-_Dynamic_1.pkg</b> first, then <b>Legacy_-_Dynamic_2.pkg</b>.</li>
+      <li>If part 2 refuses to install, reboot, re-run the jailbreak, then install part 2 again.</li>
+      <li>Open <b>Settings &rarr; Themes &rarr; Legacy Dynamic Theme</b>.</li>
+    </ol>
+    <p><small>The official theme persists after reboot. Your GoldHEN diamond logo and current system icons stay unchanged.</small></p>
+    <button id="themeclose" type="button">CLOSE</button>
+  </div>
+</div>
 <footer>Built and Developed By DiamondMxdz :)</footer>
 
 <script>
@@ -407,6 +450,19 @@
       },1000);
     });
   }
+  var tb=document.getElementById("themebtn"),
+      tp=document.getElementById("themepanel"),
+      tc=document.getElementById("themeclose");
+  function themeOpen(open){
+    if(!tp)return;
+    tp.className=open?"open":"";
+    try{tp.setAttribute("aria-hidden",open?"false":"true");}catch(e){}
+    if(open&&tc){try{tc.focus();}catch(e){}}
+    else if(!open&&tb){try{tb.focus();}catch(e){}}
+  }
+  if(tb)tb.onclick=function(){themeOpen(true);};
+  if(tc)tc.onclick=function(){themeOpen(false);};
+  if(tp)tp.onclick=function(ev){ if(ev&&ev.target===tp) themeOpen(false); };
   hb.onclick=function(){run(hb,"hen");};
   gb.onclick=function(){run(gb,"goldhen");};
 })();
