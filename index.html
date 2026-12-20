@@ -44,7 +44,7 @@
     #social .sname{font-size:13px;letter-spacing:.4px}
     #social svg.soc{width:18px;height:18px;margin-left:5px}
   }
-  #btn1402{margin-top:4px;width:70vw;max-width:420px;min-height:64px;padding:10px 14px;
+  #btn1402,#henbtn,#goldbtn{margin-top:4px;width:70vw;max-width:420px;min-height:64px;padding:10px 14px;
     border:1px solid #b08a35;border-radius:14px;
     background:-webkit-linear-gradient(top,#261d0a,#0f0b04);
     background:linear-gradient(180deg,#261d0a,#0f0b04);
@@ -55,47 +55,23 @@
     cursor:pointer;
     -webkit-box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08);
     box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08)}
-  #btn1402 .ghmini{display:block;height:34px;width:auto;margin-right:12px;pointer-events:none;
+  #henbtn,#goldbtn{margin-top:18px}
+  #btn1402 .ghmini,#henbtn .ghdiamond,#goldbtn .ghdiamond{display:block;height:34px;width:auto;margin-right:12px;pointer-events:none;
     -webkit-filter:drop-shadow(0 0 7px rgba(255,214,90,.70));
     filter:drop-shadow(0 0 7px rgba(255,214,90,.70))}
   #btn1402:focus{outline:3px solid #e6c565}
-  #henbtn,#goldbtn{margin-top:18px;width:70vw;max-width:420px;min-height:64px;padding:10px 14px;
-    border:1px solid #3f7d69;border-radius:14px;background:#101a20;
-    font-size:25px;font-weight:bold;letter-spacing:2px;line-height:1.1;
-    display:-webkit-box;display:-webkit-flex;display:flex;
-    -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-    margin-left:auto;margin-right:auto}
-  #henbtn{color:#d7b8ff;border-color:#8a5fe0;
-    background:-webkit-linear-gradient(top,#22163a,#0d0818);
-    background:linear-gradient(180deg,#22163a,#0d0818);
-    -webkit-box-shadow:0 0 18px rgba(160,96,255,.24),inset 0 0 14px rgba(160,96,255,.10);
-    box-shadow:0 0 18px rgba(160,96,255,.24),inset 0 0 14px rgba(160,96,255,.10)}
-  #goldbtn{color:#ffe08a;border-color:#b08a35;
-    background:-webkit-linear-gradient(top,#261d0a,#0f0b04);
-    background:linear-gradient(180deg,#261d0a,#0f0b04);
-    -webkit-box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08);
-    box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08)}
-  #henbtn:not([disabled]),#goldbtn:not([disabled]){cursor:pointer}
-  #goldbtn .ghdiamond{display:block;height:34px;width:auto;margin-right:12px;pointer-events:none;
-    -webkit-filter:drop-shadow(0 0 7px rgba(255,214,90,.70));
-    filter:drop-shadow(0 0 7px rgba(255,214,90,.70))}
   .cat{margin-top:16px;width:70vw;max-width:420px;display:-webkit-box;display:-webkit-flex;
     display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
   .cat span{font-size:12px;font-weight:bold;letter-spacing:2px;color:#a7f06a;
     padding:2px 12px;border:1px solid #3f7d69;border-radius:10px;background:rgba(16,26,32,.72);
     text-shadow:0 0 8px rgba(57,255,20,.35)}
-  #henbtn:focus{outline:3px solid #b78bff}
-  #goldbtn:focus{outline:3px solid #e6c565}
-  #henbtn[disabled],#goldbtn[disabled]{color:#9aa6b2;border-color:#39454f;background:#101a20;
+  #henbtn:focus,#goldbtn:focus{outline:3px solid #e6c565}
+  #henbtn[disabled],#goldbtn[disabled]{cursor:default}
+  #henbtn.done,#goldbtn.done{color:#62e28e;border-color:#2f8151;background:#0c1a12;
     -webkit-box-shadow:none;box-shadow:none}
-  #henbtn.done{color:#62e28e;border-color:#2f8151;
+  #henbtn.bad,#goldbtn.bad{color:#ff756d;border-color:#7a3834;background:#1b0e0c;
     -webkit-box-shadow:none;box-shadow:none}
-  #goldbtn.done{color:#62e28e;border-color:#2f8151;background:#0c1a12;
-    -webkit-box-shadow:none;box-shadow:none}
-  #henbtn.bad,#goldbtn.bad{color:#ff756d;border-color:#7a3834}
-  #goldbtn.bad{background:#1b0e0c;-webkit-box-shadow:none;box-shadow:none}
   #rail{width:70vw;max-width:420px;height:5px;margin-top:22px;background:#1b242c;
     border-radius:3px;overflow:hidden}
   #fill{height:100%;width:0;background:#65e6b3;-webkit-transition:width .3s;transition:width .3s}
@@ -171,8 +147,8 @@
   <h1>14.04 Webkit &gt; DiamondMxdz_</h1>
   <button id="btn1402" type="button"><img class="ghmini" src="diamond-logo.png" alt="">14.02 GoldHEN</button>
   <div class="cat" aria-hidden="true"><span>14.04 HEN</span></div>
-  <button id="henbtn" disabled>WAIT</button>
-  <button id="goldbtn" disabled>WAIT</button>
+  <button id="henbtn" type="button" disabled><img class="ghdiamond" src="diamond-logo.png" alt="">WAIT</button>
+  <button id="goldbtn" type="button" disabled><img class="ghdiamond" src="diamond-logo.png" alt="">WAIT</button>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
   <button id="reloadbtn" type="button">RELOAD</button>
@@ -345,13 +321,10 @@
     armed=true;clearInterval(arm);
     hideReload();
     if(window.__cleanBar){ try{ window.__cleanBar(); }catch(e){} } /* settings are read; tidy up */
-    hb.disabled=false;hb.textContent="HEN";
-    gb.disabled=false;gb.textContent="";
-    var gh=document.createElement("img");
-    gh.className="ghdiamond";gh.src="diamond-logo.png";gh.alt="GOLDHEN";
-    gh.draggable=false;
-    gb.appendChild(gh);
-    gb.appendChild(document.createTextNode("GOLDHEN"));
+    hb.disabled=false;setBtnText(hb,"HEN");
+    gb.disabled=false;setBtnText(gb,"GOLDHEN");
+    hb.setAttribute("title","HEN");
+    hb.setAttribute("aria-label","HEN");
     gb.setAttribute("title","GOLDHEN");
     gb.setAttribute("aria-label","GOLDHEN");
     setStat("","");
