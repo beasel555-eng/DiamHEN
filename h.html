@@ -59,27 +59,39 @@
     -webkit-filter:drop-shadow(0 0 7px rgba(255,214,90,.70));
     filter:drop-shadow(0 0 7px rgba(255,214,90,.70))}
   #btn1402:focus{outline:3px solid #e6c565}
-  #henbtn,#goldbtn{margin-top:22px;width:70vw;max-width:420px;min-height:108px;padding:14px 12px;
+  #henbtn,#goldbtn{margin-top:18px;width:70vw;max-width:420px;min-height:64px;padding:10px 14px;
     border:1px solid #3f7d69;border-radius:14px;background:#101a20;
-    font-size:38px;font-weight:bold;letter-spacing:3px;
+    font-size:25px;font-weight:bold;letter-spacing:2px;line-height:1.1;
     display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
-  #henbtn{color:#65e6b3}
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    margin-left:auto;margin-right:auto}
+  #henbtn{color:#d7b8ff;border-color:#8a5fe0;
+    background:-webkit-linear-gradient(top,#22163a,#0d0818);
+    background:linear-gradient(180deg,#22163a,#0d0818);
+    -webkit-box-shadow:0 0 18px rgba(160,96,255,.24),inset 0 0 14px rgba(160,96,255,.10);
+    box-shadow:0 0 18px rgba(160,96,255,.24),inset 0 0 14px rgba(160,96,255,.10)}
   #goldbtn{color:#ffe08a;border-color:#b08a35;
     background:-webkit-linear-gradient(top,#261d0a,#0f0b04);
     background:linear-gradient(180deg,#261d0a,#0f0b04);
-    -webkit-box-shadow:0 0 22px rgba(230,197,101,.22),inset 0 0 16px rgba(230,197,101,.09);
-    box-shadow:0 0 22px rgba(230,197,101,.22),inset 0 0 16px rgba(230,197,101,.09)}
+    -webkit-box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08);
+    box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08)}
   #henbtn:not([disabled]),#goldbtn:not([disabled]){cursor:pointer}
-  #goldbtn .ghdiamond{display:block;height:88px;width:auto;max-width:82%;pointer-events:none;
-    -webkit-filter:drop-shadow(0 0 10px rgba(255,214,90,.75)) drop-shadow(0 0 24px rgba(255,180,40,.42));
-    filter:drop-shadow(0 0 10px rgba(255,214,90,.75)) drop-shadow(0 0 24px rgba(255,180,40,.42))}
-  #henbtn:focus{outline:3px solid #65e6b3}
+  #goldbtn .ghdiamond{display:block;height:34px;width:auto;margin-right:12px;pointer-events:none;
+    -webkit-filter:drop-shadow(0 0 7px rgba(255,214,90,.70));
+    filter:drop-shadow(0 0 7px rgba(255,214,90,.70))}
+  .cat{margin-top:16px;width:70vw;max-width:420px;display:-webkit-box;display:-webkit-flex;
+    display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+  .cat span{font-size:12px;font-weight:bold;letter-spacing:2px;color:#a7f06a;
+    padding:2px 12px;border:1px solid #3f7d69;border-radius:10px;background:rgba(16,26,32,.72);
+    text-shadow:0 0 8px rgba(57,255,20,.35)}
+  #henbtn:focus{outline:3px solid #b78bff}
   #goldbtn:focus{outline:3px solid #e6c565}
   #henbtn[disabled],#goldbtn[disabled]{color:#9aa6b2;border-color:#39454f;background:#101a20;
     -webkit-box-shadow:none;box-shadow:none}
-  #henbtn.done{color:#62e28e;border-color:#2f8151}
+  #henbtn.done{color:#62e28e;border-color:#2f8151;
+    -webkit-box-shadow:none;box-shadow:none}
   #goldbtn.done{color:#62e28e;border-color:#2f8151;background:#0c1a12;
     -webkit-box-shadow:none;box-shadow:none}
   #henbtn.bad,#goldbtn.bad{color:#ff756d;border-color:#7a3834}
@@ -119,8 +131,21 @@
     border-radius:10px;background:#1a1610;color:#e6c565;font-size:14px;font-weight:bold;
     letter-spacing:1px;cursor:pointer}
   #themeclose:focus{outline:3px solid #e6c565}
+  @-webkit-keyframes neonflash{
+    0%{color:#39ff14;text-shadow:0 0 6px #39ff14,0 0 14px rgba(57,255,20,.85)}
+    25%{color:#25f4ee;text-shadow:0 0 6px #25f4ee,0 0 14px rgba(37,244,238,.85)}
+    50%{color:#ff2bd6;text-shadow:0 0 6px #ff2bd6,0 0 14px rgba(255,43,214,.85)}
+    75%{color:#ffe14a;text-shadow:0 0 6px #ffe14a,0 0 14px rgba(255,225,74,.85)}
+    100%{color:#39ff14;text-shadow:0 0 6px #39ff14,0 0 14px rgba(57,255,20,.85)}}
+  @keyframes neonflash{
+    0%{color:#39ff14;text-shadow:0 0 6px #39ff14,0 0 14px rgba(57,255,20,.85)}
+    25%{color:#25f4ee;text-shadow:0 0 6px #25f4ee,0 0 14px rgba(37,244,238,.85)}
+    50%{color:#ff2bd6;text-shadow:0 0 6px #ff2bd6,0 0 14px rgba(255,43,214,.85)}
+    75%{color:#ffe14a;text-shadow:0 0 6px #ffe14a,0 0 14px rgba(255,225,74,.85)}
+    100%{color:#39ff14;text-shadow:0 0 6px #39ff14,0 0 14px rgba(57,255,20,.85)}}
   footer{position:fixed;left:0;right:0;bottom:12px;z-index:2;text-align:center;
-    font-size:13px;letter-spacing:.3px;color:#8fa3b3;pointer-events:none}
+    font-size:13px;font-weight:bold;letter-spacing:.3px;color:#39ff14;pointer-events:none;
+    -webkit-animation:neonflash .9s linear infinite;animation:neonflash .9s linear infinite}
 </style>
 </head>
 <body>
@@ -145,32 +170,31 @@
 <main>
   <h1>14.04 Webkit &gt; DiamondMxdz_</h1>
   <button id="btn1402" type="button"><img class="ghmini" src="diamond-logo.png" alt="">14.02 GoldHEN</button>
+  <div class="cat" aria-hidden="true"><span>14.04 HEN</span></div>
   <button id="henbtn" disabled>WAIT</button>
   <button id="goldbtn" disabled>WAIT</button>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
   <button id="reloadbtn" type="button">RELOAD</button>
-  <button id="themebtn" type="button">PS2 LEGACY THEME</button>
+  <button id="themebtn" type="button">DiamHEN THEME</button>
 </main>
 <div id="themepanel" aria-hidden="true">
   <div id="themebox">
-    <h2>PS2 Legacy Theme</h2>
-    <p>Official split theme package. Install <b>Legacy_-_Dynamic_1.pkg</b> first, then <b>Legacy_-_Dynamic_2.pkg</b>.</p>
-    <a class="dl" href="themes/Legacy_-_Dynamic_1.pkg" download>Download Legacy_-_Dynamic_1.pkg <small>(128 KB &mdash; base Legacy Dashboard Theme)</small></a>
-    <a class="dl" href="themes/Legacy_-_Dynamic_2.pkg" download>Download Legacy_-_Dynamic_2.pkg <small>(13.5 MB &mdash; Legacy Dynamic Theme)</small></a>
+    <h2>DiamHEN Theme</h2>
+    <p><b>DiamHEN</b> is a dynamic PS4 theme: PS2 Legacy purple styling, purple function icons, neon multicolor power glyph and social strip, and a 24-frame animated background.</p>
+    <a class="dl" href="themes/DiamHEN.pkg" download>Download DiamHEN.pkg <small>(12.7 MB &mdash; PS4 dynamic theme package)</small></a>
     <p><b>Install on PS4:</b></p>
     <ol>
-      <li>On a PC, download both <b>.pkg</b> files and copy them to the root of a FAT32/exFAT USB drive (or to <b>/data/pkg</b> on the PS4).</li>
-      <li>On the PS4 open <b>GoldHEN &rarr; Debug Settings &rarr; Package Installer</b>.</li>
-      <li>Install <b>Legacy_-_Dynamic_1.pkg</b> first, then <b>Legacy_-_Dynamic_2.pkg</b>.</li>
-      <li>If part 2 refuses to install, reboot, re-run the jailbreak, then install part 2 again.</li>
-      <li>Open <b>Settings &rarr; Themes &rarr; Legacy Dynamic Theme</b>.</li>
+      <li>On a PC, download <b>DiamHEN.pkg</b> and copy it to the root of a FAT32/exFAT USB drive (or to <b>/data/pkg</b> on the PS4).</li>
+      <li>On the PS4 open <b>GoldHEN &rarr; Debug Settings &rarr; Package Installer</b> (or <b>Settings &rarr; Debug Settings &rarr; Package Installer</b>) and install <b>DiamHEN.pkg</b>.</li>
+      <li>Open <b>Settings &rarr; Themes &rarr; DiamHEN</b> and select it.</li>
+      <li><b>Persistence:</b> the theme stays installed and selected after a normal reboot. If the theme resets after a reboot, re-run <b>GoldHEN</b> (or HEN), then open <b>Settings &rarr; Themes &rarr; DiamHEN</b> and select it again.</li>
     </ol>
-    <p><small>The official theme persists after reboot. Your GoldHEN diamond logo and current system icons stay unchanged.</small></p>
+    <p><small>Package ID: UP9000-CUSA99999_00-DIAMHENTHEME0001.</small></p>
     <button id="themeclose" type="button">CLOSE</button>
   </div>
 </div>
-<footer>Built and Developed By DiamondMxdz :)</footer>
+<footer>Developed By DiamondMxdz :)</footer>
 
 <script>
 /* ES5 ONLY on purpose: this runs before anything else on the console.
@@ -310,6 +334,12 @@
     try{x.send(null);}catch(e){cb("xhr error");}
   }
 
+  function setBtnText(btn,txt){
+    var ic=btn.querySelector?btn.querySelector("img.ghdiamond"):null;
+    btn.textContent="";
+    if(ic)btn.appendChild(ic);
+    if(txt)btn.appendChild(document.createTextNode(txt));
+  }
   function armNow(){
     if(armed||pressed)return;
     armed=true;clearInterval(arm);
@@ -321,6 +351,7 @@
     gh.className="ghdiamond";gh.src="diamond-logo.png";gh.alt="GOLDHEN";
     gh.draggable=false;
     gb.appendChild(gh);
+    gb.appendChild(document.createTextNode("GOLDHEN"));
     gb.setAttribute("title","GOLDHEN");
     gb.setAttribute("aria-label","GOLDHEN");
     setStat("","");
@@ -474,7 +505,7 @@
     if(btn.disabled||pressed)return;
     pressed=true;hideReload();
     hb.disabled=true;gb.disabled=true;
-    btn.textContent="RUN";
+    setBtnText(btn,"RUN");
     setStat("","");
     if(!serverMode){runStatic(btn,kind);return;}
     get("/jb?payload="+kind,function(st,j){
@@ -490,16 +521,16 @@
           var tot=k.total||7;
           f.style.width=Math.round((k.step||0)/tot*100)+"%";
           if(k.state==="running"){
-            btn.textContent="RUN "+(k.step||0)+"/"+tot;
+            setBtnText(btn,"RUN "+(k.step||0)+"/"+tot);
             s.textContent=k.phase||"";
           }else if(k.state==="done"){
             clearInterval(poll);
             f.className="done";f.style.width="100%";
-            btn.className="done";btn.textContent="DONE";
+            btn.className="done";setBtnText(btn,"DONE");
             s.className="ok";s.textContent=(k.payload||kind)+" launched";
           }else if(k.state==="failed"){
             clearInterval(poll);
-            f.className="bad";btn.className="bad";btn.textContent="STOP";
+            f.className="bad";btn.className="bad";setBtnText(btn,"STOP");
             s.className="bad";s.textContent=k.err||"stopped";
             showReload();
           }
