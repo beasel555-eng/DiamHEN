@@ -45,7 +45,7 @@
     #social .sname{font-size:13px;letter-spacing:.4px}
     #social svg.soc{width:18px;height:18px;margin-left:5px}
   }
-  #btn1402,#henbtn,#goldbtn{margin-top:4px;width:70vw;max-width:420px;min-height:64px;padding:10px 14px;
+  #btn1402,#group1404{margin-top:4px;width:70vw;max-width:420px;min-height:64px;padding:10px 14px;
     border:1px solid #b08a35;border-radius:14px;
     background:-webkit-linear-gradient(top,#261d0a,#0f0b04);
     background:linear-gradient(180deg,#261d0a,#0f0b04);
@@ -53,13 +53,23 @@
     display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-align:center;-webkit-align-items:center;align-items:center;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-    cursor:pointer;
     -webkit-box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08);
     box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08)}
-  #henbtn,#goldbtn{margin-top:18px}
-  #btn1402 .ghmini,#henbtn .ghdiamond,#goldbtn .ghdiamond{display:block;height:34px;width:auto;margin-right:12px;pointer-events:none;
+  #btn1402{cursor:pointer}
+  #group1404{margin-top:18px;cursor:default}
+  #btn1402 .ghmini,#group1404 .ghdiamond{display:block;height:34px;width:auto;margin-right:12px;pointer-events:none;
     -webkit-filter:drop-shadow(0 0 7px rgba(255,214,90,.70));
     filter:drop-shadow(0 0 7px rgba(255,214,90,.70))}
+  #group1404 .segsep{display:block;width:1px;height:36px;margin-right:12px;
+    background:rgba(255,224,138,.35);pointer-events:none}
+  #group1404 .segs{display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+  #henbtn,#goldbtn{display:block;margin:0;padding:0 4px;border:0;background:transparent;
+    -webkit-appearance:none;appearance:none;text-align:left;
+    color:#ffe08a;font:bold 18px/1.2 Arial,sans-serif;letter-spacing:1.5px;
+    cursor:pointer;white-space:nowrap;-webkit-box-shadow:none;box-shadow:none}
   #btn1402:focus{outline:3px solid #e6c565}
   .cat{margin-top:16px;width:70vw;max-width:420px;display:-webkit-box;display:-webkit-flex;
     display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;
@@ -67,12 +77,10 @@
   .cat span{font-size:12px;font-weight:bold;letter-spacing:2px;color:#a7f06a;
     padding:2px 12px;border:1px solid #3f7d69;border-radius:10px;background:rgba(16,26,32,.72);
     text-shadow:0 0 8px rgba(57,255,20,.35)}
-  #henbtn:focus,#goldbtn:focus{outline:3px solid #e6c565}
+  #henbtn:focus,#goldbtn:focus{outline:2px solid #e6c565;outline-offset:1px;border-radius:4px}
   #henbtn[disabled],#goldbtn[disabled]{cursor:default}
-  #henbtn.done,#goldbtn.done{color:#62e28e;border-color:#2f8151;background:#0c1a12;
-    -webkit-box-shadow:none;box-shadow:none}
-  #henbtn.bad,#goldbtn.bad{color:#ff756d;border-color:#7a3834;background:#1b0e0c;
-    -webkit-box-shadow:none;box-shadow:none}
+  #henbtn.done,#goldbtn.done{color:#62e28e}
+  #henbtn.bad,#goldbtn.bad{color:#ff756d}
   #rail{width:70vw;max-width:420px;height:5px;margin-top:22px;background:#1b242c;
     border-radius:3px;overflow:hidden}
   #fill{height:100%;width:0;background:#65e6b3;-webkit-transition:width .3s;transition:width .3s}
@@ -148,8 +156,14 @@
   <h1>14.04 DiamHEN &gt; DiamondMxdz_</h1>
   <button id="btn1402" type="button"><img class="ghmini" src="diamond-logo.png" alt="">14.02 DiamHEN</button>
   <div class="cat" aria-hidden="true"><span>14.04 HEN</span></div>
-  <button id="henbtn" type="button" disabled title="Available on PS4" aria-label="HEN"><img class="ghdiamond" src="diamond-logo.png" alt="">HEN</button>
-  <button id="goldbtn" type="button" disabled title="Available on PS4" aria-label="14.04 DiamHEN"><img class="ghdiamond" src="diamond-logo.png" alt="">14.04 DiamHEN</button>
+  <div id="group1404">
+    <img class="ghdiamond" src="diamond-logo.png" alt="">
+    <span class="segsep" aria-hidden="true"></span>
+    <div class="segs">
+      <button id="henbtn" type="button" disabled title="Available on PS4" aria-label="HEN">HEN</button>
+      <button id="goldbtn" type="button" disabled title="Available on PS4" aria-label="14.04 DiamHEN">14.04 DiamHEN</button>
+    </div>
+  </div>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
   <button id="reloadbtn" type="button">RELOAD</button>
