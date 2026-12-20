@@ -60,12 +60,6 @@
     -webkit-filter:drop-shadow(0 0 7px rgba(255,214,90,.70));
     filter:drop-shadow(0 0 7px rgba(255,214,90,.70))}
   #btn1402:focus{outline:3px solid #e6c565}
-  .cat{margin-top:16px;width:70vw;max-width:420px;display:-webkit-box;display:-webkit-flex;
-    display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
-  .cat span{font-size:12px;font-weight:bold;letter-spacing:2px;color:#a7f06a;
-    padding:2px 12px;border:1px solid #3f7d69;border-radius:10px;background:rgba(16,26,32,.72);
-    text-shadow:0 0 8px rgba(57,255,20,.35)}
   #henbtn:focus,#goldbtn:focus{outline:3px solid #e6c565}
   #henbtn[disabled],#goldbtn[disabled]{cursor:default}
   #henbtn.done,#goldbtn.done{color:#62e28e;border-color:#2f8151;background:#0c1a12;
@@ -146,9 +140,8 @@
 <main>
   <h1>14.04 Webkit &gt; DiamondMxdz_</h1>
   <button id="btn1402" type="button"><img class="ghmini" src="diamond-logo.png" alt="">14.02 GoldHEN</button>
-  <div class="cat" aria-hidden="true"><span>14.04 HEN</span></div>
-  <button id="henbtn" type="button" disabled><img class="ghdiamond" src="diamond-logo.png" alt="">WAIT</button>
-  <button id="goldbtn" type="button" disabled><img class="ghdiamond" src="diamond-logo.png" alt="">WAIT</button>
+  <button id="henbtn" type="button" disabled title="Available on PS4" aria-label="HEN"><img class="ghdiamond" src="diamond-logo.png" alt="">HEN</button>
+  <button id="goldbtn" type="button" disabled title="Available on PS4" aria-label="GOLDHEN"><img class="ghdiamond" src="diamond-logo.png" alt="">GOLDHEN</button>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
   <button id="reloadbtn" type="button">RELOAD</button>
@@ -342,6 +335,7 @@
      At 240s we show a hint + RELOAD button but keep polling, so the buttons
      still arm the instant __gr1404ReplUp appears. */
   var waited=0;
+  var isPS4=/PlayStation/i.test(navigator.userAgent||"");
   var arm=setInterval(function(){
     if(armed||pressed){clearInterval(arm);return;}
     waited+=1000;
@@ -355,6 +349,7 @@
         serverMode=false;
         window.__gr1404LogNet=false;
         if(window.__gr1404ReplUp===true){armNow();return;}
+        if(!isPS4){setStat("PC preview - HEN and GOLDHEN run on PS4","");return;}
       }
       if(!armed&&!slowShown&&waited>=30000){
         slowShown=true;
