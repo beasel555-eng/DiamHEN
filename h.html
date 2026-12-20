@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>14.04 Webkit &gt; DiamondMxdz_</title>
+<title>DiamHEN WebKit</title>
 <style>
   *{-webkit-box-sizing:border-box;box-sizing:border-box}
   html,body{margin:0;height:100%;overflow:hidden}
@@ -60,6 +60,12 @@
     -webkit-filter:drop-shadow(0 0 7px rgba(255,214,90,.70));
     filter:drop-shadow(0 0 7px rgba(255,214,90,.70))}
   #btn1402:focus{outline:3px solid #e6c565}
+  .cat{margin-top:16px;width:70vw;max-width:420px;display:-webkit-box;display:-webkit-flex;
+    display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+  .cat span{font-size:12px;font-weight:bold;letter-spacing:2px;color:#a7f06a;
+    padding:2px 12px;border:1px solid #3f7d69;border-radius:10px;background:rgba(16,26,32,.72);
+    text-shadow:0 0 8px rgba(57,255,20,.35)}
   #henbtn:focus,#goldbtn:focus{outline:3px solid #e6c565}
   #henbtn[disabled],#goldbtn[disabled]{cursor:default}
   #henbtn.done,#goldbtn.done{color:#62e28e;border-color:#2f8151;background:#0c1a12;
@@ -138,10 +144,11 @@
 </div>
 <div id="state"></div><div id="out"></div>
 <main>
-  <h1>14.04 Webkit &gt; DiamondMxdz_</h1>
+  <h1>DiamHEN WebKit</h1>
   <button id="btn1402" type="button"><img class="ghmini" src="diamond-logo.png" alt="">14.02 GoldHEN</button>
+  <div class="cat" aria-hidden="true"><span>14.04 HEN</span></div>
   <button id="henbtn" type="button" disabled title="Available on PS4" aria-label="HEN"><img class="ghdiamond" src="diamond-logo.png" alt="">HEN</button>
-  <button id="goldbtn" type="button" disabled title="Available on PS4" aria-label="GOLDHEN"><img class="ghdiamond" src="diamond-logo.png" alt="">GOLDHEN</button>
+  <button id="goldbtn" type="button" disabled title="Available on PS4" aria-label="14.04 DiamHEN"><img class="ghdiamond" src="diamond-logo.png" alt="">14.04 DiamHEN</button>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
   <button id="reloadbtn" type="button">RELOAD</button>
@@ -315,11 +322,11 @@
     hideReload();
     if(window.__cleanBar){ try{ window.__cleanBar(); }catch(e){} } /* settings are read; tidy up */
     hb.disabled=false;setBtnText(hb,"HEN");
-    gb.disabled=false;setBtnText(gb,"GOLDHEN");
+    gb.disabled=false;setBtnText(gb,"14.04 DiamHEN");
     hb.setAttribute("title","HEN");
     hb.setAttribute("aria-label","HEN");
-    gb.setAttribute("title","GOLDHEN");
-    gb.setAttribute("aria-label","GOLDHEN");
+    gb.setAttribute("title","14.04 DiamHEN");
+    gb.setAttribute("aria-label","14.04 DiamHEN");
     setStat("","");
     try{hb.focus();}catch(e){}
   }
@@ -349,7 +356,7 @@
         serverMode=false;
         window.__gr1404LogNet=false;
         if(window.__gr1404ReplUp===true){armNow();return;}
-        if(!isPS4){setStat("PC preview - HEN and GOLDHEN run on PS4","");return;}
+        if(!isPS4){setStat("PC preview - HEN and 14.04 DiamHEN run on PS4","");return;}
       }
       if(!armed&&!slowShown&&waited>=30000){
         slowShown=true;
@@ -412,7 +419,7 @@
   }
 
   function runStatic(btn,kind){
-    var pl=kind==="goldhen"?"GOLDHEN":"HEN";
+    var pl=kind==="goldhen"?"14.04 DiamHEN":"HEN";
     var steps=[
       ["kernel chain + .text patches","stages/01_fire_bh.js",null,
        ['"JLE":true','"bad":0,"sy_call":true']],
