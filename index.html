@@ -541,12 +541,12 @@
   if(btn1402)btn1402.onclick=function(){ try{ window.location.href="https://beasel555-eng.github.io/1402Webkit/"; }catch(e){} };
   if(open1404&&panel1404)open1404.onclick=function(){
     if(pressed)return;
-    var open=panel1404.className.indexOf("open")<0;
-    panel1404.className=open?"open":"";
-    open1404.className=open?"open":"";
-    try{panel1404.setAttribute("aria-hidden",open?"false":"true");}catch(e){}
-    try{open1404.setAttribute("aria-expanded",open?"true":"false");}catch(e){}
-    if(open){try{hb.focus();}catch(e){}}
+    panel1404.className="open";
+    try{panel1404.setAttribute("aria-hidden","false");}catch(e){}
+    try{open1404.setAttribute("aria-expanded","true");}catch(e){}
+    if(btn1402)btn1402.style.display="none";
+    open1404.style.display="none";
+    try{hb.focus();}catch(e){}
   };
   hb.onclick=function(){run(hb,"hen");};
   gb.onclick=function(){run(gb,"goldhen");};
