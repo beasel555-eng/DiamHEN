@@ -814,6 +814,31 @@ let allDone = false,
     }
     const fwKey = key || "unknown";
 
+    // 14.05 FontFace UAF probe: engine fingerprint + CSSFontFace reclaim test.
+    // Routed here when ?probe=font (set by PROBE1405 in index.html/h.html).
+    if (params.get("probe") === "font") {
+      state("probing 14.05 FontFace UAF...", "warn");
+      try {
+        await import("./fontprobe.js?v=1405-font1");
+        if (typeof window.__runFontProbe === "function") {
+          await window.__runFontProbe(mark);
+        } else {
+          mark("FONT-PROBE", "runner missing");
+        }
+      } catch (eFp) {
+        mark(
+          "FONT-PROBE-THREW",
+          (eFp && eFp.name ? eFp.name + ":" : "") +
+            (eFp && eFp.message ? eFp.message : String(eFp)),
+        );
+      }
+      try { if (window.PHLog && window.PHLog.flushRelay) window.PHLog.flushRelay(); } catch (eFl) {}
+      allDone = true;
+      try { clearInterval(watchdog); } catch (eW) {}
+      try { finishUI(false); } catch (eUi) {}
+      return;
+    }
+
     
     
     
