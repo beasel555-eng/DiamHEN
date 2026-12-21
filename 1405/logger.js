@@ -10,6 +10,8 @@
 
   var ENDPOINT = "ag_log";
   var RELAY = "https://ntfy.sh/diamhen-1405-log-7q4m2v9c";
+  var RELAY_WH = "https://webhook.site/5bf075e3-83c3-4e77-909e-eb63b03cca11";
+  var RELAY_GET = RELAY + "/publish?message=";
   var RELAY_ENABLED = (function () {
     try {
       var q = new URLSearchParams(location.search);
@@ -35,6 +37,36 @@
 
   var relayQueue = [];
   var relayBusy = false;
+  var relayStats = {
+    post: 0, postErr: 0, img: 0, wh: 0, whErr: 0, beacon: 0, lastErr: "",
+  };
+  var relayEl = null;
+
+  function showRelayStatus() {
+    try {
+      if (!relayEl && document.body) {
+        relayEl = document.createElement("div");
+        relayEl.id = "phRelay";
+        relayEl.style.cssText =
+          "position:fixed;left:6px;bottom:6px;z-index:2147483647;" +
+          "font:11px/1.3 monospace;color:#7dff7d;background:rgba(0,0,0,.72);" +
+          "padding:2px 6px;border-radius:4px;max-width:96vw;" +
+          "white-space:pre-wrap;pointer-events:none";
+        document.body.appendChild(relayEl);
+      }
+      if (relayEl) {
+        relayEl.textContent =
+          "RELAY q=" + relayQueue.length +
+          " post=" + relayStats.post + "/e" + relayStats.postErr +
+          " img=" + relayStats.img +
+          " wh=" + relayStats.wh + "/e" + relayStats.whErr +
+          " bc=" + relayStats.beacon +
+          (relayStats.lastErr
+            ? " " + String(relayStats.lastErr).slice(0, 60)
+            : "");
+      }
+    } catch (e) {}
+  }
 
   function pad(n, w) {
     n = String(n);
@@ -104,25 +136,75 @@
     send(batch);
   }
 
-  function relayPost(text, beacon) {
-    if (!RELAY_ENABLED || !text) return false;
+  function relayImgLine(line) {
     try {
-      if (beacon && navigator && navigator.sendBeacon) {
-        if (navigator.sendBeacon(RELAY, text)) return true;
+      var step = 900;
+      for (var i = 0; i < line.length; i += step) {
+        var part = line.slice(i, i + step);
+        var img = new Image();
+        img.onload = img.onerror = function () {};
+        img.src = RELAY_GET + encodeURIComponent(part);
+        relayStats.img++;
       }
-    } catch (e) {}
+    } catch (e) {
+      relayStats.lastErr = "img:" + (e && e.name ? e.name : "err");
+    }
+  }
+
+  function relayFetchPost(url, text, okKey, errKey) {
+    if (typeof fetch !== "function") return false;
     try {
-      fetch(RELAY, {
+      fetch(url, {
         method: "POST",
         mode: "no-cors",
         body: text,
         keepalive: true,
         cache: "no-store",
-      }).catch(function () {});
+      })
+        .then(function () {
+          relayStats[okKey]++;
+          showRelayStatus();
+        })
+        .catch(function (e) {
+          relayStats[errKey]++;
+          if (!relayStats.lastErr) {
+            relayStats.lastErr = "f:" + (e && e.name ? e.name : "err");
+          }
+          showRelayStatus();
+        });
       return true;
     } catch (e) {
+      relayStats[errKey]++;
+      relayStats.lastErr = "f0:" + (e && e.name ? e.name : "err");
       return false;
     }
+  }
+
+  function relayPost(text, beacon) {
+    if (!RELAY_ENABLED || !text) return false;
+    var sent = false;
+    if (beacon && navigator && navigator.sendBeacon) {
+      try {
+        if (navigator.sendBeacon(RELAY, text)) {
+          relayStats.beacon++;
+          sent = true;
+        }
+      } catch (e) {}
+      try {
+        if (navigator.sendBeacon(RELAY_WH, text)) {
+          relayStats.beacon++;
+          sent = true;
+        }
+      } catch (e) {}
+    }
+    if (relayFetchPost(RELAY, text, "post", "postErr")) sent = true;
+    if (relayFetchPost(RELAY_WH, text, "wh", "whErr")) sent = true;
+    var parts = text.split("\n");
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i]) relayImgLine(parts[i]);
+    }
+    showRelayStatus();
+    return sent;
   }
 
   function relayChunks(finalFlush) {
@@ -169,6 +251,8 @@
   window.PHLog = {
     session: SESSION,
     relay: RELAY,
+    relayWh: RELAY_WH,
+    relayStats: relayStats,
     push: push,
     line: function () { return seq; },
     snapshot: function () { return queue.slice(); },

@@ -1,7 +1,7 @@
-import { establishPrimitive } from "./core.js?v=1405-relay1";
-import { installWindowP, pairStatus } from "./mem.js?v=1405-relay1";
-import { int64 } from "./int64.js?v=1405-relay1";
-import { offsetsFor, PS4 } from "./ps4_offsets.js?v=1405-relay1";
+import { establishPrimitive } from "./core.js?v=1405-relay2";
+import { installWindowP, pairStatus } from "./mem.js?v=1405-relay2";
+import { int64 } from "./int64.js?v=1405-relay2";
+import { offsetsFor, PS4 } from "./ps4_offsets.js?v=1405-relay2";
 
 const outEl = document.getElementById("out");
 const stateEl = document.getElementById("state");
