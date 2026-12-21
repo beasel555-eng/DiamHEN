@@ -1,7 +1,7 @@
-import { establishPrimitive } from "./core.js?v=1404-v345";
-import { installWindowP, pairStatus } from "./mem.js?v=1404-v345";
-import { int64 } from "./int64.js?v=1404-v345";
-import { offsetsFor, PS4 } from "./ps4_offsets.js?v=1404-v345";
+import { establishPrimitive } from "./core.js?v=1405-relay1";
+import { installWindowP, pairStatus } from "./mem.js?v=1405-relay1";
+import { int64 } from "./int64.js?v=1405-relay1";
+import { offsetsFor, PS4 } from "./ps4_offsets.js?v=1405-relay1";
 
 const outEl = document.getElementById("out");
 const stateEl = document.getElementById("state");
@@ -520,7 +520,7 @@ function terse(s) {
     if (m && m.index > 0) s = s.slice(0, m.index);
   }
   s = s.replace(/\s+$/, "");
-  if (s.length > 140) s = s.slice(0, 140) + "...";
+  if (s.length > 240) s = s.slice(0, 240) + "...";
   return s;
 }
 

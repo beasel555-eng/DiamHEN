@@ -608,7 +608,7 @@
   gb.onclick=function(){run(gb,"goldhen","14.04 DiamHEN");};
   /* 14.05 has no verified kernel stage yet: route both 14.05 choices to
      the v345 WebKit autocalibration probe hosted under 1405/. */
-  var PROBE1405="1405/launch.html?v=phantomhen-1404-v345&log=1&fw=14.05&probe=1&stop=primitive&attempts=8";
+  var PROBE1405="1405/launch.html?v=phantomhen-1405-relay1&log=1&fw=14.05&probe=1&stop=primitive&attempts=8&relay=1";
   function startProbe1405(btn){
     if(btn.disabled||pressed)return;
     pressed=true;hideReload();

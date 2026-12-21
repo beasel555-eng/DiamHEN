@@ -1,13 +1,21 @@
-/* PhantomHEN live logger.
+/* PhantomHEN live logger (14.05 probe copy).
  * Classic script: loads before the exploit module so it catches every line.
- * Batches log lines and POSTs them to /ag_log (the local host writes them to
- * phantomhen_live.log; live.html tails that file).  On a static host the POST
- * 404s harmlessly, so the on-page console still works.
+ * - local host: batches log lines and POSTs them to /ag_log
+ * - static host: /ag_log 404s harmlessly; the on-page console still works.
+ * - 14.05 probe: ALSO relays batches to a public ntfy topic so the log can
+ *   be inspected remotely on a GitHub Pages run.
  */
 (function () {
   "use strict";
 
   var ENDPOINT = "ag_log";
+  var RELAY = "https://ntfy.sh/diamhen-1405-log-7q4m2v9c";
+  var RELAY_ENABLED = (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      return q.get("relay") !== "0";
+    } catch (e) { return true; }
+  })();
   var SESSION = (function () {
     try {
       var s = sessionStorage.getItem("ph_session");
@@ -24,6 +32,9 @@
   var queue = [];
   var sending = false;
   var seq = 0;
+
+  var relayQueue = [];
+  var relayBusy = false;
 
   function pad(n, w) {
     n = String(n);
@@ -60,10 +71,9 @@
     sending = true;
     var url = ENDPOINT;
     var body = JSON.stringify({ session: SESSION, lines: batch });
-    var done = function (ok) {
+    var done = function (ok, drop) {
       sending = false;
-      if (!ok) {
-        // Put the batch back once; drop the oldest if the host is gone.
+      if (!ok && !drop) {
         for (var i = batch.length - 1; i >= 0; i--) queue.unshift(batch[i]);
         if (queue.length > 4000) queue.splice(0, queue.length - 4000);
       }
@@ -77,10 +87,14 @@
         keepalive: true,
         cache: "no-store",
       })
-        .then(function (r) { done(!!r && (r.ok || r.status === 204)); })
-        .catch(function () { done(false); });
+        .then(function (r) {
+          var ok = !!r && (r.ok || r.status === 204);
+          var drop = !!r && (r.status === 404 || r.status === 405);
+          done(ok, drop);
+        })
+        .catch(function () { done(false, false); });
     } catch (e) {
-      done(false);
+      done(false, false);
     }
   }
 
@@ -90,20 +104,75 @@
     send(batch);
   }
 
+  function relayPost(text, beacon) {
+    if (!RELAY_ENABLED || !text) return false;
+    try {
+      if (beacon && navigator && navigator.sendBeacon) {
+        if (navigator.sendBeacon(RELAY, text)) return true;
+      }
+    } catch (e) {}
+    try {
+      fetch(RELAY, {
+        method: "POST",
+        mode: "no-cors",
+        body: text,
+        keepalive: true,
+        cache: "no-store",
+      }).catch(function () {});
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function relayChunks(finalFlush) {
+    if (!RELAY_ENABLED || !relayQueue.length) return;
+    var maxMessages = finalFlush ? 64 : 1;
+    var sent = 0;
+    while (relayQueue.length && sent < maxMessages) {
+      var out = "";
+      while (relayQueue.length) {
+        var next = relayQueue[0];
+        if (out && out.length + 1 + next.length > 3600) break;
+        relayQueue.shift();
+        out += (out ? "\n" : "") + (next.length > 3600 ? next.slice(0, 3600) : next);
+      }
+      if (!out) break;
+      relayPost(out, finalFlush);
+      sent++;
+    }
+  }
+
+  function flushRelay(finalFlush) {
+    if (finalFlush) {
+      relayChunks(true);
+      return;
+    }
+    if (relayBusy) return;
+    relayBusy = true;
+    try { relayChunks(false); } finally { relayBusy = false; }
+  }
+
   function push(tag, detail) {
     seq++;
     var line = format(tag, detail);
     paint(line);
     queue.push(line);
     if (queue.length > 4000) queue.splice(0, queue.length - 4000);
+    if (tag !== "OUT" && !(tag === "LOGGER" && detail && detail.indexOf("ready") >= 0 && seq < 3)) {
+      relayQueue.push(line);
+      if (relayQueue.length > 1500) relayQueue.splice(0, relayQueue.length - 1500);
+    }
     return line;
   }
 
   window.PHLog = {
     session: SESSION,
+    relay: RELAY,
     push: push,
     line: function () { return seq; },
     snapshot: function () { return queue.slice(); },
+    flushRelay: function () { flushRelay(true); },
   };
 
   // Mirror the on-page console too (jb-g.js already calls PHLog.push, this is
@@ -155,8 +224,9 @@
   });
 
   setInterval(flush, 220);
-  window.addEventListener("pagehide", flush);
-  window.addEventListener("beforeunload", flush);
+  setInterval(function () { flushRelay(false); }, 800);
+  window.addEventListener("pagehide", function () { flush(); flushRelay(true); });
+  window.addEventListener("beforeunload", function () { flush(); flushRelay(true); });
 
-  push("LOGGER", "session=" + SESSION + " ready");
+  push("LOGGER", "session=" + SESSION + " relay=" + (RELAY_ENABLED ? "on" : "off"));
 })();
