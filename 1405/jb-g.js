@@ -819,7 +819,7 @@ let allDone = false,
     if (params.get("probe") === "font") {
       state("probing 14.05 FontFace UAF...", "warn");
       try {
-        await import("./fontprobe.js?v=1405-font1");
+        await import("./fontprobe.js?v=1405-font2");
         if (typeof window.__runFontProbe === "function") {
           await window.__runFontProbe(mark);
         } else {
