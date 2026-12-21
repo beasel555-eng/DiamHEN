@@ -45,7 +45,7 @@
     #social .sname{font-size:13px;letter-spacing:.4px}
     #social svg.soc{width:18px;height:18px;margin-left:5px}
   }
-  #btn1402,#open1404,#henbtn,#goldbtn{margin-top:4px;width:70vw;max-width:420px;min-height:64px;padding:10px 14px;
+  #btn1402,#open1404,#open1405,#henbtn,#goldbtn,#hen5btn,#gold5btn{margin-top:4px;width:70vw;max-width:420px;min-height:64px;padding:10px 14px;
     border:1px solid #b08a35;border-radius:14px;
     background:-webkit-linear-gradient(top,#261d0a,#0f0b04);
     background:linear-gradient(180deg,#261d0a,#0f0b04);
@@ -56,25 +56,28 @@
     cursor:pointer;
     -webkit-box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08);
     box-shadow:0 0 18px rgba(230,197,101,.20),inset 0 0 14px rgba(230,197,101,.08)}
-  #open1404,#henbtn,#goldbtn{margin-top:18px}
-  #btn1402 .ghmini,#open1404 .ghmini,#henbtn .ghdiamond,#goldbtn .ghdiamond{display:block;height:34px;width:auto;margin-right:12px;pointer-events:none;
+  #open1404,#open1405,#henbtn,#goldbtn,#hen5btn,#gold5btn{margin-top:18px}
+  #btn1402 .ghmini,#open1404 .ghmini,#open1405 .ghmini,#henbtn .ghdiamond,#goldbtn .ghdiamond,#hen5btn .ghdiamond,#gold5btn .ghdiamond{display:block;height:34px;width:auto;margin-right:12px;pointer-events:none;
     -webkit-filter:drop-shadow(0 0 7px rgba(255,214,90,.70));
     filter:drop-shadow(0 0 7px rgba(255,214,90,.70))}
   #panel1404{display:none;width:70vw;max-width:420px}
   #panel1404.open{display:block}
   #panel1404 #henbtn,#panel1404 #goldbtn{margin-top:14px}
-  #btn1402:focus,#open1404:focus{outline:3px solid #e6c565}
+  #panel1405{display:none;width:70vw;max-width:420px}
+  #panel1405.open{display:block}
+  #panel1405 #hen5btn,#panel1405 #gold5btn{margin-top:14px}
+  #btn1402:focus,#open1404:focus,#open1405:focus{outline:3px solid #e6c565}
   .cat{margin-top:16px;width:70vw;max-width:420px;display:-webkit-box;display:-webkit-flex;
     display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;
     -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
   .cat span{font-size:12px;font-weight:bold;letter-spacing:2px;color:#a7f06a;
     padding:2px 12px;border:1px solid #3f7d69;border-radius:10px;background:rgba(16,26,32,.72);
     text-shadow:0 0 8px rgba(57,255,20,.35)}
-  #henbtn:focus,#goldbtn:focus{outline:3px solid #e6c565}
-  #henbtn[disabled],#goldbtn[disabled]{cursor:default}
-  #henbtn.done,#goldbtn.done{color:#62e28e;border-color:#2f8151;background:#0c1a12;
+  #henbtn:focus,#goldbtn:focus,#hen5btn:focus,#gold5btn:focus{outline:3px solid #e6c565}
+  #henbtn[disabled],#goldbtn[disabled],#hen5btn[disabled],#gold5btn[disabled]{cursor:default}
+  #henbtn.done,#goldbtn.done,#hen5btn.done,#gold5btn.done{color:#62e28e;border-color:#2f8151;background:#0c1a12;
     -webkit-box-shadow:none;box-shadow:none}
-  #henbtn.bad,#goldbtn.bad{color:#ff756d;border-color:#7a3834;background:#1b0e0c;
+  #henbtn.bad,#goldbtn.bad,#hen5btn.bad,#gold5btn.bad{color:#ff756d;border-color:#7a3834;background:#1b0e0c;
     -webkit-box-shadow:none;box-shadow:none}
   #rail{width:70vw;max-width:420px;height:5px;margin-top:22px;background:#1b242c;
     border-radius:3px;overflow:hidden}
@@ -151,10 +154,16 @@
   <h1>14.04 DiamHEN &gt; DiamondMxdz_</h1>
   <button id="btn1402" type="button"><img class="ghmini" src="diamond-logo.png" alt="">14.02 DiamHEN</button>
   <button id="open1404" type="button" aria-expanded="false" aria-controls="panel1404"><img class="ghmini" src="diamond-logo.png" alt="">14.04 DiamHEN</button>
+  <button id="open1405" type="button" aria-expanded="false" aria-controls="panel1405"><img class="ghmini" src="diamond-logo.png" alt="">14.05 DiamHEN</button>
   <div id="panel1404" aria-hidden="true">
     <div class="cat" aria-hidden="true"><span>14.04 HEN</span></div>
     <button id="henbtn" type="button" disabled title="Available on PS4" aria-label="HEN"><img class="ghdiamond" src="diamond-logo.png" alt="">HEN</button>
     <button id="goldbtn" type="button" disabled title="Available on PS4" aria-label="14.04 DiamHEN"><img class="ghdiamond" src="diamond-logo.png" alt="">14.04 DiamHEN</button>
+  </div>
+  <div id="panel1405" aria-hidden="true">
+    <div class="cat" aria-hidden="true"><span>14.05 HEN</span></div>
+    <button id="hen5btn" type="button" disabled title="Available on PS4" aria-label="HEN"><img class="ghdiamond" src="diamond-logo.png" alt="">HEN</button>
+    <button id="gold5btn" type="button" disabled title="Available on PS4" aria-label="14.05 DiamHEN"><img class="ghdiamond" src="diamond-logo.png" alt="">14.05 DiamHEN</button>
   </div>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
@@ -265,7 +274,9 @@
 <script>
 (function(){
   var hb=document.getElementById("henbtn"),gb=document.getElementById("goldbtn"),
+      hb5=document.getElementById("hen5btn"),gb5=document.getElementById("gold5btn"),
       open1404=document.getElementById("open1404"),panel1404=document.getElementById("panel1404"),
+      open1405=document.getElementById("open1405"),panel1405=document.getElementById("panel1405"),
       s=document.getElementById("gostat"),f=document.getElementById("fill"),
       rl=document.getElementById("reloadbtn"),
       armed=false,pressed=false,serverMode=false,slowShown=false;
@@ -335,9 +346,12 @@
     hb.setAttribute("aria-label","HEN");
     gb.setAttribute("title","14.04 DiamHEN");
     gb.setAttribute("aria-label","14.04 DiamHEN");
+    if(hb5){hb5.disabled=false;setBtnText(hb5,"HEN");hb5.setAttribute("title","HEN");hb5.setAttribute("aria-label","HEN");}
+    if(gb5){gb5.disabled=false;setBtnText(gb5,"14.05 DiamHEN");gb5.setAttribute("title","14.05 DiamHEN");gb5.setAttribute("aria-label","14.05 DiamHEN");}
     setStat("","");
     try{
-      if(panel1404 && panel1404.className.indexOf("open")<0 && open1404) open1404.focus();
+      if(panel1405 && panel1405.className.indexOf("open")>=0 && hb5) hb5.focus();
+      else if(panel1404 && panel1404.className.indexOf("open")<0 && open1404) open1404.focus();
       else hb.focus();
     }catch(e){}
   }
@@ -429,8 +443,8 @@
     return null;
   }
 
-  function runStatic(btn,kind){
-    var pl=kind==="goldhen"?"14.04 DiamHEN":"HEN";
+  function runStatic(btn,kind,name){
+    var pl=name||(kind==="goldhen"?"14.04 DiamHEN":"HEN");
     var steps=[
       ["kernel chain + .text patches","stages/01_fire_bh.js",null,
        ['"JLE":true','"bad":0,"sy_call":true']],
@@ -487,13 +501,15 @@
   /* One run per boot: pressing either button locks both. HEN loads
      patches/hen_1404_v2.bin, GOLDHEN loads bin/goldhen_b19.bin -- same
      kernel chain, same loader, payload picked here. */
-  function run(btn,kind){
+  function run(btn,kind,name){
     if(btn.disabled||pressed)return;
     pressed=true;hideReload();
     hb.disabled=true;gb.disabled=true;
+    if(hb5)hb5.disabled=true;
+    if(gb5)gb5.disabled=true;
     setBtnText(btn,"RUN");
     setStat("","");
-    if(!serverMode){runStatic(btn,kind);return;}
+    if(!serverMode){runStatic(btn,kind,name);return;}
     get("/jb?payload="+kind,function(st,j){
       if(!j||!j.ok){
         btn.className="bad";s.className="bad";
@@ -513,7 +529,7 @@
             clearInterval(poll);
             f.className="done";f.style.width="100%";
             btn.className="done";setBtnText(btn,"DONE");
-            s.className="ok";s.textContent=(k.payload||kind)+" launched";
+            s.className="ok";s.textContent=(name||k.payload||kind)+" launched";
           }else if(k.state==="failed"){
             clearInterval(poll);
             f.className="bad";btn.className="bad";setBtnText(btn,"STOP");
@@ -544,12 +560,29 @@
     panel1404.className="open";
     try{panel1404.setAttribute("aria-hidden","false");}catch(e){}
     try{open1404.setAttribute("aria-expanded","true");}catch(e){}
+    if(panel1405){panel1405.className="";try{panel1405.setAttribute("aria-hidden","true");}catch(e){}}
+    if(open1405){try{open1405.setAttribute("aria-expanded","false");}catch(e){}}
     if(btn1402)btn1402.style.display="none";
     open1404.style.display="none";
+    if(open1405)open1405.style.display="none";
     try{hb.focus();}catch(e){}
   };
-  hb.onclick=function(){run(hb,"hen");};
-  gb.onclick=function(){run(gb,"goldhen");};
+  if(open1405&&panel1405)open1405.onclick=function(){
+    if(pressed)return;
+    panel1405.className="open";
+    try{panel1405.setAttribute("aria-hidden","false");}catch(e){}
+    try{open1405.setAttribute("aria-expanded","true");}catch(e){}
+    if(panel1404){panel1404.className="";try{panel1404.setAttribute("aria-hidden","true");}catch(e){}}
+    if(open1404){try{open1404.setAttribute("aria-expanded","false");}catch(e){}}
+    if(btn1402)btn1402.style.display="none";
+    if(open1404)open1404.style.display="none";
+    open1405.style.display="none";
+    if(hb5){try{hb5.focus();}catch(e){}}
+  };
+  hb.onclick=function(){run(hb,"hen","HEN");};
+  gb.onclick=function(){run(gb,"goldhen","14.04 DiamHEN");};
+  if(hb5)hb5.onclick=function(){run(hb5,"hen","14.05 HEN");};
+  if(gb5)gb5.onclick=function(){run(gb5,"goldhen","14.05 DiamHEN");};
 })();
 </script>
 
