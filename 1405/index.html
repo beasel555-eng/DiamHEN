@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<title>14.05 DiamHEN &gt; WebKit Probe</title>
+<link rel="icon" href="data:,"/>
+<style>
+  html,body{margin:0;min-height:100%;background:#0d0800;color:#ffe9a8;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+  #wrap{max-width:700px;margin:0 auto;padding:34px 20px 46px}
+  h1{font-size:22px;letter-spacing:.08em;margin:0 0 6px;color:#f6c957}
+  p{color:#d8b96f;margin:8px 0}
+  .card{border:1px solid #6b4d12;border-radius:14px;padding:18px 18px;margin:16px 0;background:linear-gradient(145deg,#241a04,#120c02)}
+  .card h2{font-size:15px;margin:0 0 8px;color:#ffd76a}
+  a.go{display:inline-block;margin-top:12px;padding:15px 24px;border-radius:11px;background:linear-gradient(#f6c957,#c9962a);color:#1a1203;font-weight:800;text-decoration:none;letter-spacing:.05em}
+  code{color:#ffe9a8}
+  .small{font-size:12px;color:#a98a45}
+  ul{margin:8px 0 0 18px;padding:0;color:#d8b96f}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>14.05 DiamHEN &gt; WebKit Probe</h1>
+  <p>Firmware 14.05 has no verified kernel stage yet. This path runs the v345
+     WebKit primitive plus runtime base/RVA autocalibration and stops before
+     any kernel write.</p>
+
+  <div class="card">
+    <h2>Run the 14.05 WebKit probe</h2>
+    <p class="small">Loads the WebKit chain on the console, then prints the
+       calibration log (<code>WK-BASE-1405</code>, <code>WK-RVA</code>,
+       <code>PRIMITIVE-ONLY</code>). No kernel byte is written.</p>
+    <a class="go" href="launch.html?v=phantomhen-1404-v345&amp;log=1&amp;fw=14.05&amp;probe=1&amp;stop=primitive&amp;attempts=8">RUN 14.05 PROBE</a>
+  </div>
+
+  <div class="card">
+    <h2>What the log tells you</h2>
+    <ul>
+      <li><code>WK-BASE-1405 shift=... base=... imp=... stubs=...</code> &mdash; WebKit base sweep result</li>
+      <li><code>WK-RVA delta=... picked=15/15</code> &mdash; gadget RVA scan across the WebKit text</li>
+      <li><code>PRIMITIVE-ONLY PASS</code> &mdash; primitive + calibration accepted</li>
+      <li><code>GADGET-BAD</code> &mdash; a gadget byte pattern did not match; log is on screen</li>
+    </ul>
+  </div>
+
+  <p class="small">Manual tuning: add <code>&amp;wkauto=0</code>, <code>&amp;wkscan=0</code>,
+     <code>&amp;wkbase=&lt;hex&gt;</code>, <code>&amp;wkshift=&lt;hex&gt;</code> or
+     <code>&amp;wkwindow=&lt;hex&gt;</code> to the launch URL.</p>
+</div>
+</body>
+</html>

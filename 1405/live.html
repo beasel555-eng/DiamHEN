@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PhantomHEN &mdash; Live Log</title>
+<style>
+  :root{
+    --bg:#050208; --panel:#0b0710; --line:#2a0d3e;
+    --red:#ff2b2b; --green:#00ff6a; --amber:#ffb020; --cyan:#38e8ff;
+    --text:#d7d0e8; --muted:#7a6f93;
+    --mono:"Cascadia Mono","Consolas","Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:13px/1.45 var(--mono)}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
+    background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(0,0,0,.18) 2px,rgba(0,0,0,.18) 3px)}
+  #wrap{display:flex;flex-direction:column;height:100%;padding:14px 16px 10px}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  h1{margin:0;font-size:15px;letter-spacing:.22em;color:var(--red);
+     text-shadow:0 0 10px #ff000088,0 0 26px #ff000044}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+  .dot.ok{background:var(--green);box-shadow:0 0 8px var(--green)}
+  .dot.bad{background:var(--red)}
+  .dot.warn{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  #status{color:var(--muted);font-size:12px}
+  #sess{color:var(--cyan);font-size:11px}
+  .spacer{flex:1}
+  .controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  button{background:#150b20;color:var(--text);border:1px solid var(--line);
+    padding:6px 10px;font:11px var(--mono);letter-spacing:.08em;cursor:pointer}
+  button:hover{border-color:var(--red);color:#fff}
+  button.on{border-color:var(--green);color:var(--green)}
+  input#filter{background:#0a0410;border:1px solid var(--line);color:var(--green);
+    padding:6px 9px;font:12px var(--mono);min-width:190px;outline:none}
+  #log{flex:1;margin-top:10px;padding:10px 12px;background:var(--panel);
+    border:1px solid var(--line);overflow:auto;white-space:pre-wrap;word-break:break-word}
+  #log .ln{display:block}
+  .red{color:var(--red)} .green{color:var(--green)} .amber{color:var(--amber)}
+  .cyan{color:var(--cyan)} .dim{color:var(--muted)}
+  footer{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding-top:8px}
+  a{color:var(--red)}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <span class="dot" id="dot"></span>
+    <h1>PHANTOMHEN LIVE LOG</h1>
+    <span id="status">starting&hellip;</span>
+    <span id="sess"></span>
+    <span class="spacer"></span>
+    <div class="controls">
+      <input id="filter" placeholder="filter (tag / text)" />
+      <button id="pause">PAUSE</button>
+      <button id="clear">CLEAR</button>
+      <button id="auto" class="on">AUTOSCROLL</button>
+      <button id="copy">COPY</button>
+    </div>
+  </header>
+  <div id="log"></div>
+  <footer>
+    <span>tail of <code>phantomhen_live.log</code> &mdash; host must be running</span>
+    <span><a href="index.html">back to PhantomHEN</a></span>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var since = 0;
+  var paused = false;
+  var autoscroll = true;
+  var all = [];
+  var MAX = 6000;
+  var dot = document.getElementById("dot");
+  var statusEl = document.getElementById("status");
+  var logEl = document.getElementById("log");
+  var filterEl = document.getElementById("filter");
+  var sessEl = document.getElementById("sess");
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    dot.className = "dot" + (kind ? " " + kind : "");
+  }
+
+  function classify(line) {
+    if (/FAIL|ERROR|THREW|UNCAUGHT|UNHANDLED|REFUSED|BLOCKED|MISS|LOST|ABORT|POISON|MISMATCH/i.test(line)) return "red";
+    if (/WARN|SKIP|OPTIONAL|RETRY|only /i.test(line)) return "amber";
+    if (/PASS|\bOK\b|STARTED|ARMED|LIVE|READY|USERLAND RW: PASS|DIAG .*: OK/i.test(line)) return "green";
+    if (/KERN|PAYLOAD|USERLAND|HEN |GOLDHEN/i.test(line)) return "cyan";
+    return "";
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  }
+
+  function render() {
+    var q = filterEl.value.trim().toLowerCase();
+    var out = [];
+    for (var i = 0; i < all.length; i++) {
+      var line = all[i];
+      if (q && line.toLowerCase().indexOf(q) < 0) continue;
+      var c = classify(line);
+      out.push('<span class="ln ' + c + '">' + esc(line) + "</span>");
+    }
+    logEl.innerHTML = out.join("");
+    if (autoscroll) logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function append(text) {
+    if (!text) return;
+    var parts = String(text).split(/\r?\n/);
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i] === "") continue;
+      all.push(parts[i]);
+      var m = /^\[([a-z0-9]+)\]/.exec(parts[i]);
+      if (m && !sessEl.textContent) sessEl.textContent = "session " + m[1];
+    }
+    if (all.length > MAX) all.splice(0, all.length - MAX);
+    render();
+  }
+
+  function poll() {
+    if (paused) return;
+    fetch("ag_log?since=" + since, { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 403) {
+          setStatus("no key / cookie -- open this page once with ?key=...", "bad");
+          return null;
+        }
+        if (!r.ok) {
+          setStatus("host HTTP " + r.status, "bad");
+          return null;
+        }
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j) return;
+        if (j.data) append(j.data);
+        if (typeof j.size === "number") since = j.size;
+        setStatus("live", "ok");
+      })
+      .catch(function () {
+        setStatus("host offline / restarting", "warn");
+      });
+  }
+
+  document.getElementById("pause").addEventListener("click", function () {
+    paused = !paused;
+    this.textContent = paused ? "RESUME" : "PAUSE";
+    this.className = paused ? "on" : "";
+    setStatus(paused ? "paused" : "live", paused ? "warn" : "ok");
+  });
+
+  document.getElementById("auto").addEventListener("click", function () {
+    autoscroll = !autoscroll;
+    this.className = autoscroll ? "on" : "";
+    if (autoscroll) logEl.scrollTop = logEl.scrollHeight;
+  });
+
+  document.getElementById("clear").addEventListener("click", function () {
+    fetch("ag_log?clear=1", { credentials: "same-origin", cache: "no-store" })
+      .catch(function () {});
+    all = []; since = 0; logEl.innerHTML = "";
+    setStatus("cleared", "warn");
+  });
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = all.join("\n");
+    var done = function () { setStatus("copied " + all.length + " lines", "ok"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  filterEl.addEventListener("input", render);
+  setInterval(poll, 700);
+  poll();
+})();
+</script>
+</body>
+</html>

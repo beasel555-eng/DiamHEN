@@ -581,8 +581,23 @@
   };
   hb.onclick=function(){run(hb,"hen","HEN");};
   gb.onclick=function(){run(gb,"goldhen","14.04 DiamHEN");};
-  if(hb5)hb5.onclick=function(){run(hb5,"hen","14.05 HEN");};
-  if(gb5)gb5.onclick=function(){run(gb5,"goldhen","14.05 DiamHEN");};
+  /* 14.05 has no verified kernel stage yet: route both 14.05 choices to
+     the v345 WebKit autocalibration probe hosted under 1405/. */
+  var PROBE1405="1405/launch.html?v=phantomhen-1404-v345&log=1&fw=14.05&probe=1&stop=primitive&attempts=8";
+  function startProbe1405(btn){
+    if(btn.disabled||pressed)return;
+    pressed=true;hideReload();
+    hb.disabled=true;gb.disabled=true;
+    if(hb5)hb5.disabled=true;
+    if(gb5)gb5.disabled=true;
+    setStat("opening 14.05 WebKit probe...","");
+    try{ window.location.href=PROBE1405; }catch(e){
+      pressed=false;hb5.disabled=false;if(gb5)gb5.disabled=false;
+      setStat("cannot open the 14.05 probe","bad");showReload();
+    }
+  }
+  if(hb5)hb5.onclick=function(){startProbe1405(hb5);};
+  if(gb5)gb5.onclick=function(){startProbe1405(gb5);};
 })();
 </script>
 
