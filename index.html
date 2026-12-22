@@ -178,9 +178,9 @@
     <p><b>Install on PS4:</b></p>
     <ol>
       <li>On a PC, download <b>DiamHEN.pkg</b> and copy it to the root of a FAT32/exFAT USB drive (or to <b>/data/pkg</b> on the PS4).</li>
-      <li>On the PS4 open <b>GoldHEN &rarr; Debug Settings &rarr; Package Installer</b> (or <b>Settings &rarr; Debug Settings &rarr; Package Installer</b>) and install <b>DiamHEN.pkg</b>.</li>
+      <li>On the PS4 open <b>DiamHEN &rarr; Debug Settings &rarr; Package Installer</b> (or <b>Settings &rarr; Debug Settings &rarr; Package Installer</b>) and install <b>DiamHEN.pkg</b>.</li>
       <li>Open <b>Settings &rarr; Themes &rarr; DiamHEN</b> and select it.</li>
-      <li><b>Persistence:</b> the theme stays installed and selected after a normal reboot. If the theme resets after a reboot, re-run <b>GoldHEN</b> (or HEN), then open <b>Settings &rarr; Themes &rarr; DiamHEN</b> and select it again.</li>
+      <li><b>Persistence:</b> the theme stays installed and selected after a normal reboot. If the theme resets after a reboot, re-run <b>DiamHEN</b> (or HEN), then open <b>Settings &rarr; Themes &rarr; DiamHEN</b> and select it again.</li>
     </ol>
     <p><small>Package ID: UP9000-CUSA99999_00-DIAMHENTHEME0001.</small></p>
     <button id="themeclose" type="button">CLOSE</button>
@@ -214,7 +214,7 @@
      history.replaceState is unavailable or throws (and the address bar is
      left bare), the primitive still receives the measured settings.
 
-   THE PRO DMEM PATH (both HEN and GOLDHEN buttons). model=pro +
+   THE PRO DMEM PATH (both HEN and DiamHEN buttons). model=pro +
    pro_dmem_manual=1 arm the PS4 Pro DMEM lane inside stages/01_fire_bh.js:
    occupied blocks of the q=0x41 prime window are owner-queried, a confirm
    dialog names the range, and the smallest 12-block window (max 768 KiB)
@@ -524,7 +524,7 @@
   }
 
   /* One run per boot: pressing either button locks both. HEN loads
-     patches/hen_1404_v2.bin, GOLDHEN loads bin/goldhen_b19.bin -- same
+     patches/hen_1404_v2.bin, DiamHEN loads bin/goldhen_b19.bin -- same
      kernel chain, same loader, payload picked here. */
   function run(btn,kind,name){
     if(btn.disabled||pressed)return;
