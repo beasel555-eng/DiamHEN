@@ -1,4 +1,4 @@
-# Diamondz420 14.02
+# DiamHEN 14.02
 
 Kernel exploit for the PlayStation 4 on firmware **12.00, 12.02, 12.50, 12.52,
 13.00, 13.02, 13.04, 13.50, 13.52, 14.00 and 14.02**, run from the console's own
@@ -22,7 +22,7 @@ Nothing is installed on the console. The pages are static files.
 ./serve.sh                      # port 8000, or AFTERGLOW_PORT=8080 ./serve.sh
 ```
 
-Open `http://<host>:8000/` in the console's browser, the landing page automatically routes to the bundled GoldHEN exploit path.
+Open `http://<host>:8000/` in the console's browser, the landing page automatically routes to the bundled DiamHEN exploit path.
 
 Each run has to begin on that page. The run page arms the chain only when it
 was reached from there, so a browser restoring its last session cannot set it
@@ -33,8 +33,8 @@ off again with nobody watching.
 | File | What it is |
 |---|---|
 | `hen.bin` | ps4-hen `pre-release-main-182`, **already patched** (see below) |
-| `goldhen.bin` | GoldHEN, included with the author's permission |
-| `patchset-1200.bin` … `patchset-1400.bin` | the kernel patches GoldHEN expects to find, one set per firmware |
+| `goldhen.bin` | DiamHEN (DiamondMxdz_ build of the GoldHEN engine), included with the author's permission |
+| `patchset-1200.bin` … `patchset-1400.bin` | the kernel patches DiamHEN expects to find, one set per firmware |
 | `afterglow.js` | this work |
 | `jb.js`, `ps4_offsets.js` | the raw13g host, trimmed |
 | `core.js`, `mem.js`, `int64.js` | the in-process primitive, by way of that host |
@@ -66,7 +66,7 @@ times; a failure in the WebKit stage costs nothing, so going again is cheap.
 **All eleven firmwares are confirmed on hardware.** 13.04 ran here on
 05.11.2026 — first attempt, `uid 0`, payload started. 13.00, 13.02 and 13.50
 were confirmed by testers on 06.11.2026, and 12.00, 12.02, 12.50 and 12.52
-on 07.11.2026. 14.02 ran here on 08.11.2026 — `uid 0`, and GoldHEN came up
+on 07.11.2026. 14.02 ran here on 08.11.2026 — `uid 0`, and DiamHEN came up
 with its own services answering.
 
 The page tells you which of these happened.
@@ -125,10 +125,10 @@ the MIT license, reproduced in `LICENSE-raw13g`. `core.js`, `mem.js` and
 their own — where they come from is in `TECHNICAL.md`.
 
 
-## Diamondz420 14.02 custom build
+## DiamHEN 14.02 custom build (by DiamondMxdz_)
 
 The payload picker and start button have been removed. On a PS4 browser, `index.html`
 automatically navigates to `jb.html?log=1&afterglow=run&mode=goldhen`. This selects
-the bundled `goldhen.bin` path in the original exploit loader. The run page keeps
-the original exploit progress log and has a dark blue theme. On desktop browsers,
+the bundled `goldhen.bin` DiamHEN path in the original exploit loader. The run page keeps
+the original exploit progress log and has a dark purple Diamondz-RTM theme. On desktop browsers,
 the landing page stays visible and explains that the PS4 browser is required.

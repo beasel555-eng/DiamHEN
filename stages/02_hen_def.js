@@ -36,10 +36,13 @@
 
   // Two payloads, one loader: H4.load('hen') uses patches/hen_1404_v2.bin
   // (same blob as bin/hen_1404.bin, sha 15bcd0bb..), H4.load('goldhen')
-  // uses bin/goldhen_b19.bin (rebuilt: the encrypted stage2's 256x256
-  // DXT5 GOLD HEN top-menu tile at 0x77040 is swapped for the diamond, and
-  // the startup toast now reads "DiamHen Loaded Successfully <3";
-  // re-zlibbed and re-ChaCha20'd, sha 8e73f358..). Each has its own allowlist.
+  // uses bin/goldhen_b19.bin (rebuilt as DiamHEN: the outer loader tag is
+  // "[DiamHEN] Installing DiamHEN in Kernel..." at 0x4f263, the already-loaded
+  // tag is "DiamHEN is already loaded!" at 0x4f373, the encrypted stage2's
+  // 256x256 DXT5 GOLD HEN top-menu tile at 0x77040 is swapped for the diamond,
+  // the icon PNG is swapped, the startup toast reads "DiamHEN" and the
+  // version label reads "DiamHEN v2.4b19"; re-zlibbed and re-ChaCha20'd,
+  // sha 1a61c713..). Each has its own allowlist.
   var CH = 0x10000;
   var PROFILES = {
     hen: {
@@ -50,12 +53,12 @@
       sha: "15bcd0bb546e2164e2640bcded2fa8835d4f769b5043288c9636bc7ec37210fe",
     },
     goldhen: {
-      url: "bin/goldhen_b19.bin?v=diamhen1",
+      url: "bin/goldhen_b19.bin?v=diamhen2",
       bytes: 324984,
       entry: 0x16ab,
       chunks: 5,
-      sum: 0x25e29c3,
-      sha: "8e73f358de00151a83e8e288e022611a6031bd9597e6e7dcaff02617a9aee632",
+      sum: 0x25d6c95,
+      sha: "1a61c7134920bbd5254f6b2a85a110cabbc0af9de417310a26360705ede6d0e2",
     },
   };
 
@@ -111,8 +114,8 @@
         sum:         (sum === prof.sum),
         kexecCall:   at(b, 0x16cd, [0xbf,0x0b,0x00,0x00,0x00,0x31,0xc0,0xe8,0xca,0x01,0x00,0x00]),
         syscallStub: at(b, 0x18a3, [0x48,0x31,0xc0,0x49,0x89,0xca,0x0f,0x05,0xc3]),
-        goldTag:     (findB(b, A("[GoldHEN]")) === 0x4f263),
-        alreadyTag:  (findB(b, A("GoldHEN is already loaded!")) === 0x4f373),
+        diamTag:     (findB(b, A("[DiamHEN]")) === 0x4f263),
+        alreadyTag:  (findB(b, A("DiamHEN is already loaded!")) === 0x4f373),
         noHen:       (findB(b, A("[HEN]")) < 0)
       };
     } else {
