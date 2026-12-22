@@ -88,7 +88,7 @@ const PATCHES = [
 const STATE = { ctx: null, units: {}, clones: 0, base: null, stubs: {}, batch: undefined, retry: false };
 
 function host() {
-  if (!STATE.ctx) throw new Error("phantomhen: no host installed");
+  if (!STATE.ctx) throw new Error("diamhen: no host installed");
   return STATE.ctx;
 }
 
@@ -157,7 +157,7 @@ function findStub(num) {
 function sc(num) {
   const a = Array.prototype.slice.call(arguments, 1);
   const t = stubFor(num);
-  if (!t) throw new Error("phantomhen: no libkernel stub for syscall " + num);
+  if (!t) throw new Error("diamhen: no libkernel stub for syscall " + num);
   return host().callAddr(t, a);
 }
 
@@ -1048,10 +1048,10 @@ async function attempt(ctx, opts) {
   _is1404 = is1404; 
   STATE.fw = is1404 ? "14.04" : (is1402 ? "14.02" : "unknown");
   if (is1404) {
-    say("PhantomHEN KERNEL [pipe-4] (pipe/kqueue): FW 14.04 path — data-offsets from yxbxO@0c44032, .text patches VERIFIED against kernel-14.04.bin sha256:02a24fef");
+    say("DiamHEN KERNEL [pipe-4] (pipe/kqueue): FW 14.04 path — data-offsets from yxbxO@0c44032, .text patches VERIFIED against kernel-14.04.bin sha256:02a24fef");
     Object.assign(K, K_1404);
   } else if (is1402) {
-    say("PhantomHEN KERNEL (pipe/kqueue): HEN184 FW 14.02; clean-kernel 15-site byte guard");
+    say("DiamHEN KERNEL (pipe/kqueue): HEN184 FW 14.02; clean-kernel 15-site byte guard");
   } else {
     say("[preflight] Unsupported user agent; refusing to run exploit");
     return false;

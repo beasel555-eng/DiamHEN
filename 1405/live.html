@@ -1,52 +1,99 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PhantomHEN &mdash; Live Log</title>
+<title>DiamHEN &mdash; Live Log</title>
 <style>
   :root{
-    --bg:#050208; --panel:#0b0710; --line:#2a0d3e;
-    --red:#ff2b2b; --green:#00ff6a; --amber:#ffb020; --cyan:#38e8ff;
-    --text:#d7d0e8; --muted:#7a6f93;
+    --bgimg:url("diamondmxdz-bg.jpg");
+    --bg:#07040B; --surface:#0A0614; --panel:#07040B;
+    --line:rgba(216,212,252,0.12); --line-strong:rgba(139,63,232,0.55);
+    --purple:#5F0BC3; --purple-bright:#8B3FE8; --violet:#C9A6FF; --hot:#D581F4;
+    --blue:#1F72E1; --blue-soft:#8BB7F5; --mint:#63F5C8;
+    --red:#FF5C5C; --green:#63F5C8; --amber:#FFB86B; --cyan:#8BB7F5;
+    --text:#D8D4FC; --text2:#B9B0F0; --muted:#8172D8;
     --mono:"Cascadia Mono","Consolas","Courier New",monospace;
   }
   *{box-sizing:border-box}
-  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:13px/1.45 var(--mono)}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);
+    font:13px/1.45 var(--mono);
+    transition:background 0.45s ease, color 0.45s ease;}
+  body{
+    background:
+      linear-gradient(180deg, rgba(7,4,11,0.70), rgba(7,4,11,0.88)),
+      var(--bgimg) center center / cover no-repeat,
+      radial-gradient(900px 640px at 18% 14%, rgba(95,11,195,0.16), transparent 65%),
+      radial-gradient(820px 620px at 84% 86%, rgba(31,114,225,0.12), transparent 65%),
+      var(--bg);
+  }
+  /* Logs running: background + text shift to the Diamondz-RTM live-log palette. */
+  body.logging{
+    color:var(--violet);
+    background:
+      linear-gradient(180deg, rgba(10,6,20,0.60), rgba(10,6,20,0.84)),
+      var(--bgimg) center center / cover no-repeat,
+      radial-gradient(1000px 700px at 18% 14%, rgba(95,11,195,0.36), transparent 65%),
+      radial-gradient(900px 680px at 84% 86%, rgba(31,114,225,0.28), transparent 65%),
+      radial-gradient(720px 520px at 50% 50%, rgba(99,245,200,0.07), transparent 72%),
+      var(--surface);
+  }
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
-    background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(0,0,0,.18) 2px,rgba(0,0,0,.18) 3px)}
+    background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(7,4,11,.24) 2px,rgba(7,4,11,.24) 3px)}
   #wrap{display:flex;flex-direction:column;height:100%;padding:14px 16px 10px}
   header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  h1{margin:0;font-size:15px;letter-spacing:.22em;color:var(--red);
-     text-shadow:0 0 10px #ff000088,0 0 26px #ff000044}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
-  .dot.ok{background:var(--green);box-shadow:0 0 8px var(--green)}
-  .dot.bad{background:var(--red)}
+  h1{margin:0;font-size:15px;letter-spacing:.22em;color:var(--violet);
+     text-shadow:0 0 10px rgba(139,63,232,0.65),0 0 26px rgba(31,114,225,0.35)}
+  .crest{width:22px;height:auto;filter:drop-shadow(0 0 7px rgba(139,63,232,0.75))}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--purple-bright);box-shadow:0 0 8px var(--violet)}
+  .dot.ok{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+  .dot.bad{background:var(--red);box-shadow:0 0 8px var(--red)}
   .dot.warn{background:var(--amber);box-shadow:0 0 8px var(--amber)}
   #status{color:var(--muted);font-size:12px}
-  #sess{color:var(--cyan);font-size:11px}
+  #sess{color:var(--mint);font-size:11px;text-shadow:0 0 8px rgba(99,245,200,0.45)}
   .spacer{flex:1}
   .controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  button{background:#150b20;color:var(--text);border:1px solid var(--line);
-    padding:6px 10px;font:11px var(--mono);letter-spacing:.08em;cursor:pointer}
-  button:hover{border-color:var(--red);color:#fff}
-  button.on{border-color:var(--green);color:var(--green)}
-  input#filter{background:#0a0410;border:1px solid var(--line);color:var(--green);
+  button{background:rgba(18,10,32,0.92);color:var(--text);border:1px solid var(--line-strong);
+    padding:6px 10px;font:11px var(--mono);letter-spacing:.08em;cursor:pointer;
+    transition:border-color .2s,color .2s,box-shadow .2s,background .2s}
+  button:hover{border-color:var(--violet);color:#fff;box-shadow:0 0 14px rgba(139,63,232,0.45)}
+  button.on{border-color:var(--mint);color:var(--mint)}
+  input#filter{background:var(--bg);border:1px solid var(--line-strong);color:var(--text);
     padding:6px 9px;font:12px var(--mono);min-width:190px;outline:none}
-  #log{flex:1;margin-top:10px;padding:10px 12px;background:var(--panel);
-    border:1px solid var(--line);overflow:auto;white-space:pre-wrap;word-break:break-word}
+  input#filter::placeholder{color:var(--muted)}
+  input#filter:focus{border-color:var(--violet);box-shadow:0 0 14px rgba(139,63,232,0.35)}
+  #log{flex:1;margin-top:10px;padding:10px 12px;background:var(--panel);color:var(--text);
+    border:1px solid var(--line);overflow:auto;white-space:pre-wrap;word-break:break-word;
+    transition:background 0.45s ease,color 0.45s ease,border-color 0.45s ease,box-shadow 0.45s ease}
+  body.logging #log{
+    color:var(--violet);
+    border-color:rgba(139,63,232,0.55);
+    background:
+      radial-gradient(900px 560px at 12% 8%, rgba(95,11,195,0.22), transparent 65%),
+      var(--surface);
+    box-shadow:
+      0 0 0 1px rgba(201,166,255,0.08),
+      0 0 28px rgba(139,63,232,0.25),
+      inset 0 0 46px rgba(7,4,11,0.65);
+  }
+  #log::-webkit-scrollbar{width:6px}
+  #log::-webkit-scrollbar-track{background:var(--bg)}
+  #log::-webkit-scrollbar-thumb{background:var(--purple-bright);border-radius:3px}
   #log .ln{display:block}
   .red{color:var(--red)} .green{color:var(--green)} .amber{color:var(--amber)}
   .cyan{color:var(--cyan)} .dim{color:var(--muted)}
   footer{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding-top:8px}
-  a{color:var(--red)}
+  footer b{color:var(--violet);font-weight:700}
+  a{color:var(--violet);text-decoration:none}
+  a:hover{color:var(--mint)}
 </style>
 </head>
 <body>
 <div id="wrap">
   <header>
     <span class="dot" id="dot"></span>
-    <h1>PHANTOMHEN LIVE LOG</h1>
+    <img class="crest" src="diamond-logo.png" alt=""/>
+    <h1>DIAMHEN LIVE LOG</h1>
     <span id="status">starting&hellip;</span>
     <span id="sess"></span>
     <span class="spacer"></span>
@@ -60,8 +107,8 @@
   </header>
   <div id="log"></div>
   <footer>
-    <span>tail of <code>phantomhen_live.log</code> &mdash; host must be running</span>
-    <span><a href="index.html">back to PhantomHEN</a></span>
+    <span>tail of <code>zrm_log.txt</code> &mdash; host must be running</span>
+    <span>DiamHEN <b>by DiamondMxdz_</b> &middot; <a href="index.html?v=rtm-1405-1">back to DiamHEN</a></span>
   </footer>
 </div>
 <script>
@@ -77,6 +124,11 @@
   var logEl = document.getElementById("log");
   var filterEl = document.getElementById("filter");
   var sessEl = document.getElementById("sess");
+
+  function setLogging(on) {
+    if (on) document.body.classList.add("logging");
+    else document.body.classList.remove("logging");
+  }
 
   function setStatus(text, kind) {
     statusEl.textContent = text;
@@ -111,13 +163,16 @@
   function append(text) {
     if (!text) return;
     var parts = String(text).split(/\r?\n/);
+    var added = false;
     for (var i = 0; i < parts.length; i++) {
       if (parts[i] === "") continue;
       all.push(parts[i]);
+      added = true;
       var m = /^\[([a-z0-9]+)\]/.exec(parts[i]);
       if (m && !sessEl.textContent) sessEl.textContent = "session " + m[1];
     }
     if (all.length > MAX) all.splice(0, all.length - MAX);
+    if (added) setLogging(true);
     render();
   }
 
@@ -138,7 +193,10 @@
       .then(function (j) {
         if (!j) return;
         if (j.data) append(j.data);
-        if (typeof j.size === "number") since = j.size;
+        if (typeof j.size === "number") {
+          since = j.size;
+          if (j.size > 0) setLogging(true);
+        }
         setStatus("live", "ok");
       })
       .catch(function () {
@@ -162,7 +220,7 @@
   document.getElementById("clear").addEventListener("click", function () {
     fetch("ag_log?clear=1", { credentials: "same-origin", cache: "no-store" })
       .catch(function () {});
-    all = []; since = 0; logEl.innerHTML = "";
+    all = []; since = 0; logEl.innerHTML = ""; setLogging(false);
     setStatus("cleared", "warn");
   });
 

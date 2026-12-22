@@ -7,21 +7,57 @@
 <title>14.05 DiamHEN &gt; WebKit Probe</title>
 <link rel="icon" href="data:,"/>
 <style>
-  html,body{margin:0;min-height:100%;background:#0d0800;color:#ffe9a8;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
-  #wrap{max-width:700px;margin:0 auto;padding:34px 20px 46px}
-  h1{font-size:22px;letter-spacing:.08em;margin:0 0 6px;color:#f6c957}
-  p{color:#d8b96f;margin:8px 0}
-  .card{border:1px solid #6b4d12;border-radius:14px;padding:18px 18px;margin:16px 0;background:linear-gradient(145deg,#241a04,#120c02)}
-  .card h2{font-size:15px;margin:0 0 8px;color:#ffd76a}
-  a.go{display:inline-block;margin-top:12px;padding:15px 24px;border-radius:11px;background:linear-gradient(#f6c957,#c9962a);color:#1a1203;font-weight:800;text-decoration:none;letter-spacing:.05em}
-  code{color:#ffe9a8}
-  .small{font-size:12px;color:#a98a45}
-  ul{margin:8px 0 0 18px;padding:0;color:#d8b96f}
+  :root{
+    --bg:#07040B; --surface:#0A0614; --panel:#0A0614;
+    --purple:#5F0BC3; --purple-bright:#8B3FE8; --violet:#C9A6FF;
+    --blue:#1F72E1; --blue-soft:#8BB7F5; --mint:#63F5C8;
+    --text:#D8D4FC; --text2:#B9B0F0; --text3:#8172D8;
+    --line:rgba(139,63,232,0.42);
+    --mono:"Cascadia Mono","Consolas","Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);
+    font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+  body{
+    background:
+      linear-gradient(180deg, rgba(7,4,11,0.72), rgba(7,4,11,0.88)),
+      url("diamondmxdz-bg.jpg") center center / cover no-repeat fixed,
+      radial-gradient(900px 640px at 18% 14%, rgba(95,11,195,0.28), transparent 65%),
+      radial-gradient(820px 620px at 84% 86%, rgba(31,114,225,0.20), transparent 65%),
+      var(--bg);
+  }
+  #wrap{max-width:720px;margin:0 auto;padding:34px 20px 46px}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .brand img{width:44px;height:auto;filter:drop-shadow(0 0 10px rgba(139,63,232,0.75))}
+  h1{font-size:22px;letter-spacing:.08em;margin:0 0 4px;color:var(--violet);
+    text-shadow:0 0 14px rgba(139,63,232,0.55)}
+  .by{font-size:12px;letter-spacing:.16em;color:var(--blue-soft);margin:0}
+  .by b{color:var(--violet);font-weight:700}
+  p{color:var(--text2);margin:8px 0}
+  .card{border:1px solid var(--line);border-radius:14px;padding:18px;
+    margin:16px 0;background:linear-gradient(145deg,rgba(20,10,38,0.92),rgba(10,6,20,0.94));
+    box-shadow:0 0 0 1px rgba(201,166,255,0.07),0 0 28px rgba(139,63,232,0.18)}
+  .card h2{font-size:15px;margin:0 0 8px;color:var(--violet);letter-spacing:.08em}
+  a.go{display:inline-block;margin-top:12px;padding:15px 24px;border-radius:11px;
+    background:linear-gradient(135deg,#5F0BC3,#8B3FE8 55%,#1F72E1);
+    color:#fff;font-weight:800;text-decoration:none;letter-spacing:.05em;
+    box-shadow:0 0 22px rgba(139,63,232,0.45)}
+  a.go:hover{filter:brightness(1.1)}
+  code{color:var(--blue-soft)}
+  .small{font-size:12px;color:var(--text3)}
+  ul{margin:8px 0 0 18px;padding:0;color:var(--text2)}
+  li{margin:3px 0}
 </style>
 </head>
 <body>
 <div id="wrap">
-  <h1>14.05 DiamHEN &gt; WebKit Probe</h1>
+  <div class="brand">
+    <img src="diamond-logo.png" alt="DiamHEN"/>
+    <div>
+      <h1>14.05 DiamHEN &gt; WebKit Probe</h1>
+      <p class="by">by <b>DiamondMxdz_</b></p>
+    </div>
+  </div>
   <p>Firmware 14.05 has no verified kernel stage yet. This path runs the v345
      WebKit primitive plus runtime base/RVA autocalibration and stops before
      any kernel write.</p>
@@ -31,7 +67,7 @@
     <p class="small">Loads the WebKit chain on the console, then prints the
        calibration log (<code>WK-BASE-1405</code>, <code>WK-RVA</code>,
        <code>PRIMITIVE-ONLY</code>). No kernel byte is written.</p>
-    <a class="go" href="launch.html?v=phantomhen-1405-font3&amp;log=1&amp;fw=14.05&amp;probe=font&amp;stop=primitive&amp;attempts=8&amp;relay=1">RUN 14.05 PROBE</a>
+    <a class="go" href="launch.html?v=diamhen-1405-1&amp;log=1&amp;fw=14.05&amp;probe=font&amp;stop=primitive&amp;attempts=8&amp;relay=1">RUN 14.05 PROBE</a>
   </div>
 
   <div class="card">

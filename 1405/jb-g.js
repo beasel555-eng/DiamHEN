@@ -997,7 +997,7 @@ let allDone = false,
     
     
     const KPATCH_FILE = OWN_KERNEL_STAGE
-      ? "patchset.bin (PhantomHEN)"
+      ? "patchset.bin (DiamHEN)"
       : "patches/" + (off.kpatch || fwKey.replace(".", "") + ".bin");
     const PAYLOAD_FILE = OWN_KERNEL_STAGE
       ? (String(params.get("payload") || "").toLowerCase() === "goldhen"
@@ -1540,7 +1540,7 @@ let allDone = false,
     if (params.get("stage")) {
       
       try {
-        // PhantomHEN 14.04: pipe/kqueue kernel lane (no /dev/apm).
+        // DiamHEN 14.04: pipe/kqueue kernel lane (no /dev/apm).
         const ag = await import("./kern-g.js?v=" + Date.now());
         
         const agCtx = {

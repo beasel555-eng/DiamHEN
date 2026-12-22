@@ -1,4 +1,4 @@
-/* PhantomHEN live logger (14.05 probe copy).
+/* DiamHEN live logger (14.05 probe copy).
  * Classic script: loads before the exploit module so it catches every line.
  * - local host: batches log lines and POSTs them to /ag_log
  * - static host: /ag_log 404s harmlessly; the on-page console still works.
@@ -49,8 +49,8 @@
         relayEl.id = "phRelay";
         relayEl.style.cssText =
           "position:fixed;left:6px;bottom:6px;z-index:2147483647;" +
-          "font:11px/1.3 monospace;color:#7dff7d;background:rgba(0,0,0,.72);" +
-          "padding:2px 6px;border-radius:4px;max-width:96vw;" +
+          "font:11px/1.3 monospace;color:#C9A6FF;background:rgba(10,6,20,.88);" +
+          "padding:2px 6px;border:1px solid rgba(139,63,232,.45);border-radius:4px;max-width:96vw;" +
           "white-space:pre-wrap;pointer-events:none";
         document.body.appendChild(relayEl);
       }

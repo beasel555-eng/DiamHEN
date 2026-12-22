@@ -608,7 +608,7 @@ PS4["14.00"] = Object.assign({}, PS4["13.52"], {
   fw_status:
     "state=14.00 " +
     "webkit=13.52-identical " +
-    "kernel=PhantomHEN (pipe/kqueue UAF, own kernel stage) " +
+    "kernel=DiamHEN (pipe/kqueue UAF, own kernel stage) " +
     "payload=hen.bin|goldhen.bin",
 
   k_stubs: undefined,
@@ -648,7 +648,7 @@ PS4["14.02"] = Object.assign({}, PS4["14.00"], {
   fw_status:
     "state=14.02 " +
     "webkit=NKWebKit-same-hash-as-1400-reference " +
-    "kernel=PhantomHEN-1402 (15-sites-from-1402-ELF, byte-guarded, HW-UNTESTED) " +
+    "kernel=DiamHEN-1402 (15-sites-from-1402-ELF, byte-guarded, HW-UNTESTED) " +
     "payload=official-hen1402_184.bin",
 });
 
@@ -656,7 +656,7 @@ PS4["14.04"] = Object.assign({}, PS4["14.02"], {
   fw_status:
     "state=14.04-ADDED " +
     "webkit=libkernel-stubs-seeded-from-13.52-table (35/35; same RVAs confirmed identical across 11.50/12.00/13.00/13.50/13.52) " +
-    "kernel=PhantomHEN-1404 (data-offsets-DUMP-VERIFIED-2026-12-04 via yxbxO/ps4-14.04-kernel-dump@sha256:02a24fef, " +
+    "kernel=DiamHEN-1404 (data-offsets-DUMP-VERIFIED-2026-12-04 via yxbxO/ps4-14.04-kernel-dump@sha256:02a24fef, " +
     "func-prologues-10/10-PASS hook-sites-8/8-PASS xfast_syscall-CONFIRMED .text-patches-CARRIED-from-14.02-UNVERIFIED) " +
     "payload=hen1404.bin (primary) | hen1402_184.bin (legacy, not selected on 14.04) " +
     "14.02-entry=REPLACED-BY-THIS-TABLE (PS4[\"14.02\"] aliases PS4[\"14.04\"])",
