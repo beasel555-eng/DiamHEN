@@ -6,288 +6,171 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TakeOffOxy's PS4 Exploit 14.05</title>
-<meta name="theme-color" content="#141418">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141418'/%3E%3Cpath d='M6 22 16 8l10 14z' fill='%233b82f6'/%3E%3C/svg%3E">
+<meta name="referrer" content="same-origin">
+<title>14.05 DiamHEN</title>
+<meta name="theme-color" content="#07040B">
+<link rel="icon" type="image/png" href="diamond-logo.png">
 <style>
-/* TakeOffOxy's PS4 Exploit 14.05 - ImGui-style dark window */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
+/* DiamHEN 14.05 - clean launch page (no logs) */
+*,*::before,*::after{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
+html{height:100%;background:#07040B}
 body{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:#08080b;
-  background-image:
-    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
-  background-size:24px 24px;
-  color:#d6d6dd;
-  font:13px/1.5 Consolas,"DejaVu Sans Mono","Liberation Mono","Courier New",monospace;
-  -webkit-font-smoothing:antialiased;
+  margin:0;min-height:100%;height:100%;
+  background:#07040B;color:#D8D4FC;
+  font:18px/1.55 Arial,"Segoe UI",sans-serif;
+  -webkit-user-select:none;user-select:none;
 }
-
-.app{width:100%;max-width:980px}
-.win{
-  background:#141418;
-  border:1px solid #2d2d36;
-  box-shadow:0 0 0 1px #000,0 18px 50px rgba(0,0,0,.75);
+#bg{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:-2;pointer-events:none;
+  background-image:url("diamondmxdz-bg.jpg");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
 }
-
-/* title bar */
-.titlebar{
-  display:flex;align-items:center;justify-content:space-between;
-  height:32px;padding:0 10px;
-  background:#1b1b22;
-  border-bottom:1px solid #2d2d36;
-  box-shadow:inset 0 2px 0 #3b82f6;
+#bgshade{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;
+  background:-webkit-linear-gradient(top,rgba(7,4,11,.68),rgba(7,4,11,.86));
+  background:linear-gradient(180deg,rgba(7,4,11,.68),rgba(7,4,11,.86));
 }
-.tb-left{display:flex;align-items:center;gap:8px;min-width:0}
-.tb-mark{color:#3b82f6;font-size:11px;line-height:1}
-.tb-title{color:#f0f0f5;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-right{display:flex;align-items:center;gap:8px;flex:none}
-.tb-tag{color:#8a8a96;font-size:11px;border:1px solid #2d2d36;padding:1px 6px;background:#141418}
-.tb-btn{color:#8a8a96;font-size:12px;width:18px;text-align:center;border:1px solid #2d2d36;background:#141418;line-height:16px}
-
-/* menu bar */
-.menubar{
-  display:flex;align-items:center;gap:2px;
-  height:26px;padding:0 6px;
-  background:#17171d;
-  border-bottom:1px solid #2d2d36;
-  font-size:12px;
+#app{
+  position:relative;z-index:1;
+  min-height:100vh;height:100%;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  padding:54px 20px 52px;text-align:center;
 }
-.menu-item{padding:2px 8px;color:#b9b9c4;border:1px solid transparent}
-.menu-item:hover{border-color:#2d2d36;background:#22222b}
-.menu-item.dim{color:#6f6f7c;margin-left:auto}
-.menu-item.dim:hover{border-color:transparent;background:none}
-
-/* tab strip */
-.tabs{
-  display:flex;align-items:center;gap:0;
-  height:30px;padding:0 8px;
-  background:#101014;
-  border-bottom:1px solid #2d2d36;
+#brand{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  margin-bottom:22px;
 }
-.tab{
-  height:30px;line-height:28px;padding:0 14px;
-  color:#8a8a96;white-space:nowrap;
-  border:1px solid transparent;border-bottom:none;
-  background:#101014;
+#brand img{
+  width:40px;height:auto;margin-right:12px;
+  -webkit-filter:drop-shadow(0 0 8px rgba(139,63,232,.7));
+  filter:drop-shadow(0 0 8px rgba(139,63,232,.7));
 }
-.tab.active{color:#f0f0f5;background:#1c1c24;border-color:#2d2d36;box-shadow:inset 0 2px 0 #3b82f6}
-.tab:hover{color:#d6d6dd}
-.tabs-spacer{flex:1}
-.chip{
-  color:#6f6f7c;font-size:10px;letter-spacing:.08em;
-  padding:1px 6px;margin-right:6px;
+#brand b{
+  font-size:18px;font-weight:bold;letter-spacing:3px;
+  color:#C9A6FF;text-shadow:0 0 12px rgba(201,166,255,.45);
 }
-.st{
-  min-width:92px;text-align:center;
-  font-size:11px;letter-spacing:.08em;font-weight:700;
-  padding:2px 10px;
-  border:1px solid #2d2d36;
-  background:#141418;color:#d6d6dd;
+#brand b span{color:#63F5C8}
+h1{
+  margin:0 0 6px;font-size:36px;line-height:1.15;letter-spacing:1px;font-weight:bold;
+  color:#63F5C8;
+  text-shadow:0 0 14px rgba(99,245,200,.45),0 0 28px rgba(99,245,200,.2);
 }
-.st.run{color:#93c5fd;border-color:#2b4a7a;background:#101a2b}
-.st.ok{color:#86efac;border-color:#245c37;background:#0e1a12}
-.st.warn{color:#fcd34d;border-color:#6b5114;background:#1d1707}
-.st.bad{color:#fca5a5;border-color:#6e2424;background:#1e0f0f}
-
-/* body */
-.body{display:flex;gap:1px;background:#2d2d36;border-bottom:1px solid #2d2d36}
-.col-left{width:270px;flex:none;background:#141418;padding:10px;display:flex;flex-direction:column;gap:10px}
-.col-right{flex:1;min-width:0;background:#141418;padding:10px;display:flex;flex-direction:column;gap:10px}
-
-.group{border:1px solid #2d2d36;background:#111116;padding:8px}
-.group.grow{flex:1;display:flex;flex-direction:column;min-height:0}
-.group-title{
-  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7d7d8a;
-  padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #23232c;
+.subtitle{
+  margin:0 0 26px;font-size:14px;letter-spacing:1px;color:#B9B0F0;
 }
-.col-right .group-title{margin-bottom:8px}
-
-.step{display:flex;align-items:center;gap:10px;padding:4px 0;color:#c3c3ce}
-.step b{color:#3b82f6;font-weight:700;font-size:11px}
-.step span{color:#b1b1be}
-.hint{margin-top:6px;color:#6f6f7c;font-size:11px;line-height:1.6}
-
-select#payload-select{
-  width:100%;height:28px;margin-top:2px;
-  background:#17171d;color:#d6d6dd;
-  border:1px solid #2d2d36;
-  font:inherit;font-size:12px;padding:0 6px;
-}
-select#payload-select:disabled{color:#6f6f7c}
-#btn-hen{width:100%;margin-top:6px}
-
-/* console */
-#log{
-  flex:1;min-height:230px;max-height:330px;overflow-y:auto;
-  background:#0c0c10;border:1px solid #23232c;
-  padding:8px;
-  font-size:12px;line-height:1.55;
-  color:#b9b9c4;
-  white-space:pre-wrap;word-break:break-word;
-}
-#log div{padding:0 4px}
-#log div.dim{color:#6f6f7c}
-#log div.ok{color:#86efac}
-#log div.warn{color:#fcd34d}
-#log div.bad{color:#fca5a5}
-#log::-webkit-scrollbar{width:8px}
-#log::-webkit-scrollbar-track{background:#0c0c10}
-#log::-webkit-scrollbar-thumb{background:#2d2d36}
-
-/* progress */
-.progress{padding:10px;background:#141418;border-bottom:1px solid #2d2d36}
-.progress .group-title{margin-bottom:6px;border-bottom:none;padding-bottom:0}
-#bar{height:18px;background:#0c0c10;border:1px solid #2d2d36;padding:2px}
-#bar i{display:block;height:100%;width:0%;background:#3b82f6}
-#bar.ok i{background:#22c55e}
-#bar.bad i{background:#ef4444}
-
-/* actions */
-.actions{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  padding:10px;background:#17171d;border-bottom:1px solid #2d2d36;
-}
-.actions-spacer{flex:1}
-.ver{color:#6f6f7c;font-size:11px}
-
-button,.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  height:32px;padding:0 14px;
-  font:inherit;font-size:12px;letter-spacing:.04em;
-  background:#20202a;color:#e4e4ec;
-  border:1px solid #3a3a46;
-  cursor:pointer;text-decoration:none;
-  user-select:none;
-}
-button:hover,.btn:hover{background:#2a2a36;border-color:#4a4a58}
-button:active,.btn:active{background:#191922}
-
 #b{
-  height:38px;padding:0 24px;
-  font-size:13px;font-weight:700;letter-spacing:.06em;
-  color:#fff;background:#3b82f6;border-color:#5a9bf7;
-  box-shadow:inset 0 -2px 0 rgba(0,0,0,.25);
+  width:70vw;max-width:420px;min-height:64px;padding:10px 14px;margin-top:4px;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  border:1px solid #8B3FE8;border-radius:14px;
+  background:-webkit-linear-gradient(top,#2a1460,#120924);
+  background:linear-gradient(180deg,#2a1460,#120924);
+  color:#E9DCFF;font:bold 25px/1.1 Arial,"Segoe UI",sans-serif;letter-spacing:2px;
+  cursor:pointer;
+  -webkit-box-shadow:0 0 18px rgba(139,63,232,.35),inset 0 0 14px rgba(201,166,255,.08);
+  box-shadow:0 0 18px rgba(139,63,232,.35),inset 0 0 14px rgba(201,166,255,.08);
 }
-#b:hover{background:#4b8ff0;border-color:#75b2ff}
-#b.off,#b:disabled,#b.off:hover{
-  background:#20202a;border-color:#3a3a46;color:#6f6f7c;
-  cursor:default;box-shadow:none;
+#b img.diamond{
+  display:block;height:34px;width:auto;margin-right:12px;pointer-events:none;
+  -webkit-filter:drop-shadow(0 0 7px rgba(139,63,232,.8));
+  filter:drop-shadow(0 0 7px rgba(139,63,232,.8));
 }
-.btn.ghost{background:#17171d;color:#b9b9c4}
-.btn.ghost:hover{background:#20202a;color:#e4e4ec}
-button:disabled,.btn[disabled]{opacity:.55;cursor:default}
-
-/* status bar */
-.statusbar{
-  display:flex;align-items:center;gap:16px;
-  height:24px;padding:0 10px;
-  background:#0f0f13;
-  border-top:1px solid #2d2d36;
-  color:#6f6f7c;font-size:11px;
+#b:hover{
+  border-color:#C9A6FF;
+  background:-webkit-linear-gradient(top,#341978,#160b2d);
+  background:linear-gradient(180deg,#341978,#160b2d);
 }
-.statusbar-right{margin-left:auto;color:#8a8a96}
-
-/* retry toast */
+#b:active{background:#120924}
+#b:focus{outline:3px solid #63F5C8;outline-offset:2px}
+#b.off,#b:disabled{
+  opacity:.82;cursor:default;border-color:#4f2b8a;
+  background:-webkit-linear-gradient(top,#1a1030,#0d0818);
+  background:linear-gradient(180deg,#1a1030,#0d0818);
+}
+#b.run{border-color:#C9A6FF;color:#E9DCFF}
+#b.done{
+  opacity:1;color:#63F5C8;border-color:#2f8151;
+  background:-webkit-linear-gradient(top,#0e1a12,#0a100d);
+  background:linear-gradient(180deg,#0e1a12,#0a100d);box-shadow:none;
+}
+#b.bad{
+  opacity:1;color:#ff8a82;border-color:#7a3834;
+  background:-webkit-linear-gradient(top,#1b0e0c,#100808);
+  background:linear-gradient(180deg,#1b0e0c,#100808);box-shadow:none;
+}
+#rail{
+  width:70vw;max-width:420px;height:8px;margin-top:22px;
+  background:#1b1229;border:1px solid rgba(139,63,232,.35);
+  border-radius:4px;overflow:hidden;
+}
+#fill{
+  height:100%;width:0;background:#63F5C8;
+  -webkit-transition:width .3s;transition:width .3s;
+  -webkit-box-shadow:0 0 10px rgba(99,245,200,.65);
+  box-shadow:0 0 10px rgba(99,245,200,.65);
+}
+#fill.done{background:#63F5C8}
+#fill.warn{background:#ffb86b}
+#fill.bad{background:#ff5c5c;-webkit-box-shadow:none;box-shadow:none}
+#rail.bad{border-color:rgba(255,92,92,.55)}
+#gostat{
+  margin-top:14px;min-height:26px;max-width:88vw;
+  color:#B9B0F0;font:14px/1.5 "Courier New",Courier,monospace;letter-spacing:.4px;
+}
+#gostat.warn{color:#ffb86b}
+#gostat.ok{color:#63F5C8}
+#gostat.bad{color:#ff8a82;font-weight:bold}
+#reloadbtn{
+  display:none;margin-top:14px;padding:10px 24px;
+  border:1px solid #8B3FE8;border-radius:10px;
+  background:#1a1030;color:#C9A6FF;
+  font:bold 15px/1.2 Arial,"Segoe UI",sans-serif;letter-spacing:1px;cursor:pointer;
+}
+#reloadbtn:focus{outline:3px solid #63F5C8}
 #msg{
-  position:fixed;left:50%;bottom:28px;transform:translateX(-50%);
-  background:#1b1b22;border:1px solid #3b82f6;color:#e4e4ec;
-  padding:8px 18px;font-size:12px;letter-spacing:.06em;
-  box-shadow:0 10px 30px rgba(0,0,0,.6);
+  display:none;position:fixed;left:50%;bottom:28px;z-index:5;
+  -webkit-transform:translateX(-50%);transform:translateX(-50%);
+  background:rgba(10,6,20,.94);border:1px solid #8B3FE8;border-radius:8px;
+  color:#E9DCFF;padding:8px 18px;font-size:13px;letter-spacing:.06em;
+  -webkit-box-shadow:0 10px 30px rgba(0,0,0,.6);box-shadow:0 10px 30px rgba(0,0,0,.6);
 }
-
+#byline{
+  position:fixed;left:0;right:0;bottom:12px;z-index:2;text-align:center;
+  font-size:13px;font-weight:bold;letter-spacing:.4px;color:#B9B0F0;
+  pointer-events:none;
+}
+#byline span{color:#63F5C8}
 @media (max-width:760px){
-  .body{flex-direction:column}
-  .col-left{width:auto}
-  #log{max-height:220px}
+  h1{font-size:28px}
+  #b{min-height:58px;font-size:21px}
+  #brand img{width:34px}
 }
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="win">
-    <div class="titlebar">
-      <div class="tb-left">
-        <span class="tb-mark">&#9650;</span>
-        <span class="tb-title">TakeOffOxy's PS4 Exploit 14.05</span>
-      </div>
-      <div class="tb-right">
-        <span class="tb-tag">PS4 14.05</span>
-        <span class="tb-btn">_</span>
-        <span class="tb-btn">&#9633;</span>
-        <span class="tb-btn">&#215;</span>
-      </div>
-    </div>
-
-    <div class="menubar">
-      <span class="menu-item">File</span>
-      <span class="menu-item">Exploit</span>
-      <span class="menu-item">Payload</span>
-      <span class="menu-item">View</span>
-      <span class="menu-item dim">GoldHEN v2.4b19.2</span>
-    </div>
-
-    <div class="tabs">
-      <span class="tab active">EXPLOIT</span>
-      <span class="tab">PAYLOAD</span>
-      <span class="tab">CONSOLE</span>
-      <span class="tabs-spacer"></span>
-      <span class="chip">STATUS</span>
-      <div id="hdr-st" class="st">READY</div>
-    </div>
-
-    <div class="body">
-      <div class="col-left">
-        <div class="group">
-          <div class="group-title">Chain</div>
-          <div class="step"><b>01</b><span>WebKit R/W</span></div>
-          <div class="step"><b>02</b><span>Kernel R/W</span></div>
-          <div class="step"><b>03</b><span>GoldHEN Launch</span></div>
-          <div class="hint">Press LAUNCH once. Do not close or reload the page until the status shows DONE.</div>
-        </div>
-        <div class="group">
-          <div class="group-title">Payload</div>
-          <select id="payload-select" disabled tabindex="-1">
-            <option value="goldhen" selected>GoldHEN 14.05 (b19.2)</option>
-          </select>
-          <button id="btn-hen" class="btn ghost" type="button" disabled>GOLDHEN // AUTO</button>
-        </div>
-      </div>
-
-      <div class="col-right">
-        <div class="group grow">
-          <div class="group-title">Console</div>
-          <div id="log"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="progress">
-      <div class="group-title">Progress</div>
-      <div id="bar"><i id="fill"></i></div>
-    </div>
-
-    <div class="actions">
-      <button id="b" type="button" tabindex="1"><span class="label">LAUNCH EXPLOIT</span></button>
-      <a id="btn-log" class="btn ghost" href="/results.log" target="_blank">LOG</a>
-      <span class="actions-spacer"></span>
-      <span class="ver">TakeOffOxy's PS4 Exploit 14.05</span>
-    </div>
-
-    <div class="statusbar">
-      <span>PS4 14.05</span>
-      <span>GoldHEN v2.4b19.2</span>
-      <span class="statusbar-right">TakeOffOxy</span>
-    </div>
+<div id="bg" aria-hidden="true"></div>
+<div id="bgshade" aria-hidden="true"></div>
+<div id="app">
+  <div id="brand">
+    <img src="diamond-logo.png" alt="DiamHEN">
+    <b>DIAMHEN <span>14.05</span></b>
   </div>
+  <h1>14.05 DiamHEN</h1>
+  <div class="subtitle">PS4 14.05 WebKit &rarr; Kernel &rarr; DiamHEN</div>
+  <button id="b" type="button"><img class="diamond" src="diamond-logo.png" alt="">14.05 DiamHEN</button>
+  <div id="rail"><div id="fill"></div></div>
+  <div id="gostat">READY &mdash; press 14.05 DiamHEN to launch</div>
+  <button id="reloadbtn" type="button">RELOAD</button>
 </div>
-<div id="msg" style="display:none"></div>
+<div id="msg"></div>
+<div id="byline">DiamHEN 14.05 &nbsp;&middot;&nbsp; Developed By <span>DiamondMxdz :)</span></div>
 
 <script>
 
@@ -1981,110 +1864,196 @@ document.getElementById("b").onclick=__go;
 </script>
 <script>
 (function () {
-  var logEl = document.getElementById("log");
-  var stEl = document.getElementById("hdr-st");
-  var barEl = document.getElementById("bar");
-  var fillEl = document.getElementById("fill");
+  "use strict";
   var btn = document.getElementById("b");
-  var goldBtn = document.getElementById("btn-hen");
-  var lines = [];
-  var LOGMAX = 400;
+  var fillEl = document.getElementById("fill");
+  var railEl = document.getElementById("rail");
+  var statEl = document.getElementById("gostat");
+  var reloadEl = document.getElementById("reloadbtn");
+  var msgEl = document.getElementById("msg");
   var origPlog = window.plog;
+  var started = false, done = false, failed = false;
+  var progress = 0, startAt = 0, lastChange = 0;
+  var tickTimer = null, retryTimer = null;
+  var attempt = 0;
+  try { attempt = parseInt(sessionStorage.getItem("x1408s_try") || "0", 10) || 0; } catch (e) { attempt = 0; }
 
-  function setSt(text, cls) {
-    if (!stEl) return;
-    stEl.textContent = text;
-    stEl.className = "st" + (cls ? " " + cls : "");
+  function setStat(text, cls) {
+    if (!statEl) return;
+    statEl.textContent = text;
+    statEl.className = cls || "";
   }
-  function classFor(text) {
-    if (/FAIL|ERROR|THREW|MISMATCH|WRONG|MISSING|TIMEOUT|ABORT|NOMATCH|MISS\b|SKIP|NOWIN/i.test(text)) return "bad";
-    if (/RETRY|WARN|NO WIN/i.test(text)) return "warn";
-    if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND/i.test(text)) return "ok";
-    return "";
+  function showReload(on) {
+    if (reloadEl) reloadEl.style.display = on ? "inline-block" : "none";
   }
-  function addLine(text, forceCls) {
-    lines.push(text);
-    if (lines.length > LOGMAX) lines.shift();
-    if (!logEl) return;
-    var row = document.createElement("div");
-    row.textContent = text;
-    var cls = forceCls || classFor(text);
-    if (cls) row.className = cls;
-    logEl.appendChild(row);
-    while (logEl.childNodes.length > LOGMAX) logEl.removeChild(logEl.firstChild);
-    logEl.scrollTop = logEl.scrollHeight;
+  function clearTimers() {
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
   }
-  var sentDone = false;
-  function sendTail(reason) {
-    try {
-      var txt = "KEX14 " + reason + " attempt=" + (window.__kexAttempt || 1) + "\n" + lines.join("\n") + "\n";
-      if (navigator.sendBeacon) navigator.sendBeacon("/result", txt);
-    } catch (e) {}
+  function stageFor(p) {
+    if (p < 10) return "preparing WebKit";
+    if (p < 20) return "WebKit primitive";
+    if (p < 40) return "preparing kernel access";
+    if (p < 65) return "building kernel read/write";
+    if (p < 93) return "patching kernel";
+    if (p < 97) return "launching DiamHEN";
+    return "finishing launch";
   }
-  function statusFor(tag, detail) {
-    var s = tag + " " + (detail || "");
-    if (tag === "X1408S-DONE") {
-      setSt("DONE", "ok");
-      if (barEl) barEl.className = "ok";
-      if (fillEl) fillEl.style.width = "100%";
-      if (goldBtn) goldBtn.textContent = "GOLDHEN // LOADED";
-      addLine("TakeOffOxy's PS4 Exploit 14.05  //  GoldHEN launched", "ok");
+  function paintRun() {
+    if (!started || done || failed) return;
+    var now = Date.now();
+    var elapsed = Math.max(0, Math.round((now - startAt) / 1000));
+    var still = Math.max(0, Math.round((now - lastChange) / 1000));
+    if (still >= 180) {
+      failHard("STUCK — no progress for " + still + "s. RESTART YOUR CONSOLE, then reload and try 14.05 DiamHEN again.");
       return;
     }
-    if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
-      setSt(/RETRY|NOWIN/.test(tag) ? "RETRY" : "FAIL", "bad");
-      if (barEl) barEl.className = "bad";
+    var cls = still >= 45 ? "warn" : "";
+    var note = still >= 45 ? " — still working, no change for " + still + "s" : "";
+    setStat("RUNNING " + progress + "% — " + stageFor(progress) + " (" + elapsed + "s)" + note, cls);
+  }
+  function startRun() {
+    if (started) return;
+    started = true;
+    startAt = lastChange = Date.now();
+    clearTimers();
+    if (tickTimer) clearInterval(tickTimer);
+    tickTimer = setInterval(paintRun, 1000);
+  }
+  function succeed() {
+    done = true; failed = false; started = true;
+    clearTimers();
+    if (fillEl) { fillEl.style.width = "100%"; fillEl.className = "done"; }
+    if (railEl) railEl.className = "done";
+    if (btn) { btn.className = "done"; btn.disabled = true; btn.textContent = "DONE"; }
+    if (msgEl) msgEl.style.display = "none";
+    showReload(false);
+    setStat("DONE — 14.05 DiamHEN loaded", "ok");
+    try { sessionStorage.removeItem("x1408s_try"); } catch (e) {}
+  }
+  function failHard(text) {
+    if (done) return;
+    failed = true;
+    clearTimers();
+    if (fillEl) fillEl.className = "bad";
+    if (railEl) railEl.className = "bad";
+    if (btn) { btn.className = "bad"; btn.disabled = true; btn.textContent = "STOP"; }
+    if (msgEl) msgEl.style.display = "none";
+    showReload(true);
+    setStat(text, "bad");
+  }
+  function restartText(prefix) {
+    return prefix + " — RESTART YOUR CONSOLE, then tap RELOAD and try 14.05 DiamHEN again.";
+  }
+  function onTag(tag, detail) {
+    var t = String(tag || "");
+    var d = (detail === undefined || detail === null) ? "" : String(detail);
+
+    if (t === "X1408S-DONE") { succeed(); return; }
+
+    if (t === "X1408S-RETRY") {
+      var m = /attempt=(\d+)/.exec(d);
+      var n = m ? (parseInt(m[1], 10) || 0) : attempt + 1;
+      attempt = n;
+      progress = 0;
+      if (fillEl) { fillEl.style.width = "0%"; fillEl.className = "warn"; }
+      if (n >= 5) {
+        failHard(restartText("FAILED AFTER " + n + " ATTEMPTS"));
+        return;
+      }
+      setStat("ATTEMPT " + n + "/5 FAILED — auto-retrying...", "warn");
+      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+      if (retryTimer) clearTimeout(retryTimer);
+      retryTimer = setTimeout(function () {
+        if (!done && !failed) failHard(restartText("FAILED ON ATTEMPT " + n));
+      }, 2500);
       return;
     }
-    if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER)/.test(tag)) {
-      setSt("KERNEL", "run");
-    } else if (/^X1408S-(WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)) {
-      setSt("KERNEL", "run");
-    } else if (/^X1408S-/.test(tag)) {
-      setSt("RUN", "run");
+
+    if (t === "X1408S-NOWIN") {
+      failHard(restartText("FAILED — NO WIN"));
+      return;
     }
+    if (t === "X1408S-GOLDFETCHERR") {
+      failHard("PAYLOAD DOWNLOAD FAILED — check the connection, then tap RELOAD and try again.");
+      return;
+    }
+    if (t === "X1408S-FONT" && /FAIL/i.test(d)) {
+      failHard(restartText("FAILED — FONT STAGE"));
+      return;
+    }
+    if (t === "X1408S-S1" && /MISS/i.test(d)) {
+      failHard(restartText("FAILED — WEBKIT STAGE MISSED"));
+      return;
+    }
+    if (t === "X1408S-VT" && /shift=-1/.test(d)) {
+      failHard(restartText("FAILED — WEBKIT PRIMITIVE MISSED"));
+      return;
+    }
+    if (t === "X1408S-WORKER-READY") {
+      failHard(restartText("FAILED — KERNEL STAGE STOPPED EARLY"));
+      return;
+    }
+
+    var fatalTags = {
+      "X1408S-ERR": 1, "X1408S-RWERR": 1, "X1408S-WORKER-ERR": 1,
+      "X1408S-WORKER-INIT-FAIL": 1, "X1408S-WORKER-ONERROR": 1,
+      "X1408S-WSPAWNERR": 1, "X1408S-FAIL": 1, "X1408S-ABORT": 1,
+      "X1408S-MISS": 1, "X1408S-STOP": 1, "X1408S-NOMATCH": 1
+    };
+    if (fatalTags[t]) {
+      failHard(restartText("FAILED — " + (t === "X1408S-ERR" ? "EXPLOIT ERROR" : "KERNEL STAGE STOPPED")));
+      return;
+    }
+
+    if (done || failed) return;
+    startRun();
+    var p = window.__PMAP ? window.__PMAP[t] : undefined;
+    if (typeof p === "number" && p > progress) {
+      progress = p;
+      lastChange = Date.now();
+      if (fillEl) fillEl.style.width = p + "%";
+    }
+    paintRun();
   }
 
   window.plog = function (tag, detail) {
-    try {
-      if (origPlog) origPlog(tag, detail);
-    } catch (e) {}
-    var text = String(tag || "") + (detail === undefined || detail === null || detail === "" ? "" : "  " + String(detail));
-    addLine(text);
-    try { statusFor(String(tag || ""), detail); } catch (e) {}
-    if (!sentDone && String(tag || "") === "X1408S-DONE") {
-      sentDone = true;
-      sendTail("DONE");
+    if (typeof origPlog === "function") {
+      try { origPlog.call(this, tag, detail); } catch (e) {}
     }
-    if (String(tag || "") === "X1408S-RETRY") sendTail("RETRY");
+    if (msgEl) { msgEl.style.display = "none"; msgEl.textContent = ""; }
+    try { onTag(tag, detail); } catch (e) {}
   };
 
-  // Preserve the retry counter across the page's own reload.
-  try {
-    window.__kexAttempt = (parseInt(sessionStorage.getItem("x1408s_try") || "0", 10) || 0) + 1;
-  } catch (e) { window.__kexAttempt = 1; }
-
-  var m = /PlayStation/.test(navigator.userAgent || "");
-  setSt("READY", "");
-  addLine("TakeOffOxy's PS4 Exploit 14.05  //  GoldHEN v2.4b19.2", "dim");
-  addLine("TakeOffOxy  app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
-  addLine("TakeOffOxy  press LAUNCH to run userland + kernel + GoldHEN", "dim");
-
+  var origClick = btn ? btn.onclick : null;
   if (btn) {
-    btn.addEventListener("click", function () {
-      setSt("RUN", "run");
-      addLine("TakeOffOxy  launch pressed - wait, do not close or reload", "warn");
-    });
+    btn.onclick = function (ev) {
+      if (typeof origClick === "function") {
+        try { origClick.call(this, ev); } catch (e) {}
+      }
+      if (done || failed) return;
+      if (fillEl) fillEl.className = "";
+      if (railEl) railEl.className = "";
+      btn.className = "run";
+      btn.textContent = "LAUNCHING...";
+      startRun();
+      setStat("RUNNING 0% — starting 14.05 DiamHEN...", "");
+    };
   }
-  window.addEventListener("error", function (e) {
-    addLine("JS-ERR  " + (e && e.message ? e.message : "error"), "bad");
-    sendTail("JS-ERR");
-  });
-  window.addEventListener("pagehide", function () {
-    sendTail("PAGEHIDE");
-  });
+  if (reloadEl) reloadEl.onclick = function () { try { location.reload(); } catch (e) {} };
+
+  if (attempt > 0) {
+    if (attempt >= 5) {
+      if (fillEl) fillEl.className = "bad";
+      if (railEl) railEl.className = "bad";
+      setStat(restartText("FAILED AFTER " + attempt + " ATTEMPTS"), "bad");
+      showReload(true);
+    } else {
+      if (fillEl) fillEl.className = "warn";
+      setStat("ATTEMPT " + attempt + "/5 USED — press 14.05 DiamHEN to try again", "warn");
+    }
+  }
 })();
 </script>
-<script src="./backend-log.js?v=1405full-1"></script>
 </body>
 </html>

@@ -132,34 +132,6 @@
   footer{position:fixed;left:0;right:0;bottom:12px;z-index:2;text-align:center;
     font-size:13px;font-weight:bold;letter-spacing:.3px;color:#39ff14;pointer-events:none;
     -webkit-animation:neonflash .9s linear infinite;animation:neonflash .9s linear infinite}
-  /* Live 14.05 log viewer on the front page. Tails the pinned log backend. */
-  #liveLog{position:fixed;left:10px;top:10px;z-index:30;width:400px;max-width:calc(100vw - 20px);
-    border:1px solid #b08a35;border-radius:12px;overflow:hidden;
-    background:rgba(8,6,4,.92);box-shadow:0 0 20px rgba(230,197,101,.18);
-    font-family:Consolas,"Courier New",monospace}
-  #liveLog.collapsed{width:auto}
-  #liveLog.collapsed #liveBody{display:none}
-  #liveLog.collapsed #liveHead{border-bottom:0}
-  #liveHead{display:-webkit-box;display:-webkit-flex;display:flex;
-    -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    padding:6px 8px;background:-webkit-linear-gradient(top,#261d0a,#0f0b04);
-    background:linear-gradient(180deg,#261d0a,#0f0b04);border-bottom:1px solid rgba(176,138,53,.45)}
-  #liveDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5c5c;margin-right:6px;
-    -webkit-box-shadow:0 0 6px #ff5c5c;box-shadow:0 0 6px #ff5c5c;-webkit-flex:0 0 auto;flex:0 0 auto}
-  #liveDot.ok{background:#39ff14;-webkit-box-shadow:0 0 6px #39ff14;box-shadow:0 0 6px #39ff14}
-  #liveTitle{color:#ffe08a;font-size:12px;font-weight:bold;letter-spacing:1px;white-space:nowrap}
-  #liveMeta{color:#a7f06a;font-size:11px;margin-left:8px;-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;
-    overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  #liveToggle,#liveClear{margin-left:6px;padding:4px 8px;border:1px solid #b08a35;border-radius:6px;
-    background:#140f06;color:#ffe08a;font:bold 11px/1 Consolas,monospace;cursor:pointer;white-space:nowrap}
-  #liveBody{margin:0;padding:8px 10px;height:220px;overflow-y:auto;
-    font:11px/1.45 Consolas,"Courier New",monospace;color:#cfe8d4;
-    white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
-    -webkit-user-select:text;user-select:text}
-  #liveBody span{display:block;white-space:pre-wrap}
-  #liveBody .bad{color:#ff756d}
-  #liveBody .ok{color:#62e28e}
-  @media (max-width:760px){#liveBody{height:150px}#liveLog{width:320px}}
 </style>
 </head>
 <body>
@@ -181,15 +153,6 @@
   </svg>
 </div>
 <div id="state"></div><div id="out"></div>
-<div id="liveLog" class="collapsed" aria-live="polite">
-  <div id="liveHead">
-    <span id="liveDot"></span><span id="liveTitle">LIVE 14.05 LOG</span>
-    <span id="liveMeta">starting...</span>
-    <button id="liveToggle" type="button">SHOW</button>
-    <button id="liveClear" type="button">CLEAR VIEW</button>
-  </div>
-  <pre id="liveBody"></pre>
-</div>
 <main>
   <h1>14.04 DiamHEN &gt; DiamondMxdz_</h1>
   <button id="btn1402" type="button"><img class="ghmini" src="diamond-logo.png" alt="">14.02 DiamHEN</button>
@@ -403,7 +366,7 @@
     }catch(e){}
   }
 
-  /* 14.05 has no 14.04-style in-page chain: arm its GoldHEN lane buttons
+  /* 14.05 has no 14.04-style in-page chain: arm its DiamHEN lane buttons
      directly and keep the 14.04/14.02 buttons out of the way on a 14.05 console. */
   function arm1405(){
     if(armed||pressed)return;
@@ -417,7 +380,7 @@
     if(open1404){open1404.disabled=true;open1404.setAttribute("title","14.04 only");}
     var b2=document.getElementById("btn1402");
     if(b2){b2.disabled=true;b2.setAttribute("title","14.02 only");}
-    setStat("14.05 mode: GoldHEN lane - open 14.05 DiamHEN and tap HEN or 14.05 DiamHEN","");
+    setStat("14.05 mode: open 14.05 DiamHEN and tap HEN or 14.05 DiamHEN","");
     try{ if(open1405) open1405.focus(); }catch(e){}
   }
 
@@ -646,20 +609,20 @@
   };
   hb.onclick=function(){run(hb,"hen","HEN");};
   gb.onclick=function(){run(gb,"goldhen","14.04 DiamHEN");};
-  /* 14.05: both choices open the full 14.05 chain (1405full/) served here
-     on GitHub Pages (FontFace UAF -> worker ARW -> kernel R/W -> GoldHEN
-     v2.4b19.2). Logs stream to the pinned live-log backend. */
-  var GOLDHEN1405="1405full/index.html?v=diamhen-1405-full-1&cb="+Date.now()+"&fw=14.05";
+  /* 14.05: both choices open the clean 14.05 DiamHEN chain (1405full/)
+     served here on GitHub Pages (FontFace UAF -> worker ARW -> kernel R/W
+     -> DiamHEN payload). */
+  var DIAMHEN1405="1405full/index.html?v=diamhen-1405-clean-1&cb="+Date.now()+"&fw=14.05";
   function start1405(btn){
     if(btn.disabled||pressed)return;
     pressed=true;hideReload();
     hb.disabled=true;gb.disabled=true;
     if(hb5)hb5.disabled=true;
     if(gb5)gb5.disabled=true;
-    setStat("opening 14.05 GoldHEN...","");
-    try{ window.location.href=GOLDHEN1405; }catch(e){
+    setStat("opening 14.05 DiamHEN...","");
+    try{ window.location.href=DIAMHEN1405; }catch(e){
       pressed=false;hb5.disabled=false;if(gb5)gb5.disabled=false;
-      setStat("cannot open 14.05 GoldHEN","bad");showReload();
+      setStat("cannot open 14.05 DiamHEN","bad");showReload();
     }
   }
   if(hb5)hb5.onclick=function(){start1405(hb5);};
@@ -669,84 +632,6 @@
 })();
 </script>
 
-<script>
-/* Live 14.05 log viewer: tails /ag_log on the pinned backend (CORS *). */
-(function(){
-  var LOG_BACKEND="https://protocol-bicycle-contracts-pan.trycloudflare.com";
-  var LOG_KEY="37a312b8c0";
-  var pre=document.getElementById("liveBody");
-  var dot=document.getElementById("liveDot");
-  var meta=document.getElementById("liveMeta");
-  var toggle=document.getElementById("liveToggle");
-  var clearBtn=document.getElementById("liveClear");
-  var panel=document.getElementById("liveLog");
-  if(!pre||!panel)return;
-  var since=0, busy=false, lineCount=0, buf="", lastErr=false;
-  function setOpen(open){
-    if(open){panel.className="";if(toggle)toggle.textContent="HIDE";pre.scrollTop=pre.scrollHeight;}
-    else{panel.className="collapsed";if(toggle)toggle.textContent="SHOW";}
-  }
-  var q=location.search||"";
-  var isPS4=/PlayStation/i.test(navigator.userAgent||"");
-  if(/[?&]live=1(?:&|$)/.test(q))setOpen(true);
-  else if(/[?&]live=0(?:&|$)/.test(q))setOpen(false);
-  else setOpen(!isPS4);
-  if(toggle)toggle.onclick=function(){setOpen(panel.className==="collapsed");};
-  if(clearBtn)clearBtn.onclick=function(){
-    pre.innerHTML="";lineCount=0;buf="";meta.textContent="view cleared - still tailing";
-  };
-  function addLine(line){
-    if(!line)return;
-    var span=document.createElement("span");
-    if(/FAIL|THREW|GIVE-UP|scope-not-leaked|PAGE-ERR|PAGE-REJECT|Error/i.test(line))span.className="bad";
-    else if(/PRIMITIVE-OK|REPL UP|DIAG SUMMARY|USE=|KERN|FW-STATUS/i.test(line))span.className="ok";
-    span.textContent=line+"\n";
-    pre.appendChild(span);
-    lineCount++;
-    while(pre.childNodes.length>320)pre.removeChild(pre.firstChild);
-    pre.scrollTop=pre.scrollHeight;
-  }
-  function appendData(data){
-    if(!data)return;
-    buf+=data;
-    var parts=buf.split("\n");
-    buf=parts.pop();
-    for(var i=0;i<parts.length;i++)addLine(parts[i].replace(/\r$/,""));
-  }
-  function status(ok,msg){
-    if(dot){if(ok)dot.className="ok";else dot.className="";}
-    if(meta)meta.textContent=msg;
-  }
-  function poll(){
-    if(busy)return;
-    busy=true;
-    var x=new XMLHttpRequest();
-    x.open("GET",LOG_BACKEND+"/ag_log?key="+LOG_KEY+"&since="+since,true);
-    x.timeout=10000;
-    x.onreadystatechange=function(){
-      if(x.readyState!==4)return;
-      busy=false;
-      if(x.status>=200&&x.status<300){
-        try{
-          var d=JSON.parse(x.responseText);
-          var next=(typeof d.next==="number")?d.next:(typeof d.size==="number"?d.size:since);
-          if(next<since){since=0;pre.innerHTML="";lineCount=0;buf="";}
-          appendData(d.data||"");
-          since=next;
-          status(true,"live - lines "+lineCount);
-        }catch(e){status(false,"bad reply");}
-      }else{
-        status(false,"backend "+x.status);
-      }
-    };
-    x.onerror=function(){busy=false;status(false,"backend offline");};
-    x.ontimeout=function(){busy=false;status(false,"backend timeout");};
-    try{x.send();}catch(e){busy=false;status(false,"poll threw");}
-  }
-  poll();
-  setInterval(poll,1500);
-})();
-</script>
 
 <script>
 (function(){
