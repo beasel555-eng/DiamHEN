@@ -1,7 +1,7 @@
-import { establishPrimitive } from "./core.js?v=1405-relay2";
-import { installWindowP, pairStatus } from "./mem.js?v=1405-relay2";
-import { int64 } from "./int64.js?v=1405-relay2";
-import { offsetsFor, PS4 } from "./ps4_offsets.js?v=1405-relay2";
+import { establishPrimitive } from "./core.js?v=1404-v346";
+import { installWindowP, pairStatus } from "./mem.js?v=1404-v346";
+import { int64 } from "./int64.js?v=1404-v346";
+import { offsetsFor, PS4 } from "./ps4_offsets.js?v=1404-v346";
 
 const outEl = document.getElementById("out");
 const stateEl = document.getElementById("state");
@@ -24,7 +24,7 @@ const FW_OVERRIDE = (function () {
 })();
 
 // ---------------------------------------------------------------------------
-// 14.05 WebKit autocalibration (v345)
+// 14.05 WebKit autocalibration (v346)
 // ---------------------------------------------------------------------------
 // Offline we only know the plaintext ELF/SCE layout of 14.05 libSceNKWebKit
 // (text 0x3ad0460, ph2/rodata 0x3cf8000).  The encrypted payload hides the
@@ -520,7 +520,7 @@ function terse(s) {
     if (m && m.index > 0) s = s.slice(0, m.index);
   }
   s = s.replace(/\s+$/, "");
-  if (s.length > 240) s = s.slice(0, 240) + "...";
+  if (s.length > 140) s = s.slice(0, 140) + "...";
   return s;
 }
 
@@ -813,31 +813,6 @@ let allDone = false,
       return;
     }
     const fwKey = key || "unknown";
-
-    // 14.05 FontFace UAF probe: engine fingerprint + CSSFontFace reclaim test.
-    // Routed here when ?probe=font (set by PROBE1405 in index.html/h.html).
-    if (params.get("probe") === "font") {
-      state("probing 14.05 FontFace UAF...", "warn");
-      try {
-        await import("./fontprobe.js?v=1405-font3");
-        if (typeof window.__runFontProbe === "function") {
-          await window.__runFontProbe(mark);
-        } else {
-          mark("FONT-PROBE", "runner missing");
-        }
-      } catch (eFp) {
-        mark(
-          "FONT-PROBE-THREW",
-          (eFp && eFp.name ? eFp.name + ":" : "") +
-            (eFp && eFp.message ? eFp.message : String(eFp)),
-        );
-      }
-      try { if (window.PHLog && window.PHLog.flushRelay) window.PHLog.flushRelay(); } catch (eFl) {}
-      allDone = true;
-      try { clearInterval(watchdog); } catch (eW) {}
-      try { finishUI(false); } catch (eUi) {}
-      return;
-    }
 
     
     
@@ -1516,25 +1491,6 @@ let allDone = false,
           " handle=" +
           handle,
       );
-    }
-
-    if (params.get("stage") && (fwKey === "14.05" || off.wk_text_size !== undefined)) {
-      mark(
-        "FW-1405",
-        "WebKit base+gadgets calibrated; kernel stage is NOT verified on 14.05 -- " +
-          "stopping before kern-g (use ?stop=primitive to inspect the WebKit stage)",
-      );
-      allDone = true;
-      try {
-        if (mainArmed && mainMf && mainOrig && p) {
-          p.write8(mainMf, mainOrig);
-          mainArmed = false;
-        }
-      } catch (eRestore) {}
-      try {
-        finishUI(false);
-      } catch (eUi) {}
-      return;
     }
 
     if (params.get("stage")) {

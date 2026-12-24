@@ -826,27 +826,27 @@ PS4["14.04"] = Object.assign({}, PS4["14.02"], {
 PS4["14.02"] = PS4["14.04"];
 
 // ---------------------------------------------------------------------------
-// 14.05 WebKit probe table (from PS4 14.05 jAILBREAK Complete Starter Pack)
+// 14.05 table (from PS4 14.05 jAILBREAK Complete Starter Pack)
 // ---------------------------------------------------------------------------
-// Measured from the plaintext ELF/SCE program headers of the 14.05 modules in
-// the starter pack.  The .sprx payloads are still Sony-encrypted, so the only
-// offline-measured WebKit values are the layout sizes below:
+// WebKit layout measured from the plaintext ELF/SCE program headers:
 //   libSceNKWebKit.sprx 31,537,116 B  text 0x3ad0460  ph2/rodata 0x3cf8000
 //   delta vs 14.04: text +0x6a648, ph2 +0x3c000
-// Import slots live in ph2 and are therefore derived by +0x3c000 from the
-// 14.04 slots (0x3cf8cc8 / 0x3cf9c00); jb-g.js verifies the chosen slot at
-// runtime before accepting a base.  Gadget RVAs are 14.04 scan anchors; the
-// 14.05 autocalibration finds their real positions in the WebKit text.
-// Kernel fields are the measured 14.05 container header values.  The 14.04
-// kernel table is only a provisional approximation and is NOT enabled here.
+// Import slots live in ph2 and are derived by +0x3c000 from the 14.04 slots
+// (0x3cf8cc8 / 0x3cf9c00); jb-g.js verifies the chosen slot at runtime.
+// Gadget RVAs are 14.04 scan anchors; 14.05 autocalibration finds their real
+// positions in the WebKit text.  Kernel stage: kern-g.js starts from the 14.04
+// seed table, reads four text windows pre-bootstrap, resolves all bootstrap,
+// patch and global RVAs by unique signatures, relocates padding, and aborts
+// fail-closed before any kernel write on 0/2+ hits or stock-byte mismatch.
+// Default 14.05 payload is goldhen.bin (GoldHEN v2.4b19.2).
 PS4["14.05"] = Object.assign({}, PS4["14.04"], {
-  alias_of: "14.04-provisional",
+  alias_of: "14.04-seeds-runtime-relocated",
   fw_status:
-    "state=14.05-WEBKIT-PROBE (autocalibrated base+RVA; kernel stage NOT enabled) " +
+    "state=14.05-READY (WebKit autocalibrated; kernel runtime-relocated fail-closed) " +
     "webkit=measured-1405-layout wk_text_size=0x3ad0460 wk_rodata_rva=0x3cf8000 " +
-    "imports=ph2-delta-derived-unverified " +
+    "imports=ph2-delta-derived-runtime-calibrated " +
     "kernel=container-measured uncompressed=0x14a66b0 entry=0x6ffff0 vaddr=0x680000 " +
-    "kernel-table=14.04-provisional-NOT-RUN payload=none-1405-verified",
+    "kernel-table=14.04-seeds-runtime-autocalibrated payload=goldhen.bin-default",
 
   // Measured plaintext-header layout (14.05 libSceNKWebKit.sprx)
   wk_file_size: 31537116,
@@ -861,7 +861,9 @@ PS4["14.05"] = Object.assign({}, PS4["14.04"], {
   wk___imp___error_alt: 0x3cf4cc8,
   wk___imp_pthread_create_alt: 0x3cf5c00,
 
-  // Measured 14.05 kernel container fields; table remains 14.04 provisional.
+  // Measured 14.05 kernel container fields.  The remaining offset entries are
+  // inherited 14.04 seeds: kern-g.js / jb-g.js resolve every 14.05 WebKit and
+  // kernel RVA at runtime and abort fail-closed on any signature mismatch.
   k_kernel_uncompressed_size: 0x14a66b0,
   k_kernel_entry: 0x6ffff0,
   k_kernel_vaddr: 0x680000,

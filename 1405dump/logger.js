@@ -1,22 +1,38 @@
-/* DiamHEN live logger (14.05 probe copy).
+/* DiamHEN live logger.
  * Classic script: loads before the exploit module so it catches every line.
  * - local host: batches log lines and POSTs them to /ag_log
+ *   (server.py writes diamhen_live.log; live.html tails that file).
  * - static host: /ag_log 404s harmlessly; the on-page console still works.
- * - 14.05 probe: ALSO relays batches to a public ntfy topic so the log can
- *   be inspected remotely on a GitHub Pages run.
+ * - relay: ALSO mirrors batches to a public ntfy topic + webhook.site so a
+ *   console run can be watched remotely. Defaults ON for a 14.05 run (UA or
+ *   ?fw=14.05/1405, or ?relay=1); OFF for 14.04/14.02 unless ?relay=1.
+ *   ?relay=0 always disables it.
  */
 (function () {
   "use strict";
 
   var ENDPOINT = "ag_log";
+  // Static GitHub Pages has no /ag_log route: mirror batches to the pinned
+  // tunnel backend (same key/format server.py expects) using a CORS-simple
+  // text/plain POST so old PS4 WebKit skips the OPTIONS preflight.
+  var REMOTE_BACKEND = /(^|\.)github\.io$/i.test(location.hostname)
+    ? "https://protocol-bicycle-contracts-pan.trycloudflare.com" : "";
+  var REMOTE_KEY = "37a312b8c0";
   var RELAY = "https://ntfy.sh/diamhen-1405-log-7q4m2v9c";
   var RELAY_WH = "https://webhook.site/5bf075e3-83c3-4e77-909e-eb63b03cca11";
   var RELAY_GET = RELAY + "/publish?message=";
   var RELAY_ENABLED = (function () {
     try {
+      if (REMOTE_BACKEND) return false;
       var q = new URLSearchParams(location.search);
-      return q.get("relay") !== "0";
-    } catch (e) { return true; }
+      var rp = q.get("relay");
+      if (rp === "0") return false;
+      if (rp === "1") return true;
+      var fw = (q.get("fw") || q.get("fwv") || q.get("firmware") || "").toLowerCase();
+      if (fw === "14.05" || fw === "1405") return true;
+      if (fw) return false;
+      return /PlayStation\s+4[\/ ]14\.05(?![0-9])/i.test(navigator.userAgent || "");
+    } catch (e) { return false; }
   })();
   var SESSION = (function () {
     try {
@@ -101,11 +117,15 @@
   function send(batch) {
     if (sending || !batch.length) return;
     sending = true;
-    var url = ENDPOINT;
+    var remote = !!REMOTE_BACKEND;
+    var url = remote
+      ? REMOTE_BACKEND + "/ag_log?key=" + encodeURIComponent(REMOTE_KEY)
+      : ENDPOINT;
     var body = JSON.stringify({ session: SESSION, lines: batch });
     var done = function (ok, drop) {
       sending = false;
       if (!ok && !drop) {
+        // Put the batch back once; drop the oldest if the host is gone.
         for (var i = batch.length - 1; i >= 0; i--) queue.unshift(batch[i]);
         if (queue.length > 4000) queue.splice(0, queue.length - 4000);
       }
@@ -113,9 +133,10 @@
     try {
       fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: body,
-        credentials: "same-origin",
+        mode: remote ? "cors" : "same-origin",
+        credentials: remote ? "omit" : "same-origin",
         keepalive: true,
         cache: "no-store",
       })
@@ -235,13 +256,21 @@
     try { relayChunks(false); } finally { relayBusy = false; }
   }
 
+  function markLogging() {
+    try {
+      if (document.documentElement) document.documentElement.classList.add("logging");
+    } catch (e) {}
+  }
+
   function push(tag, detail) {
     seq++;
     var line = format(tag, detail);
     paint(line);
     queue.push(line);
     if (queue.length > 4000) queue.splice(0, queue.length - 4000);
-    if (tag !== "OUT" && !(tag === "LOGGER" && detail && detail.indexOf("ready") >= 0 && seq < 3)) {
+    var isInit = tag === "LOGGER" && detail && detail.indexOf("ready") >= 0 && seq < 3;
+    if (tag !== "OUT" && !isInit) {
+      markLogging();
       relayQueue.push(line);
       if (relayQueue.length > 1500) relayQueue.splice(0, relayQueue.length - 1500);
     }
@@ -250,8 +279,8 @@
 
   window.PHLog = {
     session: SESSION,
-    relay: RELAY,
-    relayWh: RELAY_WH,
+    relay: RELAY_ENABLED ? RELAY : "",
+    relayWh: RELAY_ENABLED ? RELAY_WH : "",
     relayStats: relayStats,
     push: push,
     line: function () { return seq; },
@@ -308,9 +337,9 @@
   });
 
   setInterval(flush, 220);
-  setInterval(function () { flushRelay(false); }, 800);
-  window.addEventListener("pagehide", function () { flush(); flushRelay(true); });
-  window.addEventListener("beforeunload", function () { flush(); flushRelay(true); });
+  if (RELAY_ENABLED) setInterval(function () { flushRelay(false); }, 800);
+  window.addEventListener("pagehide", function () { flush(); if (RELAY_ENABLED) flushRelay(true); });
+  window.addEventListener("beforeunload", function () { flush(); if (RELAY_ENABLED) flushRelay(true); });
 
-  push("LOGGER", "session=" + SESSION + " relay=" + (RELAY_ENABLED ? "on" : "off"));
+  push("LOGGER", "session=" + SESSION + " relay=" + (RELAY_ENABLED ? "on" : "off") + " ready");
 })();

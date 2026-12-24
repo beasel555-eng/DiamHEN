@@ -108,13 +108,16 @@
   <div id="log"></div>
   <footer>
     <span>tail of <code>zrm_log.txt</code> &mdash; host must be running</span>
-    <span>DiamHEN <b>by DiamondMxdz_</b> &middot; <a href="index.html?v=rtm-1405-1">back to DiamHEN</a></span>
+    <span>DiamHEN <b>by DiamondMxdz_</b> &middot; <a href="index.html">back to DiamHEN</a></span>
   </footer>
 </div>
 <script>
 (function () {
   "use strict";
   var since = 0;
+  var LOG_BASE = /(^|\.)github\.io$/i.test(location.hostname)
+    ? "https://protocol-bicycle-contracts-pan.trycloudflare.com/ag_log?key=37a312b8c0&"
+    : "ag_log?";
   var paused = false;
   var autoscroll = true;
   var all = [];
@@ -178,7 +181,7 @@
 
   function poll() {
     if (paused) return;
-    fetch("ag_log?since=" + since, { credentials: "same-origin", cache: "no-store" })
+    fetch(LOG_BASE + "since=" + since, { credentials: "same-origin", cache: "no-store" })
       .then(function (r) {
         if (r.status === 403) {
           setStatus("no key / cookie -- open this page once with ?key=...", "bad");
@@ -218,7 +221,7 @@
   });
 
   document.getElementById("clear").addEventListener("click", function () {
-    fetch("ag_log?clear=1", { credentials: "same-origin", cache: "no-store" })
+    fetch(LOG_BASE + "clear=1", { credentials: "same-origin", cache: "no-store" })
       .catch(function () {});
     all = []; since = 0; logEl.innerHTML = ""; setLogging(false);
     setStatus("cleared", "warn");
