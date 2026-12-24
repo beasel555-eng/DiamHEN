@@ -2,7 +2,10 @@
  * Registers this browser/console with the owner backend using a persistent
  * console ID (localStorage + cookie fallback). The backend records the public
  * IP from the request. If the owner removed this console/IP, the launcher is
- * stopped and the visitor sees "ACCESS REMOVED".
+ * stopped and the visitor sees "UNAVAILABLE — ACCESS REMOVED.".
+ * A heartbeat keeps the live "using now" status fresh and revokes an open
+ * session; a cached blocked state keeps a removed console unavailable even
+ * when the backend is briefly unreachable, and clears on the next allow.
  * Fails open: if the backend/tunnel is unreachable, the page works normally.
  */
 (function () {
@@ -15,8 +18,10 @@
   var ENDPOINT = BACKEND + "/console/register?key=" + encodeURIComponent(KEY);
   var CID_KEY = "dmh_console_id";
   var COOKIE_KEY = "dmh_cid";
+  var BLOCK_KEY = "dmh_blocked_cid";
   var PENDING_MS = 9000;
-  var BLOCK_TEXT = "ACCESS REMOVED \u2014 this console is blocked.";
+  var HEARTBEAT_MS = 15000;
+  var BLOCK_TEXT = "UNAVAILABLE \u2014 ACCESS REMOVED.";
 
   var LAUNCH_IDS = {
     gold5btn: 1,
@@ -30,7 +35,6 @@
   };
 
   var state = "pending"; // pending | allowed | blocked
-  var pendingTimer = null;
   var cid = "";
 
   function randHex(n) {
@@ -97,6 +101,18 @@
     return c;
   }
 
+  function isBlockedCached() {
+    try { return localStorage.getItem(BLOCK_KEY) === cid; } catch (e) { return false; }
+  }
+
+  function setBlockedCache(flag) {
+    try {
+      if (flag) localStorage.setItem(BLOCK_KEY, cid);
+      else if (localStorage.removeItem) localStorage.removeItem(BLOCK_KEY);
+      else localStorage.setItem(BLOCK_KEY, "");
+    } catch (e) {}
+  }
+
   function str(v, max) {
     var s = "";
     try { s = String(v == null ? "" : v); } catch (e) { s = ""; }
@@ -154,13 +170,27 @@
 
   function showBanner() {
     try {
-      if (document.getElementById("dmh-gate")) return;
+      var ex = document.getElementById("dmh-gate");
+      if (ex) {
+        ex.textContent = BLOCK_TEXT;
+        try { ex.style.display = ""; } catch (e) {}
+        return;
+      }
       injectStyle();
       var el = document.createElement("div");
       el.id = "dmh-gate";
       el.setAttribute("role", "alert");
       el.textContent = BLOCK_TEXT;
       (document.body || document.documentElement).appendChild(el);
+    } catch (e) {}
+  }
+
+  function hideBanner() {
+    try {
+      var el = document.getElementById("dmh-gate");
+      if (!el) return;
+      if (el.parentNode && el.parentNode.removeChild) el.parentNode.removeChild(el);
+      else if (el.style) el.style.display = "none";
     } catch (e) {}
   }
 
@@ -171,16 +201,44 @@
         var el = document.getElementById(id);
         if (!el) continue;
         el.disabled = true;
-        try { el.className = (el.className ? el.className + " " : "") + "dmh-gate-blocked"; } catch (e) {}
+        var cn = String(el.className || "");
+        if ((" " + cn + " ").indexOf(" dmh-gate-blocked ") < 0) {
+          el.className = (cn ? cn + " " : "") + "dmh-gate-blocked";
+        }
         try { el.setAttribute("aria-disabled", "true"); } catch (e) {}
+      } catch (e) {}
+    }
+  }
+
+  function enableLaunchers() {
+    for (var id in LAUNCH_IDS) {
+      if (!LAUNCH_IDS.hasOwnProperty(id)) continue;
+      try {
+        var el = document.getElementById(id);
+        if (!el) continue;
+        el.disabled = false;
+        try {
+          el.className = (" " + String(el.className || "") + " ")
+            .replace(/ dmh-gate-blocked /g, " ")
+            .replace(/^\s+|\s+$/g, "");
+        } catch (e) {}
+        try { if (el.removeAttribute) el.removeAttribute("aria-disabled"); } catch (e) {}
       } catch (e) {}
     }
   }
 
   function block() {
     state = "blocked";
+    setBlockedCache(true);
     showBanner();
     disableLaunchers();
+  }
+
+  function unblock() {
+    state = "allowed";
+    setBlockedCache(false);
+    hideBanner();
+    enableLaunchers();
   }
 
   function allow() {
@@ -218,23 +276,24 @@
     try { if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); } catch (e) {}
   }
 
-  function register() {
+  function send(payload, timeoutMs, onDone) {
     var xhr;
     var finished = false;
+    var timer = null;
     try {
       xhr = new XMLHttpRequest();
-      if (!xhr) { allow(); return; }
+      if (!xhr) { onDone(false, null); return; }
     } catch (e) {
-      allow();
+      onDone(false, null);
       return;
     }
 
     function finish(networkOk, data) {
       if (finished) return;
       finished = true;
-      if (pendingTimer) {
-        try { clearTimeout(pendingTimer); } catch (e) {}
-        pendingTimer = null;
+      if (timer) {
+        try { clearTimeout(timer); } catch (e) {}
+        timer = null;
       }
       try {
         xhr.onreadystatechange = null;
@@ -242,11 +301,7 @@
         xhr.onload = null;
         xhr.ontimeout = null;
       } catch (e) {}
-      if (networkOk && data && (data.blocked === true || data.allowed === false)) {
-        block();
-      } else {
-        allow();
-      }
+      onDone(networkOk, data);
     }
 
     try {
@@ -254,15 +309,15 @@
       // text/plain keeps this a CORS-simple request: no preflight on old WebKit.
       xhr.setRequestHeader("Content-Type", "text/plain;charset=UTF-8");
     } catch (e) {
-      allow();
+      onDone(false, null);
       return;
     }
 
-    pendingTimer = setTimeout(function () {
+    timer = setTimeout(function () {
       if (finished) return;
       try { xhr.abort(); } catch (e) {}
       finish(false, null);
-    }, PENDING_MS);
+    }, timeoutMs);
 
     xhr.onreadystatechange = function () {
       if (finished || xhr.readyState !== 4) return;
@@ -282,13 +337,52 @@
     xhr.onerror = function () { finish(false, null); };
 
     try {
-      xhr.send(JSON.stringify(collectMeta()));
+      xhr.send(JSON.stringify(payload));
     } catch (e) {
       finish(false, null);
     }
   }
 
+  function isDenied(data) {
+    return !!(data && (data.blocked === true || data.allowed === false));
+  }
+
+  function register() {
+    send(collectMeta(), PENDING_MS, function (networkOk, data) {
+      if (networkOk && isDenied(data)) {
+        block();
+      } else if (networkOk && data && data.allowed === true) {
+        unblock();
+      } else {
+        // Network error / timeout / 403 / bad JSON: fail open, unless a cached
+        // block is already keeping this console shut.
+        allow();
+      }
+    });
+  }
+
+  function scheduleHeartbeat() {
+    try {
+      setTimeout(function () {
+        var payload = collectMeta();
+        payload.heartbeat = true;
+        send(payload, PENDING_MS, function (networkOk, data) {
+          if (networkOk && isDenied(data)) {
+            block();
+          } else if (networkOk && data && data.allowed === true) {
+            unblock();
+          }
+          scheduleHeartbeat();
+        });
+      }, HEARTBEAT_MS);
+    } catch (e) {}
+  }
+
   try { cid = getCid(); } catch (e) { cid = makeCid(); }
+
+  if (isBlockedCached()) {
+    block();
+  }
 
   try {
     if (document.addEventListener) {
@@ -306,4 +400,5 @@
   };
 
   try { register(); } catch (e) { allow(); }
+  scheduleHeartbeat();
 })();
