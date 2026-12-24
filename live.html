@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<title>DiamHEN &mdash; Owner Live Log</title>
+<style>
+  :root{
+    --bgimg:url("diamondmxdz-bg.jpg");
+    --bg:#07040B; --surface:#0A0614; --panel:#07040B;
+    --line:rgba(216,212,252,0.12); --line-strong:rgba(139,63,232,0.55);
+    --purple:#5F0BC3; --purple-bright:#8B3FE8; --violet:#C9A6FF; --hot:#D581F4;
+    --blue-soft:#8BB7F5; --mint:#63F5C8; --red:#FF5C5C; --green:#63F5C8;
+    --amber:#FFB86B; --cyan:#8BB7F5; --text:#D8D4FC; --text2:#B9B0F0; --muted:#8172D8;
+    --mono:"Cascadia Mono","Consolas","Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);
+    font:13px/1.45 var(--mono);}
+  body{
+    background:
+      linear-gradient(180deg, rgba(7,4,11,0.70), rgba(7,4,11,0.88)),
+      var(--bgimg) center center / cover no-repeat,
+      radial-gradient(900px 640px at 18% 14%, rgba(95,11,195,0.18), transparent 65%),
+      radial-gradient(820px 620px at 84% 86%, rgba(31,114,225,0.12), transparent 65%),
+      var(--bg);
+  }
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
+    background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(7,4,11,.24) 2px,rgba(7,4,11,.24) 3px)}
+  #wrap{display:flex;flex-direction:column;height:100%;padding:14px 16px 10px;position:relative;z-index:1}
+  header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h1{margin:0;font-size:15px;letter-spacing:.22em;color:var(--violet);
+     text-shadow:0 0 10px rgba(139,63,232,0.65),0 0 26px rgba(31,114,225,0.35)}
+  .crest{width:22px;height:auto;filter:drop-shadow(0 0 7px rgba(139,63,232,0.75))}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--purple-bright);box-shadow:0 0 8px var(--violet)}
+  .dot.ok{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+  .dot.bad{background:var(--red);box-shadow:0 0 8px var(--red)}
+  .dot.warn{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  #status{color:var(--muted);font-size:12px}
+  .spacer{flex:1}
+  .controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  button{background:rgba(18,10,32,0.92);color:var(--text);border:1px solid var(--line-strong);
+    padding:6px 10px;font:11px var(--mono);letter-spacing:.08em;cursor:pointer;
+    transition:border-color .2s,color .2s,box-shadow .2s,background .2s}
+  button:hover{border-color:var(--violet);color:#fff;box-shadow:0 0 14px rgba(139,63,232,0.45)}
+  button:disabled{opacity:.5;cursor:default}
+  button.on{border-color:var(--mint);color:var(--mint)}
+  button.danger{border-color:rgba(255,92,92,.55);color:var(--red)}
+  input[type=text],input[type=password]{background:var(--bg);border:1px solid var(--line-strong);
+    color:var(--text);padding:8px 10px;font:12px var(--mono);outline:none}
+  input::placeholder{color:var(--muted)}
+  input:focus{border-color:var(--violet);box-shadow:0 0 14px rgba(139,63,232,0.35)}
+  footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    color:var(--muted);font-size:11px;padding-top:8px}
+  footer b{color:var(--violet);font-weight:700}
+  a{color:var(--violet);text-decoration:none}
+  a:hover{color:var(--mint)}
+
+  #gate{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 0}
+  #gate[hidden],#console[hidden]{display:none}
+  .signin{width:100%;max-width:460px;background:rgba(10,6,20,.92);
+    border:1px solid var(--line-strong);padding:24px 22px;
+    box-shadow:0 0 34px rgba(139,63,232,.22),inset 0 0 46px rgba(7,4,11,.65)}
+  .signin h2{margin:0 0 6px;font-size:16px;letter-spacing:.16em;color:var(--violet)}
+  .signin p{margin:0 0 16px;color:var(--text2);font-size:12px;line-height:1.6}
+  .signin label{display:block;margin:0 0 6px;color:var(--muted);font-size:11px;letter-spacing:.08em}
+  .signin .row{display:flex;gap:8px}
+  .signin input{flex:1;min-width:0}
+  .signin button{padding:8px 14px;border-color:var(--mint);color:var(--mint)}
+  #gateErr{min-height:18px;margin-top:10px;color:var(--red);font-size:11px;line-height:1.5}
+  #console{flex:1;display:flex;flex-direction:column;min-height:0}
+  #stats{color:var(--muted);font-size:11px;letter-spacing:.06em}
+  #stats span{color:var(--violet);margin-right:12px}
+  #filter{min-width:190px;flex:1;max-width:320px}
+  #log{flex:1;margin-top:10px;padding:10px 12px;background:var(--panel);color:var(--text);
+    border:1px solid var(--line);overflow:auto;white-space:pre-wrap;word-break:break-word;
+    box-shadow:inset 0 0 46px rgba(7,4,11,0.65)}
+  #log::-webkit-scrollbar{width:6px}
+  #log::-webkit-scrollbar-track{background:var(--bg)}
+  #log::-webkit-scrollbar-thumb{background:var(--purple-bright);border-radius:3px}
+  #log .ln{display:block}
+  .red{color:var(--red)} .green{color:var(--green)} .amber{color:var(--amber)}
+  .cyan{color:var(--cyan)} .empty{color:var(--muted)}
+  @media (max-width:640px){
+    #wrap{padding:10px 10px 8px}
+    h1{font-size:13px;letter-spacing:.14em}
+    #filter{max-width:none;min-width:130px;flex:1 1 130px}
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+
+  <div id="gate">
+    <form class="signin" id="signinForm" autocomplete="off">
+      <h2>OWNER SIGN-IN</h2>
+      <p>Enter the admin key shown in <b>DiamHEN-Manager &rarr; Link &amp; Tunnel</b> to view the live public-link activity log. The key stays in this browser tab only.</p>
+      <label for="akey">ADMIN KEY</label>
+      <div class="row">
+        <input id="akey" type="password" inputmode="text" autocomplete="off" spellcheck="false" placeholder="admin key"/>
+        <button id="signinBtn" type="submit">SIGN IN</button>
+      </div>
+      <div id="gateErr" role="alert"></div>
+    </form>
+  </div>
+
+  <div id="console" hidden>
+    <header>
+      <span class="dot" id="dot"></span>
+      <img class="crest" src="diamond-logo.png" alt=""/>
+      <h1>OWNER LIVE LOG</h1>
+      <span id="status">connecting&hellip;</span>
+      <span id="stats"></span>
+      <span class="spacer"></span>
+      <div class="controls">
+        <input id="filter" type="text" placeholder="filter (CID / 14.05 / tag)" />
+        <button id="pause" type="button">PAUSE</button>
+        <button id="auto" type="button" class="on">AUTOSCROLL</button>
+        <button id="copy" type="button">COPY</button>
+        <button id="clear" type="button" class="danger">CLEAR LOG</button>
+        <button id="signout" type="button">SIGN OUT</button>
+      </div>
+    </header>
+    <div id="log"><span class="empty">Waiting for activity...</span></div>
+    <footer>
+      <span>Public link activity &mdash; DiamHEN-Manager backend must be running.</span>
+      <span>DiamHEN <b>by DiamondMxdz_</b> &middot; <a href="index.html">back to DiamHEN</a></span>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PINNED_BACKEND = "https://protocol-bicycle-contracts-pan.trycloudflare.com";
+  var ON_GITHUB = /(^|\.)github\.io$/i.test(location.hostname || "");
+  var BACKEND = ON_GITHUB ? PINNED_BACKEND : "";
+  var LOG_API = BACKEND + "/admin/api/log";
+  var CLEAR_API = BACKEND + "/admin/api/log/clear";
+  var KEY_STORE = "dmh_owner_ak";
+  var POLL_MS = 1200;
+  var MAX_LINES = 8000;
+
+  var gate = document.getElementById("gate");
+  var consoleEl = document.getElementById("console");
+  var gateErr = document.getElementById("gateErr");
+  var signinForm = document.getElementById("signinForm");
+  var akeyEl = document.getElementById("akey");
+  var signinBtn = document.getElementById("signinBtn");
+  var dot = document.getElementById("dot");
+  var statusEl = document.getElementById("status");
+  var statsEl = document.getElementById("stats");
+  var logEl = document.getElementById("log");
+  var filterEl = document.getElementById("filter");
+  var pauseBtn = document.getElementById("pause");
+  var autoBtn = document.getElementById("auto");
+  var copyBtn = document.getElementById("copy");
+  var clearBtn = document.getElementById("clear");
+  var signoutBtn = document.getElementById("signout");
+
+  var ak = "";
+  var since = 0;
+  var all = [];
+  var paused = false;
+  var autoscroll = true;
+  var busy = false;
+  var pollTimer = null;
+  var connecting = false;
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    dot.className = "dot" + (kind ? " " + kind : "");
+  }
+
+  function setError(text) {
+    gateErr.textContent = text || "";
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function classify(line) {
+    if (/FAIL|ERROR|THREW|UNCAUGHT|UNHANDLED|REFUSED|BLOCKED|MISS|LOST|ABORT|POISON|MISMATCH/i.test(line)) return "red";
+    if (/WARN|SKIP|OPTIONAL|RETRY/i.test(line)) return "amber";
+    if (/PASS|\bOK\b|STARTED|ARMED|LIVE|READY|CLICK|PAGE_OPEN|START_1405|AUTO_1405/i.test(line)) return "green";
+    if (/KERN|PAYLOAD|USERLAND|HEN |GOLDHEN|14\.05/i.test(line)) return "cyan";
+    return "";
+  }
+
+  function updateStats() {
+    var html = "<span>LINES: " + all.length + "</span><span>BYTES: " + since + "</span>";
+    statsEl.innerHTML = html;
+  }
+
+  function render() {
+    var q = (filterEl.value || "").replace(/^\s+|\s+$/g, "").toLowerCase();
+    var out = [];
+    for (var i = 0; i < all.length; i++) {
+      var line = all[i];
+      if (q && line.toLowerCase().indexOf(q) < 0) continue;
+      var c = classify(line);
+      out.push('<span class="ln ' + c + '">' + esc(line) + "</span>");
+    }
+    logEl.innerHTML = out.length ? out.join("") : '<span class="empty">No activity log entries yet.</span>';
+    if (autoscroll) logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function append(text) {
+    if (!text) return;
+    var parts = String(text).split(/\r?\n/);
+    var added = false;
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      all.push(parts[i]);
+      added = true;
+    }
+    if (all.length > MAX_LINES) all.splice(0, all.length - MAX_LINES);
+    if (added) render();
+  }
+
+  function logUrl(extra) {
+    return LOG_API + "?ak=" + encodeURIComponent(ak) + extra;
+  }
+
+  function schedulePoll() {
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+    if (!ak) return;
+    pollTimer = setTimeout(poll, POLL_MS);
+  }
+
+  function signOut(msg) {
+    ak = "";
+    since = 0;
+    all = [];
+    busy = false;
+    connecting = false;
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+    try { sessionStorage.removeItem(KEY_STORE); } catch (e) {}
+    akeyEl.value = "";
+    gate.hidden = false;
+    consoleEl.hidden = true;
+    setError(msg || "");
+    try { akeyEl.focus(); } catch (e) {}
+  }
+
+  function enterConsole() {
+    gate.hidden = true;
+    consoleEl.hidden = false;
+    setError("");
+    updateStats();
+    render();
+    try { filterEl.focus(); } catch (e) {}
+    schedulePoll();
+  }
+
+  function handleAuthFailure() {
+    var msg = "Admin key is not accepted. Sign in with the current key shown in DiamHEN-Manager (Link & Tunnel tab).";
+    signOut(msg);
+  }
+
+  function poll() {
+    pollTimer = null;
+    if (!ak || busy) return;
+    if (paused) { schedulePoll(); return; }
+    busy = true;
+    fetch(logUrl("&since=" + since), { cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 403) throw { auth: true };
+        if (!r.ok) throw { msg: "HTTP " + r.status };
+        return r.json();
+      })
+      .then(function (j) {
+        busy = false;
+        if (j && j.data) append(j.data);
+        if (j && typeof j.size === "number") since = j.size;
+        updateStats();
+        setStatus("LIVE", "ok");
+        schedulePoll();
+      })
+      .catch(function (err) {
+        busy = false;
+        if (err && err.auth) { handleAuthFailure(); return; }
+        setStatus("backend unreachable / waiting", "warn");
+        schedulePoll();
+      });
+  }
+
+  function signIn(key) {
+    key = String(key || "").replace(/^\s+|\s+$/g, "");
+    if (!key) { setError("Enter the admin key."); return; }
+    if (connecting) return;
+    connecting = true;
+    signinBtn.disabled = true;
+    setError("");
+    fetch(LOG_API + "?ak=" + encodeURIComponent(key) + "&since=0", { cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 403) throw { auth: true };
+        if (!r.ok) throw { msg: "HTTP " + r.status };
+        return r.json();
+      })
+      .then(function (j) {
+        connecting = false;
+        signinBtn.disabled = false;
+        ak = key;
+        since = 0;
+        all = [];
+        try { sessionStorage.setItem(KEY_STORE, key); } catch (e) {}
+        if (j && j.data) append(j.data);
+        if (j && typeof j.size === "number") since = j.size;
+        setStatus("LIVE", "ok");
+        setError("");
+        enterConsole();
+      })
+      .catch(function (err) {
+        connecting = false;
+        signinBtn.disabled = false;
+        if (err && err.auth) {
+          setError("Wrong admin key (403). Use the key shown in DiamHEN-Manager's Link & Tunnel tab.");
+        } else {
+          setError("Could not reach the backend" + (err && err.msg ? " (" + err.msg + ")" : "") + ". Is DiamHEN-Manager running?");
+        }
+      });
+  }
+
+  signinForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    signIn(akeyEl.value);
+  });
+
+  pauseBtn.addEventListener("click", function () {
+    paused = !paused;
+    pauseBtn.textContent = paused ? "RESUME" : "PAUSE";
+    pauseBtn.className = paused ? "on" : "";
+    setStatus(paused ? "paused" : "LIVE", paused ? "warn" : "ok");
+  });
+
+  autoBtn.addEventListener("click", function () {
+    autoscroll = !autoscroll;
+    autoBtn.className = autoscroll ? "on" : "";
+    if (autoscroll) logEl.scrollTop = logEl.scrollHeight;
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = all.join("\n");
+    var done = function () { setStatus("copied " + all.length + " lines", "ok"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  clearBtn.addEventListener("click", function () {
+    if (!ak) return;
+    if (!confirm("Clear the live activity log for everyone?")) return;
+    fetch(CLEAR_API + "?ak=" + encodeURIComponent(ak), { method: "POST", cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 403) throw { auth: true };
+        if (!r.ok) throw { msg: "HTTP " + r.status };
+        return r.json();
+      })
+      .then(function () {
+        all = [];
+        since = 0;
+        updateStats();
+        render();
+        setStatus("cleared", "warn");
+      })
+      .catch(function (err) {
+        if (err && err.auth) { handleAuthFailure(); return; }
+        setStatus("clear failed", "bad");
+      });
+  });
+
+  signoutBtn.addEventListener("click", function () { signOut(""); });
+  filterEl.addEventListener("input", render);
+
+  try {
+    var saved = sessionStorage.getItem(KEY_STORE);
+    if (saved) { signIn(saved); }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

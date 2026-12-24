@@ -134,6 +134,9 @@
   footer{position:fixed;left:0;right:0;bottom:12px;z-index:2;text-align:center;
     font-size:13px;font-weight:bold;letter-spacing:.3px;color:#39ff14;pointer-events:none;
     -webkit-animation:neonflash .9s linear infinite;animation:neonflash .9s linear infinite}
+  #ownerlink{pointer-events:auto;margin-left:10px;font-size:11px;font-weight:normal;
+    letter-spacing:1px;color:#65e6b3;text-decoration:none;opacity:.55}
+  #ownerlink:hover,#ownerlink:focus{opacity:1;outline:none}
 </style>
 </head>
 <body>
@@ -191,10 +194,11 @@
     <button id="themeclose" type="button">CLOSE</button>
   </div>
 </div>
-<footer>Developed By DiamondMxdz :)</footer>
+<footer>Developed By DiamondMxdz :)<a id="ownerlink" href="https://beasel555-eng.github.io/DiamHEN/live.html" rel="nofollow" title="Owner sign in">OWNER</a></footer>
 <button id="b" type="button" style="display:none" aria-hidden="true" tabindex="-1"></button>
 <div id="msg" style="display:none"></div>
 <script src="console-guard.js"></script>
+<script src="logger.js"></script>
 
 <script>
 /* ES5 ONLY on purpose: this runs before anything else on the console.
@@ -544,6 +548,9 @@
   function run(btn,kind,name){
     if(btn.disabled||pressed)return;
     pressed=true;hideReload();
+    try{
+      if(window.DMHLog)window.DMHLog.push("CLICK",(btn&&btn.id?btn.id:"run")+" "+(name||kind));
+    }catch(e){}
     hb.disabled=true;gb.disabled=true;
     if(hb5)hb5.disabled=true;
     if(gb5)gb5.disabled=true;
@@ -609,6 +616,9 @@
   };
   if(open1405&&panel1405)open1405.onclick=function(){
     if(pressed)return;
+    try{
+      if(window.DMHLog)window.DMHLog.push("CLICK","open1405 14.05 DiamHEN");
+    }catch(e){}
     panel1405.className="open";
     try{panel1405.setAttribute("aria-hidden","false");}catch(e){}
     try{open1405.setAttribute("aria-expanded","true");}catch(e){}
@@ -670,6 +680,10 @@
   function start1405(btn,auto){
     if(pressed)return;
     pressed=true;hideReload();
+    try{
+      if(window.DMHLog)window.DMHLog.push(auto?"AUTO_1405":"START_1405",
+        (btn&&btn.id?btn.id:"-")+" try="+readTry1405());
+    }catch(e){}
     hb.disabled=true;gb.disabled=true;
     if(hb5)hb5.disabled=true;
     if(gb5)gb5.disabled=true;
@@ -687,6 +701,9 @@
     loadRuntime1405(function(err){
       if(err){
         pressed=false;
+        try{
+          if(window.DMHLog)window.DMHLog.push("LOAD_1405_FAIL",String(err&&err.message?err.message:err));
+        }catch(e){}
         if(hb5)hb5.disabled=false;
         if(gb5)gb5.disabled=false;
         if(btn){ btn.disabled=false; btn.className="bad"; setBtnText(btn,"STOP"); }
@@ -711,14 +728,27 @@
       if(open1405&&panel1405&&panel1405.className.indexOf("open")<0){ try{ open1405.onclick(); }catch(e){} }
       start1405(gb5||hb5,true);
     }else if(att>=5){
+      try{
+        if(window.DMHLog)window.DMHLog.push("AUTO_1405_FAIL","attempts="+att);
+      }catch(e){}
       if(open1405&&panel1405&&panel1405.className.indexOf("open")<0){ try{ open1405.onclick(); }catch(e){} }
       if(f)f.className="bad";
       setStat("FAILED AFTER "+att+" ATTEMPTS — RESTART YOUR CONSOLE, then tap RELOAD and try 14.05 DiamHEN again.","bad");
       showReload();
     }
   }
-  if(hb5)hb5.onclick=function(){start1405(hb5);};
-  if(gb5)gb5.onclick=function(){start1405(gb5);};
+  if(hb5)hb5.onclick=function(){
+    try{
+      if(window.DMHLog)window.DMHLog.push("CLICK","hen5btn 14.05 HEN");
+    }catch(e){}
+    start1405(hb5);
+  };
+  if(gb5)gb5.onclick=function(){
+    try{
+      if(window.DMHLog)window.DMHLog.push("CLICK","gold5btn 14.05 DiamHEN");
+    }catch(e){}
+    start1405(gb5);
+  };
   window.__is1405=is1405;
   if(is1405){
     arm1405();
