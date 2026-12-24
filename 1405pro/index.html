@@ -6,22 +6,21 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<title>DiamHEN 14.05</title>
+<title>DiamHEN 14.05 &mdash; forwarding to full chain</title>
 <style>html,body{margin:0;height:100%;background:#07040B;color:#63F5C8;font:14px/1.6 "Courier New",Courier,monospace}.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}a{color:#C9A6FF}</style>
 </head>
 <body>
 <div class="wrap">
-  <div>DiamHEN 14.05 &mdash; this lane moved. Forwarding to the exact dumped lane...</div>
-  <div style="margin-top:12px"><a id="go" href="../1405dump/index.html?v=diamhen-1405-v346&amp;fw=14.05">Continue to DiamHEN 14.05</a></div>
+  <div>DiamHEN 14.05 &mdash; this lane moved. Forwarding to the full chain...</div>
+  <div style="margin-top:12px"><a id="go" href="../1405full/index.html?fw=14.05">Continue to DiamHEN 14.05 Full Chain</a></div>
 </div>
 <script>
 (function () {
   "use strict";
   var q = new URLSearchParams(location.search || "");
-  q.set("v", "diamhen-1405-v346");
-  q.set("fw", "14.05");
+  q.set("fw", q.get("fw") || "14.05");
   q.set("cb", String(Date.now()));
-  var url = "../1405dump/index.html?" + q.toString();
+  var url = "../1405full/index.html?" + q.toString();
   var go = document.getElementById("go");
   if (go) go.setAttribute("href", url);
   location.replace(url);

@@ -1,0 +1,78 @@
+<div class="app">
+  <div class="win">
+    <div class="titlebar">
+      <div class="tb-left">
+        <span class="tb-mark">&#9650;</span>
+        <span class="tb-title">TakeOffOxy's PS4 Exploit 14.05</span>
+      </div>
+      <div class="tb-right">
+        <span class="tb-tag">PS4 14.05</span>
+        <span class="tb-btn">_</span>
+        <span class="tb-btn">&#9633;</span>
+        <span class="tb-btn">&#215;</span>
+      </div>
+    </div>
+
+    <div class="menubar">
+      <span class="menu-item">File</span>
+      <span class="menu-item">Exploit</span>
+      <span class="menu-item">Payload</span>
+      <span class="menu-item">View</span>
+      <span class="menu-item dim">GoldHEN v2.4b19.2</span>
+    </div>
+
+    <div class="tabs">
+      <span class="tab active">EXPLOIT</span>
+      <span class="tab">PAYLOAD</span>
+      <span class="tab">CONSOLE</span>
+      <span class="tabs-spacer"></span>
+      <span class="chip">STATUS</span>
+      <div id="hdr-st" class="st">READY</div>
+    </div>
+
+    <div class="body">
+      <div class="col-left">
+        <div class="group">
+          <div class="group-title">Chain</div>
+          <div class="step"><b>01</b><span>WebKit R/W</span></div>
+          <div class="step"><b>02</b><span>Kernel R/W</span></div>
+          <div class="step"><b>03</b><span>GoldHEN Launch</span></div>
+          <div class="hint">Press LAUNCH once. Do not close or reload the page until the status shows DONE.</div>
+        </div>
+        <div class="group">
+          <div class="group-title">Payload</div>
+          <select id="payload-select" disabled tabindex="-1">
+            <option value="goldhen" selected>GoldHEN 14.05 (b19.2)</option>
+          </select>
+          <button id="btn-hen" class="btn ghost" type="button" disabled>GOLDHEN // AUTO</button>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="group grow">
+          <div class="group-title">Console</div>
+          <div id="log"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="group-title">Progress</div>
+      <div id="bar"><i id="fill"></i></div>
+    </div>
+
+    <div class="actions">
+      <button id="b" type="button" tabindex="1"><span class="label">LAUNCH EXPLOIT</span></button>
+      <a id="btn-log" class="btn ghost" href="/results.log" target="_blank">LOG</a>
+      <span class="actions-spacer"></span>
+      <span class="ver">TakeOffOxy's PS4 Exploit 14.05</span>
+    </div>
+
+    <div class="statusbar">
+      <span>PS4 14.05</span>
+      <span>GoldHEN v2.4b19.2</span>
+      <span class="statusbar-right">TakeOffOxy</span>
+    </div>
+  </div>
+</div>
+<div id="msg" style="display:none"></div>

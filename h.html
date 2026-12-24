@@ -646,10 +646,10 @@
   };
   hb.onclick=function(){run(hb,"hen","HEN");};
   gb.onclick=function(){run(gb,"goldhen","14.04 DiamHEN");};
-  /* 14.05: both choices open the live GoldHEN test lane served right here on
-     GitHub Pages (WebKit user bug + 14.05 autocalibration + kern-g.js,
-     fail-closed). Logs still stream to the pinned live-log backend. */
-  var GOLDHEN1405="1405dump/index.html?v=diamhen-1405-v346&cb="+Date.now()+"&fw=14.05";
+  /* 14.05: both choices open the full 14.05 chain (1405full/) served here
+     on GitHub Pages (FontFace UAF -> worker ARW -> kernel R/W -> GoldHEN
+     v2.4b19.2). Logs stream to the pinned live-log backend. */
+  var GOLDHEN1405="1405full/index.html?v=diamhen-1405-full-1&cb="+Date.now()+"&fw=14.05";
   function start1405(btn){
     if(btn.disabled||pressed)return;
     pressed=true;hideReload();

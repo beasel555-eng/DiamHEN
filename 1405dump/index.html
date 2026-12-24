@@ -4,43 +4,26 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
-<title>DiamHEN 14.05</title>
-<style>
-  html,body{margin:0;height:100%;background:#07040B;color:#63F5C8;
-    font:14px/1.6 "Courier New",Courier,monospace}
-  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;padding:24px;text-align:center}
-  a{color:#C9A6FF}
-</style>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
+<title>DiamHEN 14.05 &mdash; forwarding to full chain</title>
+<style>html,body{margin:0;height:100%;background:#07040B;color:#63F5C8;font:14px/1.6 "Courier New",Courier,monospace}.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}a{color:#C9A6FF}</style>
 </head>
 <body>
 <div class="wrap">
-  <div>DiamHEN 14.05 &mdash; loading dumped lane...</div>
-  <div style="margin-top:12px"><a id="go" href="launch.html?v=diamhen-1405-v346&amp;log=1&amp;stage=run&amp;lane=pipe&amp;mode=kpstep&amp;fw=14.05">Continue to launch.html</a></div>
+  <div>DiamHEN 14.05 &mdash; lane updated. Forwarding to the full chain...</div>
+  <div style="margin-top:12px"><a id="go" href="../1405full/index.html?fw=14.05">Continue to DiamHEN 14.05 Full Chain</a></div>
 </div>
 <script>
 (function () {
   "use strict";
-  var q = new URLSearchParams(location.search);
-  var out = new URLSearchParams();
-  out.set("v", "diamhen-1405-v346");
-  out.set("log", q.get("log") || "1");
-  out.set("stage", q.get("stage") || "run");
-  out.set("lane", q.get("lane") || "pipe");
-  out.set("mode", q.get("mode") || "kpstep");
-  out.set("fw", q.get("fw") || "14.05");
-  ["wkauto","wkscan","wkbase","wkshift","wkwindow","payload","tries",
-   "manual","netlog","iters","spray","primattempts","slots","verbose",
-   "ps4","relay","stop","probe","ag","attempts"
-  ].forEach(function (k) {
-    var v = q.get(k);
-    if (v !== null && v !== "") out.set(k, v);
-  });
-  out.set("cb", String(Date.now()));
-  var url = "launch.html?" + out.toString();
+  var q = new URLSearchParams(location.search || "");
+  q.set("fw", q.get("fw") || "14.05");
+  q.set("cb", String(Date.now()));
+  var url = "../1405full/index.html?" + q.toString();
   var go = document.getElementById("go");
   if (go) go.setAttribute("href", url);
-  location.href = url;
+  location.replace(url);
 })();
 </script>
 </body>
