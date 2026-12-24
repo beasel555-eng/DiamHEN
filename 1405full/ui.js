@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   var btn = document.getElementById("b");
+  var dbtn = (window.__DIAMHEN_UI_BTN && window.__DIAMHEN_UI_BTN !== btn) ? window.__DIAMHEN_UI_BTN : null;
   var fillEl = document.getElementById("fill");
   var railEl = document.getElementById("rail");
   var statEl = document.getElementById("gostat");
@@ -9,7 +10,8 @@
   var origPlog = window.plog;
   var started = false, done = false, failed = false;
   var progress = 0, startAt = 0, lastChange = 0;
-  var tickTimer = null, retryTimer = null;
+  var tickTimer = null, retryTimer = null, autoTimer = null;
+  var AUTO_DELAY = 550;
   var attempt = 0;
   try { attempt = parseInt(sessionStorage.getItem("x1408s_try") || "0", 10) || 0; } catch (e) { attempt = 0; }
 
@@ -24,6 +26,34 @@
   function clearTimers() {
     if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
     if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  }
+  function setLabel(el, text) {
+    if (!el) return;
+    if (el === dbtn && el.querySelector) {
+      var ic = el.querySelector("img.ghdiamond");
+      if (ic) {
+        el.textContent = "";
+        el.appendChild(ic);
+        if (text !== null && text !== undefined && text !== "") {
+          el.appendChild(document.createTextNode(String(text)));
+        }
+        return;
+      }
+    }
+    el.textContent = text;
+  }
+  function paintBtn(cls, text, disabled) {
+    if (btn) {
+      btn.className = cls || "";
+      if (text !== null && text !== undefined) btn.textContent = text;
+      if (disabled !== undefined) btn.disabled = !!disabled;
+    }
+    if (dbtn) {
+      dbtn.className = cls || "";
+      if (text !== null && text !== undefined) setLabel(dbtn, text);
+      if (disabled !== undefined) dbtn.disabled = !!disabled;
+    }
   }
   function stageFor(p) {
     if (p < 10) return "preparing WebKit";
@@ -40,7 +70,7 @@
     var elapsed = Math.max(0, Math.round((now - startAt) / 1000));
     var still = Math.max(0, Math.round((now - lastChange) / 1000));
     if (still >= 180) {
-      failHard("STUCK — no progress for " + still + "s. RESTART YOUR CONSOLE, then reload and try 14.05 DiamHEN again.");
+      failHard("STUCK — no progress for " + still + "s. RESTART YOUR CONSOLE, then tap RELOAD and try 14.05 DiamHEN again.");
       return;
     }
     var cls = still >= 45 ? "warn" : "";
@@ -60,8 +90,8 @@
     clearTimers();
     if (fillEl) { fillEl.style.width = "100%"; fillEl.className = "done"; }
     if (railEl) railEl.className = "done";
-    if (btn) { btn.className = "done"; btn.disabled = true; btn.textContent = "DONE"; }
-    if (msgEl) msgEl.style.display = "none";
+    paintBtn("done", "DONE", true);
+    if (msgEl) { msgEl.style.display = "none"; msgEl.textContent = ""; }
     showReload(false);
     setStat("DONE — 14.05 DiamHEN loaded", "ok");
     try { sessionStorage.removeItem("x1408s_try"); } catch (e) {}
@@ -72,8 +102,8 @@
     clearTimers();
     if (fillEl) fillEl.className = "bad";
     if (railEl) railEl.className = "bad";
-    if (btn) { btn.className = "bad"; btn.disabled = true; btn.textContent = "STOP"; }
-    if (msgEl) msgEl.style.display = "none";
+    paintBtn("bad", "STOP", true);
+    if (msgEl) { msgEl.style.display = "none"; msgEl.textContent = ""; }
     showReload(true);
     setStat(text, "bad");
   }
@@ -97,9 +127,12 @@
         return;
       }
       setStat("ATTEMPT " + n + "/5 FAILED — auto-retrying...", "warn");
+      paintBtn("warn", "AUTO-RETRY " + n + "/5", true);
       if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
       if (retryTimer) clearTimeout(retryTimer);
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
       retryTimer = setTimeout(function () {
+        retryTimer = null;
         if (!done && !failed) failHard(restartText("FAILED ON ATTEMPT " + n));
       }, 2500);
       return;
@@ -148,6 +181,7 @@
       progress = p;
       lastChange = Date.now();
       if (fillEl) fillEl.style.width = p + "%";
+      paintBtn("run", "RUNNING " + p + "%", true);
     }
     paintRun();
   }
@@ -163,29 +197,52 @@
   var origClick = btn ? btn.onclick : null;
   if (btn) {
     btn.onclick = function (ev) {
+      if (done || failed) return;
+      if (attempt >= 5) {
+        attempt = 0;
+        try { sessionStorage.removeItem("x1408s_try"); } catch (e) {}
+      }
       if (typeof origClick === "function") {
         try { origClick.call(this, ev); } catch (e) {}
       }
       if (done || failed) return;
-      if (fillEl) fillEl.className = "";
+      if (fillEl) { fillEl.className = ""; }
       if (railEl) railEl.className = "";
-      btn.className = "run";
-      btn.textContent = "LAUNCHING...";
+      showReload(false);
+      paintBtn("run", "LAUNCHING...", true);
       startRun();
       setStat("RUNNING 0% — starting 14.05 DiamHEN...", "");
+    };
+  }
+  if (dbtn) {
+    dbtn.onclick = function (ev) {
+      if (ev && ev.preventDefault) { try { ev.preventDefault(); } catch (e) {} }
+      if (done || failed) return;
+      if (btn && !btn.disabled && !started) {
+        try { btn.click(); } catch (e) {}
+      }
     };
   }
   if (reloadEl) reloadEl.onclick = function () { try { location.reload(); } catch (e) {} };
 
   if (attempt > 0) {
     if (attempt >= 5) {
-      if (fillEl) fillEl.className = "bad";
+      if (fillEl) { fillEl.style.width = "0%"; fillEl.className = "bad"; }
       if (railEl) railEl.className = "bad";
       setStat(restartText("FAILED AFTER " + attempt + " ATTEMPTS"), "bad");
       showReload(true);
     } else {
-      if (fillEl) fillEl.className = "warn";
-      setStat("ATTEMPT " + attempt + "/5 USED — press 14.05 DiamHEN to try again", "warn");
+      if (fillEl) { fillEl.style.width = "0%"; fillEl.className = "warn"; }
+      if (railEl) railEl.className = "";
+      setStat("AUTO-RETRY " + attempt + "/5 — starting next try...", "warn");
+      if (btn) { btn.className = "run"; btn.textContent = "AUTO-RETRY " + attempt + "/5"; }
+      if (dbtn) { dbtn.className = "warn"; setLabel(dbtn, "AUTO-RETRY " + attempt + "/5"); dbtn.disabled = true; }
+      autoTimer = setTimeout(function () {
+        autoTimer = null;
+        if (!done && !failed && btn) {
+          try { btn.click(); } catch (e) {}
+        }
+      }, AUTO_DELAY);
     }
   }
 })();

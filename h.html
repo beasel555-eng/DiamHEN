@@ -85,10 +85,12 @@
   #rail{width:70vw;max-width:420px;height:5px;margin-top:22px;background:#1b242c;
     border-radius:3px;overflow:hidden}
   #fill{height:100%;width:0;background:#65e6b3;-webkit-transition:width .3s;transition:width .3s}
-  #fill.done{background:#62e28e} #fill.bad{background:#ff756d}
+  #fill.done{background:#62e28e} #fill.bad{background:#ff756d} #fill.warn{background:#ffb86b}
   #gostat{margin-top:14px;min-height:22px;color:#6d7b88;max-width:88vw;
     font:13px/1.5 Consolas,monospace;direction:ltr;text-align:center}
-  #gostat.ok{color:#62e28e} #gostat.bad{color:#ff756d}
+  #gostat.ok{color:#62e28e} #gostat.bad{color:#ff756d} #gostat.warn{color:#ffb86b}
+  #hen5btn.warn,#gold5btn.warn{color:#ffb86b;border-color:#b08a35}
+  #hen5btn.run,#gold5btn.run{border-color:#e6c565;color:#ffe08a}
   #reloadbtn{display:none;margin-top:12px;padding:10px 24px;border:1px solid #7d6f3f;
     border-radius:10px;background:#1a1610;color:#e6c565;font-size:15px;font-weight:bold;
     letter-spacing:1px;cursor:pointer}
@@ -177,7 +179,7 @@
   <div id="themebox">
     <h2>DiamHEN Theme</h2>
     <p><b>DiamHEN</b> is a dynamic PS4 theme: PS2 Legacy purple styling, purple function icons, neon multicolor power glyph and social strip, and a 24-frame animated background.</p>
-    <a class="dl" href="themes/DiamHEN.pkg" download>Download DiamHEN.pkg <small>(12.7 MB &mdash; PS4 dynamic theme package)</small></a>
+    <a class="dl" href="https://beasel555-eng.github.io/DiamHEN/themes/DiamHEN.pkg" download>Download DiamHEN.pkg <small>(12.7 MB &mdash; PS4 dynamic theme package)</small></a>
     <p><b>Install on PS4:</b></p>
     <ol>
       <li>On a PC, download <b>DiamHEN.pkg</b> and copy it to the root of a FAT32/exFAT USB drive (or to <b>/data/pkg</b> on the PS4).</li>
@@ -190,6 +192,8 @@
   </div>
 </div>
 <footer>Developed By DiamondMxdz :)</footer>
+<button id="b" type="button" style="display:none" aria-hidden="true" tabindex="-1"></button>
+<div id="msg" style="display:none"></div>
 
 <script>
 /* ES5 ONLY on purpose: this runs before anything else on the console.
@@ -372,7 +376,14 @@
     if(armed||pressed)return;
     armed=true;clearInterval(arm);
     hideReload();
-    if(window.__cleanBar){ try{ window.__cleanBar(); }catch(e){} }
+    /* Keep fw=14.05 in the URL so an auto-retry reload stays in 14.05 mode
+       even if the PS4 UA does not carry the firmware version. */
+    try{
+      if(window.history&&history.replaceState) history.replaceState(null,"",location.pathname+"?fw=14.05");
+      else if(window.__cleanBar) window.__cleanBar();
+    }catch(e){
+      if(window.__cleanBar){ try{ window.__cleanBar(); }catch(e2){} }
+    }
     if(hb5){hb5.disabled=false;setBtnText(hb5,"HEN");hb5.setAttribute("title","HEN");hb5.setAttribute("aria-label","HEN");}
     if(gb5){gb5.disabled=false;setBtnText(gb5,"14.05 DiamHEN");gb5.setAttribute("title","14.05 DiamHEN");gb5.setAttribute("aria-label","14.05 DiamHEN");}
     if(hb){hb.disabled=true;hb.setAttribute("title","14.04 only");}
@@ -609,26 +620,109 @@
   };
   hb.onclick=function(){run(hb,"hen","HEN");};
   gb.onclick=function(){run(gb,"goldhen","14.04 DiamHEN");};
-  /* 14.05: both choices open the clean 14.05 DiamHEN chain (1405full/)
-     served here on GitHub Pages (FontFace UAF -> worker ARW -> kernel R/W
-     -> DiamHEN payload). */
-  var DIAMHEN1405="1405full/index.html?v=diamhen-1405-clean-1&cb="+Date.now()+"&fw=14.05";
-  function start1405(btn){
-    if(btn.disabled||pressed)return;
+  /* 14.05: run the clean DiamHEN chain right here on the landing page.
+     main.js/ui.js are the exact same files as 1405full/, loaded only when a
+     14.05 button is pressed (14.04 never loads them). A temporary <base>
+     points relative asset/worker/XHR lookups (f.ttf, goldhen.bin,
+     rpc_worker.js) at 1405full/ so nothing is duplicated. */
+  var runtime1405={loaded:false,loading:false,wait:[]};
+  function readTry1405(){
+    try{ return parseInt(sessionStorage.getItem("x1408s_try")||"0",10)||0; }catch(e){ return 0; }
+  }
+  function ensureBase1405(){
+    if(document.getElementById("diamhen-base"))return;
+    try{
+      var b=document.createElement("base");
+      b.id="diamhen-base"; b.href="1405full/";
+      (document.getElementsByTagName("head")[0]||document.documentElement).appendChild(b);
+    }catch(e){}
+  }
+  function loadScript1405(rel,cb){
+    var sc=document.createElement("script");
+    sc.type="text/javascript"; sc.async=false;
+    sc.src=rel+"?v=1405landing-"+Date.now();
+    sc.onload=function(){ sc.onload=sc.onerror=null; cb(null); };
+    sc.onerror=function(){
+      sc.onload=sc.onerror=null;
+      try{ if(sc.parentNode)sc.parentNode.removeChild(sc); }catch(e){}
+      cb(new Error("script load failed: "+rel));
+    };
+    (document.body||document.getElementsByTagName("head")[0]).appendChild(sc);
+  }
+  function loadRuntime1405(cb){
+    if(runtime1405.loaded){ cb(null); return; }
+    runtime1405.wait.push(cb);
+    if(runtime1405.loading)return;
+    runtime1405.loading=true;
+    ensureBase1405();
+    function finish(err){
+      runtime1405.loading=false;
+      var list=runtime1405.wait; runtime1405.wait=[];
+      if(!err)runtime1405.loaded=true;
+      for(var i=0;i<list.length;i++){ try{ list[i](err); }catch(e){} }
+    }
+    loadScript1405("main.js",function(err){
+      if(err){ finish(err); return; }
+      loadScript1405("ui.js",function(err2){ finish(err2||null); });
+    });
+  }
+  function start1405(btn,auto){
+    if(pressed)return;
     pressed=true;hideReload();
     hb.disabled=true;gb.disabled=true;
     if(hb5)hb5.disabled=true;
     if(gb5)gb5.disabled=true;
-    setStat("opening 14.05 DiamHEN...","");
-    try{ window.location.href=DIAMHEN1405; }catch(e){
-      pressed=false;hb5.disabled=false;if(gb5)gb5.disabled=false;
-      setStat("cannot open 14.05 DiamHEN","bad");showReload();
+    window.__DIAMHEN_UI_BTN=btn||gb5||null;
+    if(btn){
+      btn.className="run";
+      setBtnText(btn,auto ? ("AUTO-RETRY "+readTry1405()+"/5") : "LOADING 14.05...");
+    }
+    if(f)f.className=auto?"warn":"";
+    if(auto){
+      setStat("AUTO-RETRY "+readTry1405()+"/5 — starting next try...","warn");
+    }else{
+      setStat("loading 14.05 DiamHEN runtime...","");
+    }
+    loadRuntime1405(function(err){
+      if(err){
+        pressed=false;
+        if(hb5)hb5.disabled=false;
+        if(gb5)gb5.disabled=false;
+        if(btn){ btn.disabled=false; btn.className="bad"; setBtnText(btn,"STOP"); }
+        if(f)f.className="bad";
+        setStat("cannot load 14.05 DiamHEN runtime — check connection, then tap RELOAD","bad");
+        showReload();
+        return;
+      }
+      var b=document.getElementById("b");
+      if(!b){
+        if(btn){ btn.disabled=false; btn.className="bad"; setBtnText(btn,"STOP"); }
+        setStat("14.05 launch control missing — tap RELOAD","bad"); showReload();
+        return;
+      }
+      if(!auto){ try{ b.click(); }catch(e){} }
+      else if(readTry1405()<=0){ try{ b.click(); }catch(e){} }
+    });
+  }
+  function autoResume1405(){
+    var att=readTry1405();
+    if(att>=1 && att<5){
+      if(open1405&&panel1405&&panel1405.className.indexOf("open")<0){ try{ open1405.onclick(); }catch(e){} }
+      start1405(gb5||hb5,true);
+    }else if(att>=5){
+      if(open1405&&panel1405&&panel1405.className.indexOf("open")<0){ try{ open1405.onclick(); }catch(e){} }
+      if(f)f.className="bad";
+      setStat("FAILED AFTER "+att+" ATTEMPTS — RESTART YOUR CONSOLE, then tap RELOAD and try 14.05 DiamHEN again.","bad");
+      showReload();
     }
   }
   if(hb5)hb5.onclick=function(){start1405(hb5);};
   if(gb5)gb5.onclick=function(){start1405(gb5);};
   window.__is1405=is1405;
-  if(is1405)arm1405();
+  if(is1405){
+    arm1405();
+    autoResume1405();
+  }
 })();
 </script>
 
