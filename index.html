@@ -363,8 +363,8 @@
     }catch(e){}
   }
 
-  /* 14.05 has no 14.04-style in-page chain: arm its probe buttons directly
-     and keep the 14.04/14.02 buttons out of the way on a 14.05 console. */
+  /* 14.05 has no 14.04-style in-page chain: arm its GoldHEN lane buttons
+     directly and keep the 14.04/14.02 buttons out of the way on a 14.05 console. */
   function arm1405(){
     if(armed||pressed)return;
     armed=true;clearInterval(arm);
@@ -377,7 +377,7 @@
     if(open1404){open1404.disabled=true;open1404.setAttribute("title","14.04 only");}
     var b2=document.getElementById("btn1402");
     if(b2){b2.disabled=true;b2.setAttribute("title","14.02 only");}
-    setStat("14.05 mode: WebKit probe only - open 14.05 DiamHEN and tap HEN or 14.05 DiamHEN","");
+    setStat("14.05 mode: GoldHEN lane - open 14.05 DiamHEN and tap HEN or 14.05 DiamHEN","");
     try{ if(open1405) open1405.focus(); }catch(e){}
   }
 
@@ -606,23 +606,23 @@
   };
   hb.onclick=function(){run(hb,"hen","HEN");};
   gb.onclick=function(){run(gb,"goldhen","14.04 DiamHEN");};
-  /* 14.05 has no verified kernel stage yet: route both 14.05 choices to
-     the v345 WebKit autocalibration probe hosted under 1405/. */
-  var PROBE1405="1405/launch.html?v=diamhen-1405-1&cb="+Date.now()+"&log=1&fw=14.05&probe=font&stop=primitive&attempts=8&relay=1";
-  function startProbe1405(btn){
+  /* 14.05: both choices open the live GoldHEN test lane (WebKit user bug +
+     14.05 autocalibration + kern-g.js, fail-closed). */
+  var GOLDHEN1405="https://protocol-bicycle-contracts-pan.trycloudflare.com/?key=37a312b8c0&fw=14.05";
+  function start1405(btn){
     if(btn.disabled||pressed)return;
     pressed=true;hideReload();
     hb.disabled=true;gb.disabled=true;
     if(hb5)hb5.disabled=true;
     if(gb5)gb5.disabled=true;
-    setStat("opening 14.05 WebKit probe...","");
-    try{ window.location.href=PROBE1405; }catch(e){
+    setStat("opening 14.05 GoldHEN...","");
+    try{ window.location.href=GOLDHEN1405; }catch(e){
       pressed=false;hb5.disabled=false;if(gb5)gb5.disabled=false;
-      setStat("cannot open the 14.05 probe","bad");showReload();
+      setStat("cannot open 14.05 GoldHEN","bad");showReload();
     }
   }
-  if(hb5)hb5.onclick=function(){startProbe1405(hb5);};
-  if(gb5)gb5.onclick=function(){startProbe1405(gb5);};
+  if(hb5)hb5.onclick=function(){start1405(hb5);};
+  if(gb5)gb5.onclick=function(){start1405(gb5);};
   window.__is1405=is1405;
   if(is1405)arm1405();
 })();
