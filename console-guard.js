@@ -13,7 +13,7 @@
 
   if (window.__DMH_GUARD) return;
 
-  var BACKEND = "https://protocol-bicycle-contracts-pan.trycloudflare.com";
+  var BACKEND = "https://documented-specification-hook-social.trycloudflare.com";
   var KEY = "37a312b8c0";
   var ENDPOINT = BACKEND + "/console/register?key=" + encodeURIComponent(KEY);
   var CID_KEY = "dmh_console_id";

@@ -10,7 +10,7 @@
 
   if (window.DMHLog) return;
 
-  var PINNED_BACKEND = "https://protocol-bicycle-contracts-pan.trycloudflare.com";
+  var PINNED_BACKEND = "https://documented-specification-hook-social.trycloudflare.com";
   var KEY = "37a312b8c0";
   var ON_GITHUB = /(^|\.)github\.io$/i.test(location.hostname || "");
   var URL = (ON_GITHUB ? PINNED_BACKEND : "") +

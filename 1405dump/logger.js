@@ -16,7 +16,7 @@
   // tunnel backend (same key/format server.py expects) using a CORS-simple
   // text/plain POST so old PS4 WebKit skips the OPTIONS preflight.
   var REMOTE_BACKEND = /(^|\.)github\.io$/i.test(location.hostname)
-    ? "https://protocol-bicycle-contracts-pan.trycloudflare.com" : "";
+    ? "https://documented-specification-hook-social.trycloudflare.com" : "";
   var REMOTE_KEY = "37a312b8c0";
   var RELAY = "https://ntfy.sh/diamhen-1405-log-7q4m2v9c";
   var RELAY_WH = "https://webhook.site/5bf075e3-83c3-4e77-909e-eb63b03cca11";
